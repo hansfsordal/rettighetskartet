@@ -72,6 +72,15 @@ const { startServer, startNettleser } = require('./felles');
   // Personvernerklæringen finnes og er lenket
   ok('Personvernerklæringen er lenket fra siden', (await p.$$('a[href="personvern.html"]')).length >= 2);
   const pv = await p.context().request.get(url + 'personvern.html'); ok('Personvernerklæringen kan åpnes', pv.ok());
+  // Lys eller mørk: valget virker og huskes
+  await p.goto(url); await p.waitForLoadState('networkidle');
+  await p.click('[data-tema="dark"]'); await p.reload(); await p.waitForLoadState('networkidle');
+  const morkt = await p.evaluate(() => [document.documentElement.getAttribute('data-theme'), getComputedStyle(document.body).backgroundColor, document.querySelector('[data-tema="dark"]').getAttribute('aria-pressed')]);
+  await p.click('[data-tema="light"]');
+  const lyst = await p.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  await p.click('[data-tema="auto"]');
+  const auto = await p.evaluate(() => [document.documentElement.hasAttribute('data-theme'), localStorage.getItem('rk-tema')]);
+  ok('Knappen for lys og mørk virker og huskes', morkt[0] === 'dark' && morkt[1] === 'rgb(15, 26, 26)' && morkt[2] === 'true' && lyst === 'rgb(238, 242, 243)' && !auto[0] && auto[1] === null);
   ok('Ingen JavaScript-feil', !js.length);
   res.forEach(([n, v]) => console.log(v ? '✓' : '✗', n)); if (eksterne.length) console.log('Eksterne:', eksterne);
   await b.close(); server.close(); process.exit(res.every(r => r[1]) ? 0 : 1);

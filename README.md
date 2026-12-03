@@ -68,7 +68,7 @@ Testene sjekker:
 
 - at fanen «Alle ordninger A–Å» viser alle ordninger, at filtrene virker og at alle koblinger og kilder finnes
 
-Siste kjøring 3. desember 2026: ingen brudd og alle 26 funksjonstester bestått.
+Siste kjøring 3. desember 2026: ingen brudd og alle 27 funksjonstester bestått.
 
 ## Personvern
 

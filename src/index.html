@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rettighetskartet</title>
+<script>/* Bruk lagret valg av lys eller mørk før siden tegnes, så den ikke blinker */try{var t=localStorage.getItem('rk-tema');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <meta name="description" content="Et kart over rettigheter, søknader og hvem du skal snakke med, når du selv eller barnet ditt har en funksjonsnedsettelse.">
 <meta name="theme-color" content="#1f6f6b">
 <link rel="manifest" href="manifest.webmanifest">
@@ -50,6 +51,11 @@ section,.stack{display:flex;flex-direction:column;gap:14px}
 .proto{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .proto b{background:var(--marker-soft);color:var(--marker);padding:2px 8px;border-radius:4px}
 header{display:flex;flex-direction:column;gap:14px}
+.toprad{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px}
+.tema{display:flex;align-items:center;gap:4px;font-size:.85rem}
+.tema span{color:var(--muted);margin-right:4px}
+.tema button{font:inherit;font-weight:700;cursor:pointer;background:var(--surface);color:var(--ink);border:2px solid var(--field);border-radius:999px;padding:4px 12px;min-height:32px}
+.tema button[aria-pressed="true"]{background:var(--route);border-color:var(--route);color:var(--surface)}
 .label{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
 .note{font-size:.88rem;color:var(--muted)}
 button{font:inherit}
@@ -245,7 +251,10 @@ footer ul{margin:0;padding-left:1.1em}
 <a class="skip" href="#innhold">Gå til innholdet</a>
 <div class="wrap">
   <header>
-    <span class="proto"><b>Prototype</b> Regler sjekket 16. oktober 2026, oppdatert 3. desember 2026</span>
+    <div class="toprad">
+      <span class="proto"><b>Prototype</b> Regler sjekket 16. oktober 2026, oppdatert 3. desember 2026</span>
+      <div class="tema" role="group" aria-labelledby="tema-l"><span id="tema-l">Utseende</span><button type="button" data-tema="auto">Automatisk</button><button type="button" data-tema="light">Lys</button><button type="button" data-tema="dark">Mørk</button></div>
+    </div>
     <h1>Rettighetskartet</h1>
     <p class="lede">Et kart over rettigheter, søknader og hvem du skal snakke med, når du selv eller barnet ditt har en funksjonsnedsettelse. Velg hvem du er, og finn fasen du står i.</p>
   </header>
@@ -630,6 +639,15 @@ var GLOSS=[
 ['Helserettslig myndig','Fra 16 år bestemmer man som hovedregel selv over egen helsehjelp.'],
 ['Innsyn','Retten til å se dokumentene i saken din.']
 ];
+
+/* ---------- Lys eller mørk ---------- */
+function setTema(t){
+  if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);store.set("rk-tema",t)}
+  else{document.documentElement.removeAttribute("data-theme");store.del("rk-tema");t="auto"}
+  document.querySelectorAll("[data-tema]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.tema===t?"true":"false")});
+}
+document.querySelectorAll("[data-tema]").forEach(function(b){b.addEventListener("click",function(){setTema(b.dataset.tema)})});
+setTema(store.get("rk-tema")||"auto");
 
 /* ---------- Dører og faner ---------- */
 function setDoor(d,fromClick){

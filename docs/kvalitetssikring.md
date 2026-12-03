@@ -85,6 +85,8 @@ Testen `tilgjengelighet.js` sjekker nå også kantene på alle skjemafelt og kna
 
 **Resultat:** Ingen brudd. Hovedteksten har 12,5 : 1 og oppfyller AAA.
 
+**Valg av lys eller mørk.** Øverst på siden kan brukeren velge Automatisk (følger innstillingen på enheten), Lys eller Mørk. Valget lagres på enheten og gjelder også personvernsiden. Begge utgavene har samme kontrastkrav.
+
 **Ikke sjekket automatisk:** at siden er forståelig med skjermleser, og at fargene fungerer for alle typer fargeblindhet. Fargene bærer aldri informasjon alene, alt har også tekst, men dette bør testes av personer som bruker hjelpemidler.
 
 ## Begrensninger
