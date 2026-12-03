@@ -1,0 +1,1101 @@
+<title>Rettighetskartet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Familjen+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: rutekart-linje gjennom livsfaser øverst; valgt stasjon åpner en rolig fase-side. Faner for eget kart, klage og ordliste. */
+:root{
+  --bg:#eef2f3; --surface:#ffffff; --ink:#14302f; --muted:#4d6463; --line:#c9d6d6;
+  --route:#1f6f6b; --route-soft:#d6e9e7; --marker:#b3301f; --marker-soft:#f6e1dd;
+  --warn:#865500; --warn-soft:#f7ead2; --ok:#276a33; --ok-soft:#dcefdf;
+  --font-display:"Familjen Grotesk","Helvetica Neue",Arial,sans-serif;
+  --font-body:"Atkinson Hyperlegible",Verdana,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1a1a; --surface:#172625; --ink:#e3eeed; --muted:#9db5b3; --line:#2c4342;
+  --route:#5fb8b1; --route-soft:#1d3634; --marker:#f07a6a; --marker-soft:#3a2220;
+  --warn:#e8b45a; --warn-soft:#3a2f1a; --ok:#7cc98a; --ok-soft:#1c3322; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a1a; --surface:#172625; --ink:#e3eeed; --muted:#9db5b3; --line:#2c4342;
+  --route:#5fb8b1; --route-soft:#1d3634; --marker:#f07a6a; --marker-soft:#3a2220;
+  --warn:#e8b45a; --warn-soft:#3a2f1a; --ok:#7cc98a; --ok-soft:#1c3322; color-scheme:dark}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
+.wrap{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+h1,h2,h3{font-family:var(--font-display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,6vw,2.8rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.5rem;font-weight:700}
+h3{font-size:1.15rem;font-weight:600}
+p{margin:0}
+a{color:var(--route)}
+section,.stack{display:flex;flex-direction:column;gap:14px}
+.lede{font-size:1.1rem;color:var(--muted);max-width:60ch}
+.proto{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.proto b{background:var(--marker-soft);color:var(--marker);padding:2px 8px;border-radius:4px}
+header{display:flex;flex-direction:column;gap:14px}
+.label{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.note{font-size:.88rem;color:var(--muted)}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--marker);outline-offset:2px}
+
+/* Dører */
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media (max-width:560px){.doors{grid-template-columns:1fr}}
+.door{text-align:left;cursor:pointer;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.door strong{font-family:var(--font-display);font-size:1.1rem}
+.door span{font-size:.92rem;color:var(--muted)}
+.door[aria-pressed="true"]{border-color:var(--route);background:var(--route-soft)}
+
+/* Faner */
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);overflow-x:auto}
+.tab{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 14px;cursor:pointer;color:var(--muted);font-weight:700;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--marker)}
+
+/* Søk */
+.search{display:flex;flex-direction:column;gap:8px}
+.search input{font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);width:100%;box-sizing:border-box}
+.search input:focus-visible{border-color:var(--route)}
+.tablewrap:focus-visible{outline:3px solid var(--marker);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:0}
+.skip:focus{left:max(16px,env(safe-area-inset-left,0px));top:calc(8px + env(safe-area-inset-top,0px));z-index:20;background:var(--surface);color:var(--ink);padding:10px 14px;border-radius:8px;border:2px solid var(--route)}
+.mk-danger{display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:14px}
+.mk-danger p{font-size:.92rem}
+
+.hits{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.hits button{width:100%;text-align:left;cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 14px;display:flex;flex-direction:column}
+.hits small{color:var(--muted)}
+
+/* Rutekart */
+.routebox{overflow-x:auto;padding-bottom:6px}
+.route{position:relative;display:grid;grid-template-columns:repeat(6,minmax(108px,1fr));min-width:660px}
+.route::before{content:"";position:absolute;left:8%;right:8%;top:19px;height:6px;border-radius:3px;background:var(--route)}
+.stop{position:relative;background:none;border:0;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 4px;text-align:center}
+.dot{width:30px;height:30px;border-radius:50%;background:var(--surface);border:6px solid var(--route);margin-top:7px;box-sizing:border-box}
+.stop .n{font-size:.88rem;line-height:1.3}
+.stop .s{font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.stop[aria-current="true"] .dot{background:var(--marker);border-color:var(--marker);transform:scale(1.25)}
+.stop[aria-current="true"] .n{font-weight:700}
+
+/* Fase */
+.phase{display:flex;flex-direction:column;gap:22px}
+.phase-head{display:flex;flex-direction:column;gap:8px}
+.phase-head .lede{color:var(--ink);font-size:1.05rem}
+.parentnote{font-size:.92rem;background:var(--route-soft);border-radius:8px;padding:10px 14px}
+.start{background:var(--marker-soft);border-left:6px solid var(--marker);border-radius:4px 10px 10px 4px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.start .label{color:var(--marker)}
+.start p{font-size:1.06rem}
+.when{list-style:none;margin:0;padding:0}
+.when li{display:grid;grid-template-columns:140px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.when li:last-child{border-bottom:1px solid var(--line)}
+.when .t{font-family:var(--font-display);font-weight:700;color:var(--route);font-variant-numeric:tabular-nums}
+@media (max-width:480px){.when li{grid-template-columns:1fr;gap:2px}}
+
+.area{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;scroll-margin-top:16px}
+.area summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.area summary::-webkit-details-marker{display:none}
+.area summary .sub{display:block;font-size:.9rem;color:var(--muted);font-family:var(--font-body);font-weight:400;margin-top:2px}
+.area summary::after{content:"+";font-family:var(--font-display);font-size:1.5rem;color:var(--route);flex:none}
+.area[open] summary::after{content:"–"}
+.area.flash{box-shadow:0 0 0 3px var(--marker)}
+.four{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+@media (max-width:600px){.four{grid-template-columns:1fr}}
+.q{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px;min-width:0}
+.q:nth-child(odd){border-right:1px solid var(--line)}
+@media (max-width:600px){.q:nth-child(odd){border-right:0}}
+.q ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px}
+.q .label{color:var(--route)}
+.q.no .label{color:var(--marker)}
+
+.check{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;cursor:pointer;border-bottom:1px solid var(--line)}
+.check input{width:22px;height:22px;margin-top:3px;accent-color:var(--route);flex:none}
+.check input:checked + span{color:var(--muted);text-decoration:line-through}
+.rowhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.progress{font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.tpl{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.tpl pre{margin:0;white-space:pre-wrap;font-family:var(--font-body);font-size:.95rem;background:var(--bg);border-radius:6px;padding:12px 14px;color:var(--ink)}
+.btn{font-size:.9rem;font-weight:700;cursor:pointer;background:var(--route);color:var(--surface);border:0;border-radius:6px;padding:8px 14px}
+.btn.ghost{background:none;color:var(--route);border:2px solid var(--route)}
+.btn.danger{background:none;color:var(--marker);border:0;padding:4px 6px}
+
+/* Mitt kart */
+.form{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){.form{grid-template-columns:1fr}}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;font-weight:700;min-width:0}
+.form input,.form select,.form textarea{font:inherit;font-weight:400;padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.form .full{grid-column:1/-1}
+.form .actions{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
+.items{display:flex;flex-direction:column;gap:10px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.item .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.item h3{font-size:1.05rem}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--route-soft);color:var(--route)}
+.pill.innvilget{background:var(--ok-soft);color:var(--ok)}
+.pill.avslatt{background:var(--marker-soft);color:var(--marker)}
+.pill.soon{background:var(--warn-soft);color:var(--warn)}
+.pill.example{background:var(--bg);color:var(--muted);border:1px dashed var(--line)}
+.alert{font-size:.92rem;font-weight:700}
+.alert.warn{color:var(--warn)} .alert.bad{color:var(--marker)}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:18px;color:var(--muted)}
+
+/* Klage */
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:flex;flex-direction:column}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);font-family:var(--font-display);font-weight:700;font-size:1.3rem;color:var(--surface);background:var(--route);width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.steps li div{display:flex;flex-direction:column;gap:4px}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem;background:var(--surface);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.num{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+
+/* Møter */
+.tag{flex:none;font-size:.78rem;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tag.kommer{background:var(--warn-soft);color:var(--ink)}
+.tag.livslop{background:var(--route-soft);color:var(--ink)}
+.area.ord summary{flex-wrap:wrap}
+.area.ord summary h3{flex:1 1 12rem}
+.obody{border-top:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:16px}
+.obody section{display:flex;flex-direction:column;gap:6px}
+.obody ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px}
+.obody .label{color:var(--route)}
+.obody .no .label{color:var(--marker)}
+.obody .rad{background:var(--route-soft);border-radius:8px;padding:12px 14px}
+.ofilter{display:flex;flex-direction:column;gap:8px}
+.orow{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+.osel{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.92rem}
+.osel select{font:inherit;font-weight:400;padding:9px 11px;border:2px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);max-width:100%}
+.ochk{display:flex;gap:8px;align-items:center;font-size:.95rem;cursor:pointer}
+.dekning{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.dekning ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--route);text-decoration:underline;cursor:pointer}
+.linkbtn:focus-visible{outline:3px solid var(--marker);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{cursor:pointer;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.92rem;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--route);border-color:var(--route);color:var(--surface)}
+.mhead{display:flex;flex-direction:column;gap:8px}
+.mfacts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.mfacts div{padding:12px 16px;display:flex;flex-direction:column;gap:2px;min-width:0;border-right:1px solid var(--line)}
+.mfacts div:last-child{border-right:0}
+@media (max-width:600px){.mfacts{grid-template-columns:1fr}.mfacts div{border-right:0;border-bottom:1px solid var(--line)}.mfacts div:last-child{border-bottom:0}}
+.say{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--route);border-radius:4px 10px 10px 4px;padding:14px 18px;display:flex;flex-direction:column;gap:6px}
+.say p{font-size:1.05rem}
+.say p::before{content:"«";color:var(--route);font-weight:700}
+.say p::after{content:"»";color:var(--route);font-weight:700}
+.qs{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+.push{display:flex;flex-direction:column;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.push div{display:grid;grid-template-columns:1fr 1.4fr;border-bottom:1px solid var(--line)}
+.push div:last-child{border-bottom:0}
+.push span{padding:12px 16px;min-width:0}
+.push .they{color:var(--muted);background:var(--bg)}
+.push .they::before{content:"Hvis de sier: ";font-weight:700;color:var(--marker)}
+.push .you::before{content:"Du kan si: ";font-weight:700;color:var(--route)}
+@media (max-width:560px){.push div{grid-template-columns:1fr}}
+.rules{background:var(--route-soft);border-radius:10px;padding:18px 20px}
+.rules ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
+.mlinks{display:flex;flex-wrap:wrap;gap:8px}
+
+/* Ordliste */
+dl.gloss{margin:0;display:grid;grid-template-columns:minmax(150px,220px) 1fr;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+dl.gloss dt,dl.gloss dd{margin:0;padding:12px 16px;border-bottom:1px solid var(--line)}
+dl.gloss dt{font-family:var(--font-display);font-weight:700}
+@media (max-width:560px){dl.gloss{grid-template-columns:1fr} dl.gloss dt{border-bottom:0;padding-bottom:0}}
+
+footer{font-size:.88rem;color:var(--muted);display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:20px}
+footer ul{margin:0;padding-left:1.1em}
+@media (prefers-reduced-motion:no-preference){.stop .dot{transition:transform .2s}}
+/* Rutekart som loddrett liste på smale skjermer */
+@media (max-width:560px){
+  .routebox{overflow:visible}
+  .route{display:flex;flex-direction:column;min-width:0;gap:2px}
+  .route::before{left:18px;right:auto;top:20px;bottom:20px;width:6px;height:auto}
+  .stop{flex-direction:row;align-items:center;text-align:left;gap:12px;padding:6px 0;min-height:48px}
+  .stop .dot{margin-top:0;flex:none;width:30px;height:30px;margin-left:6px}
+  .stop .n{font-size:1rem}
+  .stop .s{margin-left:auto;padding-left:8px;white-space:nowrap}
+}
+[hidden]{display:none!important}
+@media (max-width:560px){
+  .tabs{flex-wrap:wrap;overflow:visible;gap:2px 4px}
+  .tab{padding:8px 10px}
+}
+</style>
+
+<a class="skip" href="#innhold">Gå til innholdet</a>
+<div class="wrap">
+  <header>
+    <span class="proto"><b>Prototype</b> Regler sjekket 16. oktober 2026, oppdatert 3. desember 2026</span>
+    <h1>Rettighetskartet</h1>
+    <p class="lede">Et kart over rettigheter, søknader og hvem du skal snakke med, når du selv eller barnet ditt har en funksjonsnedsettelse. Velg hvem du er, og finn fasen du står i.</p>
+  </header>
+
+  <section aria-label="Velg inngang">
+    <span class="label">Hvem er du?</span>
+    <div class="doors">
+      <button class="door" data-pick="forelder" aria-pressed="true"><strong>Jeg er forelder</strong><span>Til et barn eller en ungdom</span></button>
+      <button class="door" data-pick="ung" aria-pressed="false"><strong>Jeg er ung</strong><span>Snart 18, eller nettopp blitt det</span></button>
+      <button class="door" data-pick="voksen" aria-pressed="false"><strong>Jeg er voksen</strong><span>Og ordner dette selv</span></button>
+    </div>
+  </section>
+
+  <nav aria-label="Deler av kartet"><div class="tabs" role="tablist" aria-label="Deler av kartet">
+    <button class="tab" role="tab" data-tab="livslop" id="t-livslop" aria-controls="tab-livslop" aria-selected="true">Livsløpet</button>
+    <button class="tab" role="tab" data-tab="ordninger" id="t-ordninger" aria-controls="tab-ordninger" aria-selected="false">Ordninger A–Å</button>
+    <button class="tab" role="tab" data-tab="moter" id="t-moter" aria-controls="tab-moter" aria-selected="false">Møter</button>
+    <button class="tab" role="tab" data-tab="mittkart" id="t-mittkart" aria-controls="tab-mittkart" aria-selected="false">Mitt kart</button>
+    <button class="tab" role="tab" data-tab="klage" id="t-klage" aria-controls="tab-klage" aria-selected="false">Avslag og klage</button>
+    <button class="tab" role="tab" data-tab="ord" id="t-ord" aria-controls="tab-ord" aria-selected="false">Ordliste</button>
+    <button class="tab" role="tab" data-tab="om" id="t-om" aria-controls="tab-om" aria-selected="false">Om kartet</button>
+  </div></nav>
+
+  <main id="innhold" tabindex="-1">
+
+  <!-- LIVSLØPET -->
+  <div id="tab-livslop" role="tabpanel" aria-labelledby="t-livslop" class="stack" style="gap:28px">
+    <div class="search">
+      <label class="label" for="q">Finn en ordning</label>
+      <input id="q" type="search" placeholder="For eksempel avlastning, PPT, hjelpestønad" autocomplete="off">
+      <ul class="hits" id="hits"></ul>
+    </div>
+    <p class="note">Kartet dekker ikke alt. Se <button class="linkbtn" data-gotab="ordninger">Alle ordninger A–Å</button> for hva som er med, og hvor du finner resten.</p>
+    <section aria-label="Livsfaser">
+      <span class="label">Livsløpet</span>
+      <div class="routebox"><div class="route" id="route"></div></div>
+    </section>
+    <div class="phase" id="phase"></div>
+  </div>
+
+  <!-- ALLE ORDNINGER A–Å -->
+  <div id="tab-ordninger" role="tabpanel" aria-labelledby="t-ordninger" class="stack" hidden style="gap:24px">
+    <div class="stack" style="gap:8px">
+      <h2>Alle ordninger A–Å</h2>
+      <p>Her står ordningene samlet, med én fast oppskrift for hver: hvem som kan få det, hvor du søker, hva som skal med, råd og hva du gjør ved avslag. Ordninger merket «Kommer» blir beskrevet senere. Til da viser vi videre.</p>
+      <p class="note" id="oantall"></p>
+    </div>
+    <div class="search ofilter">
+      <label class="label" for="oq">Søk i ordningene</label>
+      <input id="oq" type="search" placeholder="For eksempel tannlege, bil, skolemiljø" autocomplete="off">
+      <div class="orow"><label class="osel">Område<select id="oomr"></select></label>
+      <label class="ochk"><input type="checkbox" id="oklar"> Vis bare ferdige</label></div>
+    </div>
+    <div class="stack" id="olist" style="gap:10px"></div>
+    <section class="dekning" aria-labelledby="dekning-h"><h2 id="dekning-h">Hva kartet dekker, og hva det ikke dekker</h2><p>Kartet gir en oversikt over de viktigste ordningene, med vekt på overganger, møter og klage. Det dekker ikke alt, og det erstatter ikke råd om din egen sak. Regler og satser endres, og kommunene praktiserer ordningene ulikt.</p><p>Finner du ikke det du leter etter, kan du få hjelp her:</p><ul><li><a href="https://lovemammaene.no/en/rettigheter/" target="_blank" rel="noopener">Løvemammaene</a>: rettighetsoversikt for familier med barn med funksjonsnedsettelse.</li><li><a href="https://www.ffo.no" target="_blank" rel="noopener">FFOs rettighetssenter</a>: svarer på spørsmål om rettigheter for funksjonshemmede og kronisk syke. Telefon 23 90 51 55, e-post rettighetssenteret@ffo.no.</li><li><a href="https://pasientombudet.no" target="_blank" rel="noopener">Pasient- og brukerombudet</a>: gratis hjelp når du er uenig i noe som gjelder helse- og omsorgstjenester. Det finnes ett ombud i hvert fylke.</li></ul></section>
+  </div>
+
+  <!-- MØTER -->
+  <div id="tab-moter" role="tabpanel" aria-labelledby="t-moter" class="stack" hidden style="gap:24px">
+    <div class="stack" style="gap:8px">
+      <h2>Møteveileder</h2>
+      <p>Manus du kan ha foran deg i møtet. Les det gjerne høyt. Det er lov å si at du har forberedt deg og vil gå gjennom punktene dine.</p>
+    </div>
+    <div class="chips" id="mchips" aria-label="Velg møte"></div>
+    <div id="meeting" class="stack" style="gap:22px"></div>
+    <section class="rules">
+      <h2>Gjelder i alle møter</h2>
+      <ul>
+        <li>Ta med en støtteperson. Én kan snakke, én kan skrive.</li>
+        <li>Be om referat, og om å få lese det før det blir endelig.</li>
+        <li>Avslutt alltid med hvem gjør hva, innen hvilken dato.</li>
+        <li>Et muntlig nei er ikke et vedtak. Be om svaret skriftlig.</li>
+        <li>Offentlige kontorer har plikt til å veilede deg. Si «Hvor skal jeg henvende meg?» når noen sier at det ikke er deres ansvar.</li>
+        <li>Du kan be om pause, eller om et nytt møte, hvis det blir for mye.</li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- MITT KART -->
+  <div id="tab-mittkart" role="tabpanel" aria-labelledby="t-mittkart" class="stack" hidden>
+    <div class="stack" style="gap:8px">
+      <h2>Mitt kart</h2>
+      <p>Hold oversikt over alt dere har søkt om, hva som er innvilget, og når vedtak går ut. Kartet varsler når en sluttdato nærmer seg eller en klagefrist løper.</p>
+      <p class="note">Det du skriver her, lagres bare i denne nettleseren på denne enheten. Ingenting sendes til oss eller andre. Bruker du en PC eller telefon som andre også bruker, bør du slette oversikten når du er ferdig. Tømmer du nettleserdata, forsvinner den. Les mer i <a href="personvern.html">personvernerklæringen</a>.</p>
+    </div>
+    <form class="form" id="mkform">
+      <label class="full">Ordning eller tjeneste<input id="mk-name" required placeholder="For eksempel avlastning"></label>
+      <label>Hvem har ansvaret<select id="mk-who"><option>Kommunen</option><option>Nav</option><option>Fylkeskommunen</option><option>Helseforetaket</option><option>Statsforvalteren</option><option>Annet</option></select></label>
+      <label>Status<select id="mk-status"><option>Ikke søkt</option><option>Søkt</option><option>Innvilget</option><option>Avslått</option><option>Klaget</option></select></label>
+      <label>Dato du fikk vedtaket<input id="mk-date" type="date"></label>
+      <label>Vedtaket gjelder til<input id="mk-end" type="date"></label>
+      <label class="full">Notat<textarea id="mk-note" rows="2" placeholder="Saksnummer, kontaktperson, hva som ble avtalt"></textarea></label>
+      <div class="actions"><button class="btn" type="submit">Legg til</button><button class="btn ghost" type="button" id="mk-copy">Kopier oversikten som tekst</button></div>
+    </form>
+    <div class="items" id="mkitems"></div>
+    <div class="mk-danger">
+      <button class="btn ghost" type="button" id="mk-clear">Slett alt som er lagret på denne enheten</button>
+      <p id="mk-confirm" hidden>Oversikten, avhukingene og valgene dine slettes. Dette kan ikke angres. <button class="btn" type="button" id="mk-yes">Ja, slett alt</button> <button class="btn ghost" type="button" id="mk-no">Avbryt</button></p>
+    </div>
+  </div>
+
+  <!-- KLAGE -->
+  <div id="tab-klage" role="tabpanel" aria-labelledby="t-klage" class="stack" hidden style="gap:24px">
+    <div class="stack" style="gap:8px">
+      <h2>Når du får avslag</h2>
+      <p>Et avslag er ikke slutten. Mange vedtak blir endret etter klage, og den som har fattet vedtaket, må vurdere saken på nytt. Det koster ingenting å klage.</p>
+    </div>
+    <ol class="steps">
+      <li><div><h3>Les begrunnelsen</h3><p>Vedtaket skal si hvilke regler som er brukt og hvorfor. Står det ikke, kan du be om en begrunnelse.</p></div></li>
+      <li><div><h3>Finn fristen</h3><p>Klagefristen står i vedtaksbrevet. Den løper fra dagen du fikk brevet. Klarer du ikke fristen, kan du be om utsatt frist før den går ut.</p></div></li>
+      <li><div><h3>Be om innsyn</h3><p>Du har rett til å se dokumentene i saken din. Les hva som faktisk ligger til grunn, for eksempel sakkyndige vurderinger og notater.</p></div></li>
+      <li><div><h3>Skriv klagen</h3><p>Si hva du er uenig i og hva du ber om. Legg ved nye opplysninger, som erklæringer fra lege, PPT eller skole. Bruk malen under.</p></div></li>
+      <li><div><h3>Send til den som fattet vedtaket</h3><p>De vurderer saken på nytt. Gir de deg ikke medhold, sender de klagen videre til klageinstansen.</p></div></li>
+    </ol>
+    <section>
+      <h2>Frister og klageinstans</h2>
+      <div class="tablewrap" tabindex="0" role="region" aria-label="Frister og klageinstans"><table>
+        <thead><tr><th>Vedtak fra</th><th>Vanlig frist</th><th>Klagen avgjøres av</th></tr></thead>
+        <tbody id="klageveier"></tbody>
+      </table></div>
+      <p class="note" id="fristgrunnlag">Fristen i vedtaksbrevet gjelder alltid foran denne tabellen.</p>
+    </section>
+    <section>
+      <h2>Hvem kan hjelpe</h2>
+      <ul style="margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px">
+        <li><strong>Pasient- og brukerombudet</strong> hjelper gratis med saker om helse- og omsorgstjenester.</li>
+        <li><strong>Brukerorganisasjoner og diagnoseforeninger</strong> har ofte rettighetsrådgivning for medlemmer.</li>
+        <li><strong>Sivilombudet</strong> kan se på saken når klageinstansen har sagt sitt.</li>
+      </ul>
+    </section>
+    <div id="klagetpl"></div>
+  </div>
+
+  <!-- ORDLISTE -->
+  <div id="tab-ord" role="tabpanel" aria-labelledby="t-ord" class="stack" hidden>
+    <h2>Ordliste</h2>
+    <p>Ord du møter i brev og møter, forklart enkelt.</p>
+    <dl class="gloss" id="gloss"></dl>
+  </div>
+
+  <!-- OM KARTET -->
+  <div id="tab-om" role="tabpanel" aria-labelledby="t-om" class="stack" hidden style="gap:24px">
+    <div class="stack" style="gap:8px">
+      <h2>Kunnskapsgrunnlag</h2>
+      <p>Valgene i kartet bygger på forskning om familier som har barn med funksjonsnedsettelse, og om unge og voksne som lever med en. Tabellen viser hva hvert valg støtter seg på, og hvor sterk kunnskapen er.</p>
+      <p class="note">Mye av forskningen på dette feltet er kvalitativ eller bygger på faglig enighet. Der effekten er usikker, står det.</p>
+    </div>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Kunnskapsgrunnlag"><table>
+      <thead><tr><th>Valg i kartet</th><th>Hva forskningen sier</th><th>Hvor sikkert</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Gjøre byråkratiet lettere</strong><br>Mitt kart, søk, ordliste, maler</td><td>Norske foreldre bruker mye tid på å finne ut hva de har rett på, skrive søknader, samle dokumentasjon og klage. Det koster også psykisk. Foreldre må i tillegg binde sammen helse, skole og jus selv.</td><td>Samstemte funn i kvalitative studier</td></tr>
+        <tr><td><strong>Én fast koordinator</strong><br>Start her, møtet med kommunen</td><td>En fast koordinator er det tiltaket som oftest gir bedre koordinering i randomiserte studier. Effekten på livskvalitet er usikker.</td><td>Lav</td></tr>
+        <tr><td><strong>Avklare hva koordinatoren gjør</strong><br>Spørsmål i møtemanuset</td><td>Koordinatorrollen varierer mye mellom kommuner. Hjelp med søknader er sjelden. Familier med mer ressurser får ofte mer hjelp. Å avklare forventninger tidlig har bred støtte.</td><td>Norske kartlegginger og intervjustudier</td></tr>
+        <tr><td><strong>Overganger tidlig og gradvis</strong><br>Planlegging fra 14 år, «Om meg»</td><td>Anbefalingene er tidlig og gradvis planlegging, én samlet plan, en fast kontaktperson, at den unge selv er med, og en kort profil så den unge slipper å gjenta historien.</td><td>Mest faglig enighet, lite effektforskning</td></tr>
+        <tr><td><strong>Møtemanus med spørsmål</strong><br>Fanen Møter</td><td>Ferdige spørsmålslister får pasienter til å stille flere spørsmål og gir mer informasjon i samtalen. Norske foreldre beskriver møter med skjeve maktforhold, og at de lærer seg systemets språk for å bli hørt.</td><td>Moderat for flere spørsmål, usikker for andre utfall</td></tr>
+        <tr><td><strong>Likepersoner som et tilbud</strong><br>Diagnosefasen, voksenlivet</td><td>Foreldre verdsetter kontakt med andre i samme situasjon. Det er ikke vist sikker effekt på psykisk belastning.</td><td>Lav til svært lav</td></tr>
+        <tr><td><strong>Klar informasjon tidlig</strong><br>Klart språk, ordliste</td><td>Foreldre rapporterer for lite og for vanskelig informasjon, særlig rundt diagnosen. Mange beskriver kampen med hjelpeapparatet som den tyngste.</td><td>Samstemte funn i norsk forskning</td></tr>
+      </tbody>
+    </table></div>
+    <section>
+      <h2>Forskning kartet bygger på</h2>
+      <ul style="margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:8px">
+        <li>Jacobsen, S. E. (2023). Negotiating the administrative burden: The navigation of welfare services by parents with disabled children. <em>Scandinavian Journal of Disability Research</em>, 25(1). <a href="https://sjdr.se/articles/10.16993/sjdr.1044" target="_blank" rel="noopener">Les artikkelen</a></li>
+        <li>Opdahl, M. C., Bjørnholt, M. og Fauske, L. (2026). «De holder livet mitt i sine hender». <em>Fontene forskning</em>, 19(1). <a href="https://www.fonteneforskning.no/forskning/de-holder-livet-mitt-i-sine-hender/109863" target="_blank" rel="noopener">Les artikkelen</a></li>
+        <li>Tøssebro, J., Berg, B., Bruteig, R., Caspersen, J. og Wendelborg, C. (2026). <em>Rollen som barnekoordinator</em>. NTNU Samfunnsforskning. <a href="https://samforsk.no/uploads/files/NTNU_SamForsk_Rapport_Rollen-som-barnekoordinator-1.pdf" target="_blank" rel="noopener">Les rapporten</a></li>
+        <li>Ghotane, S. mfl. (2024). Integrated care for children and young people with special health and care needs: a systematic review. <em>Archives of Disease in Childhood</em>, 109(11). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11503122" target="_blank" rel="noopener">Les artikkelen</a></li>
+        <li>Cowhy, J. R. (2025). «You have to stay on top of it»: Parents’ experiences of administrative burdens in special education. <em>Educational Evaluation and Policy Analysis</em>. <a href="https://journals.sagepub.com/doi/10.3102/01623737251378492" target="_blank" rel="noopener">Les artikkelen</a></li>
+        <li>Scottish Government (2023). <em>Transitions to adulthood for disabled young people: literature review</em>. <a href="https://www.gov.scot/publications/literature-review-transitions-adulthood-disabled-young-people/pages/7/" target="_blank" rel="noopener">Les oversikten</a></li>
+        <li>Sansoni, J., Grootemaat, P. og Duncan, C. (2015). Question prompt lists in health consultations: A review. <em>Patient Education and Counseling</em>, 98. <a href="https://ro.uow.edu.au/ahsri/651" target="_blank" rel="noopener">Les sammendraget</a></li>
+        <li>Cochrane-oversikt CD010618: Peer support interventions for parents and carers of children with complex needs. <a href="https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD010618.pub2/abstract" target="_blank" rel="noopener">Les sammendraget</a></li>
+        <li>Naku: Foreldre – forskning. Sammenstilling av norsk forskning, blant annet Tøssebro og Lundeby, Tøssebro og Wendelborg, Grøholt mfl. <a href="https://naku.no/kunnskapsbanken/foreldre-forskning" target="_blank" rel="noopener">Les sammenstillingen</a></li>
+      </ul>
+    </section>
+    <section class="dekning" aria-labelledby="dekning-h2"><h2 id="dekning-h2">Hva kartet dekker, og hva det ikke dekker</h2><p>Kartet gir en oversikt over de viktigste ordningene, med vekt på overganger, møter og klage. Det dekker ikke alt, og det erstatter ikke råd om din egen sak. Regler og satser endres, og kommunene praktiserer ordningene ulikt.</p><p>Finner du ikke det du leter etter, kan du få hjelp her:</p><ul><li><a href="https://lovemammaene.no/en/rettigheter/" target="_blank" rel="noopener">Løvemammaene</a>: rettighetsoversikt for familier med barn med funksjonsnedsettelse.</li><li><a href="https://www.ffo.no" target="_blank" rel="noopener">FFOs rettighetssenter</a>: svarer på spørsmål om rettigheter for funksjonshemmede og kronisk syke. Telefon 23 90 51 55, e-post rettighetssenteret@ffo.no.</li><li><a href="https://pasientombudet.no" target="_blank" rel="noopener">Pasient- og brukerombudet</a>: gratis hjelp når du er uenig i noe som gjelder helse- og omsorgstjenester. Det finnes ett ombud i hvert fylke.</li></ul></section>
+    <section class="rules">
+      <h2>Kvalitetskontroll</h2>
+      <p>Regler sist kontrollert 16. oktober 2026. Endringer i SFO og forslag om grunnstønad lagt inn 3. desember 2026. Fanen «Alle ordninger A–Å» med 11 kildesjekkede ordninger, rettet Helsenorge-alder og rettet klagefrist for kommunale helse- og omsorgstjenester lagt inn 3. desember 2026. Universell utforming testet mot WCAG 2.1 AA med automatisk verktøy 3. desember 2026. Regler er sjekket mot Nav, Udir, Helsedirektoratet, regjeringen.no og fylkeskommunale retningslinjer. Alle faser, møter, søk og Mitt kart er testet for alle tre innganger.</p>
+      <p><strong>Bør gjennomgås av fagperson før bruk:</strong> klageinstans og frist for hver vedtakstype, lokale forskjeller mellom kommuner og fylker, og språket i inngangen for unge.</p>
+      <p><strong>Gjenstår:</strong> testing med foreldre, unge og voksne, og en fast eier som holder innholdet oppdatert.</p>
+    </section>
+  </div>
+
+  </main>
+
+  <footer>
+    <p><strong>Om prototypen.</strong> Innholdet er en oversikt, ikke juridisk rådgivning. Regler, satser og frister endres. Sjekk alltid vedtaksbrevet og nav.no, helsenorge.no, udir.no eller kommunen din.</p>
+    <p><a href="personvern.html">Personvern</a>: siden samler ikke inn opplysninger om deg.</p>
+    <p>Kilder sjekket 16. oktober 2026:</p>
+    <ul>
+      <li><a href="https://www.nav.no/forhoyet-hjelpestonad" target="_blank" rel="noopener">Nav: Forhøyet hjelpestønad</a>, <a href="https://www.nav.no/hjelpestonad" target="_blank" rel="noopener">Hjelpestønad</a>, <a href="https://www.nav.no/pleiepenger-over-18" target="_blank" rel="noopener">Pleiepenger over 18 år</a>, <a href="https://www.nav.no/uforetrygd" target="_blank" rel="noopener">Uføretrygd</a>, <a href="https://www.nav.no/samarbeidspartner/vta" target="_blank" rel="noopener">Varig tilrettelagt arbeid</a></li>
+      <li><a href="https://www.sshf.no/4a4e76/contentassets/7b4559a3bcbb45c7a5bed5d713116c37/rk--mr-brosjyre-om-rettigheter-2025--kopi.pdf" target="_blank" rel="noopener">Sørlandet sykehus: Rettighetsbrosjyre 2025</a></li>
+      <li><a href="https://www.udir.no/laring-og-trivsel/spesialpedagogikk/spesialpedagogisk-hjelp/Spesialpedagogisk-hjelp/Retten/" target="_blank" rel="noopener">Udir: Retten til spesialpedagogisk hjelp</a> og <a href="https://www.udir.no/regelverk-og-tilsyn/skole-og-opplaring/veileder-for-tilpasset-opplaring-og-individuell-tilrettelegging/individuell-tilrettelegging/" target="_blank" rel="noopener">Individuell tilrettelegging</a></li>
+      <li><a href="https://www.regjeringen.no/no/tema/utdanning/grunnopplaring/artikler/skolefritidsordningen-sfo/id434946/" target="_blank" rel="noopener">Regjeringen: Skolefritidsordningen</a></li>
+      <li><a href="https://ofk.no/tjenester/skole-og-opplaring/opplaring-i-skole/soke-skoleplass/fortrinnsrett-individuell-behandling-eller-tilrettelegging.186821.aspx" target="_blank" rel="noopener">Østfold fylkeskommune: Fortrinnsrett og individuell behandling</a>, <a href="https://www.udir.no/regelverk-og-tilsyn/skole-og-opplaring/retten-til-videregaende-opplaring/fullforingsretten-vgo-individuelt-tilrettelagt-opplaring/" target="_blank" rel="noopener">Udir: Fullføringsretten</a>, <a href="https://www.telemarkfylke.no/globalassets/tfk/dokumenter/samferdsel/kollektiv-og-mobilitet/skoleskyss/retningslinjer-skuleskyss-grunnskule-fra-skulearet-2024-2025-og-vidare.pdf" target="_blank" rel="noopener">Telemark fylkeskommune: Retningslinjer for skoleskyss</a></li>
+      <li><a href="https://www.nav.no/pleiepenger-barn" target="_blank" rel="noopener">Nav: Pleiepenger for sykt barn</a> og <a href="https://www.regjeringen.no/contentassets/bd58818a87cc4a109a6d29b4d0dc615a/rundskriv_i-9-2015_bpa.pdf" target="_blank" rel="noopener">Rundskriv om BPA</a></li>
+      <li><a href="https://www.helsedirektoratet.no/rundskriv/helse-og-omsorgstjenesteloven-med-kommentarer/kommunenes-ansvar-for-helse-og-omsorgstjenester/-3-6-kommunens-ansvar-overfor-parorende" target="_blank" rel="noopener">Helsedirektoratet: Kommunens ansvar overfor pårørende</a> og <a href="https://www.helsedirektoratet.no/veiledere/rehabilitering-habilitering-individuell-plan-og-koordinator" target="_blank" rel="noopener">Habilitering, individuell plan og koordinator</a></li>
+      <li><a href="https://snl.no/vergem%C3%A5lsloven" target="_blank" rel="noopener">Store norske leksikon: Vergemålsloven</a></li>
+    </ul>
+  </footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}},keys:function(){try{return Object.keys(localStorage)}catch(e){return []}}};
+/* Versjon på lagrede data. Øk tallet og legg til en overgang i migrer() når formatet endres. */
+var DATAVERSJON='2';
+/* Fast nøkkel for et sjekklistepunkt, laget av teksten. Flyttes punktet, følger avhukingen med. Endres teksten, nullstilles avhukingen. */
+function nokkel(t){var h=5381;for(var i=0;i<t.length;i++){h=((h<<5)+h+t.charCodeAt(i))|0}return (h>>>0).toString(36)}
+var state={door:store.get('rk-door')||'forelder',phase:store.get('rk-phase')||'diagnose',tab:'livslop'};
+
+/* Klagefrister: ett sted for hele siden. Endres en frist, endres den her og ingen andre steder.
+   I teksten skrives fristen som [[frist:nav]], [[frist:forv]] eller [[frist:helse]]. */
+var FRISTER={
+  nav:{tekst:'seks uker',kort:'6 uker',dager:42,grunnlag:'folketrygdloven § 21-12'},
+  forv:{tekst:'tre uker',kort:'3 uker',dager:21,grunnlag:'forvaltningsloven § 29'},
+  helse:{tekst:'fire uker',kort:'4 uker',dager:28,grunnlag:'pasient- og brukerrettighetsloven § 7-5'}
+};
+var KLAGEVEIER=[
+  {fra:'Nav',frist:'nav',instans:'Nav klageinstans'},
+  {fra:'Kommunen: helse, omsorg, avlastning, BPA',frist:'helse',instans:'Statsforvalteren'},
+  {fra:'Kommunen: barnehage og grunnskole',frist:'forv',instans:'Statsforvalteren'},
+  {fra:'Fylkeskommunen: videregående',frist:'forv',instans:'Statsforvalteren'},
+  {fra:'Statsforvalteren: vergemål',frist:'forv',instans:'Statens sivilrettsforvaltning'}
+];
+function F(s){return s.replace(/\[\[frist:(\w+)\]\]/g,function(m,k){return FRISTER[k]?FRISTER[k].tekst:m})}
+
+/* Stemme: {forelder-tekst|du-tekst} */
+function V(s,ph){var parent=state.door==='forelder'||(ph&&ph.parentOnly);return F(s).replace(/\{([^|{}]*)\|([^{}]*)\}/g,function(m,a,b){return parent?a:b})}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+
+var KLAGE_TPL={title:'Klage på vedtak',text:'Til [instans som fattet vedtaket]\n\nKlage på vedtak av [dato], saksnummer [nr.]\n\nJeg klager på vedtaket om [hva det gjelder].\n\nDette er jeg uenig i:\n[Beskriv kort hva som er feil eller mangler.]\n\nDette mener jeg er riktig:\n[Hva du ber om.]\n\nVedlegg: [erklæringer, uttalelser]\n\nJeg ber om innsyn i dokumentene i saken.\n\nHilsen [navn, fødselsdato, telefon]'};
+
+var PHASES=[
+{id:'diagnose',name:'Diagnose eller mistanke',span:'0 år og opp',parentOnly:true,
+ intro:'Når barnet ditt får en diagnose, eller dere ser at noe er annerledes, kommer mye på en gang. Du trenger ikke ordne alt den første måneden. Begynn med det som gir deg en fast person å forholde deg til.',
+ start:'Skriv til koordinerende enhet i kommunen og be om at retten til barnekoordinator blir vurdert. Da får dere én person som skal hjelpe dere med resten.',
+ when:[['De første ukene','Snakk med helsestasjonen eller fastlegen. Be om henvisning til habiliteringstjenesten for barn og unge hvis det er aktuelt.'],['De første månedene','Be om barnekoordinator og individuell plan. Søk Nav om ekstra omsorgsdager og eventuelt hjelpestønad.'],['Hele veien','Lag en mappe med alle brev og vedtak, og skriv ned hvem dere snakker med og hva som blir sagt. Mange foreldre opplever det som nyttig å snakke med andre i samme situasjon, for eksempel gjennom en diagnoseforening.']],
+ areas:[
+  {t:'Utredning og habilitering',s:'Hvem følger opp helsen',has:['Barn med medfødte eller tidlige funksjonsnedsettelser kan få oppfølging fra habiliteringstjenesten for barn og unge. Den gjelder fra 0 til 18 år.','Helsestasjonen og fastlegen er fortsatt viktige for den vanlige oppfølgingen.'],who:['Fastlegen eller helsestasjonen.','Barneavdelingen ved sykehuset, hvis dere allerede er der.'],how:['Be fastlegen om henvisning.','Ta med notater om hva dere har sett hjemme. Det hjelper legen å beskrive behovet.'],no:['Får dere ikke rett til helsehjelp i spesialisthelsetjenesten, kan dere klage til Statsforvalteren.','Pasient- og brukerombudet hjelper gratis.']},
+  {t:'Barnekoordinator og individuell plan',s:'Én person som holder trådene',has:['Familier med et barn med alvorlig sykdom, skade eller funksjonsnedsettelse, som trenger langvarige og sammensatte tjenester, har rett til barnekoordinator.','Retten kan gjelde allerede i svangerskapet.','Barn med behov for langvarige og koordinerte tjenester har rett til individuell plan.'],who:['Koordinerende enhet i kommunen.'],how:['Be skriftlig. Bruk malen nederst på siden.','Si gjerne hvem dere ønsker som koordinator.'],no:['Mener dere at retten er brutt, kan dere klage. Klagen går til Statsforvalteren.']},
+  {t:'Penger og fri fra jobb',s:'Nav-ordninger for foreldre',has:['<strong>Ekstra omsorgsdager:</strong> 10 ekstra dager i året per barn, eller 20 hvis du er alene om omsorgen, når barnet er kronisk sykt eller har en funksjonsnedsettelse. Gjelder ut kalenderåret barnet fyller 18.','<strong>Pleiepenger:</strong> når barnet trenger kontinuerlig tilsyn og pleie hele dagen på grunn av sykdom, og følges opp av spesialisthelsetjenesten. Legeerklæringen må komme fra en lege der.','<strong>Opplæringspenger:</strong> når du må lære noe ved en godkjent helseinstitusjon eller et kompetansesenter for å kunne gi omsorg.','<strong>Hjelpestønad:</strong> når barnet trenger mer pleie og tilsyn enn andre barn på samme alder. <strong>Grunnstønad:</strong> til nødvendige ekstrautgifter som varer i to til tre år eller mer. Regjeringen har foreslått endringer i grunnstønaden i statsbudsjettet for 2027, blant annet krav om dokumenterte utgifter for noen grupper. Sjekk nav.no før du søker.'],who:['Nav. Søknadene ligger på nav.no.'],how:['Be legen om erklæring. De fleste søknadene krever det.','Ta vare på kvitteringer for ekstrautgifter, de siste tre til seks månedene.'],no:['Klagefristen for Nav-vedtak er [[frist:nav]].']},
+  {t:'Hjelpemidler',s:'Utstyr og tilpasning',has:['Nav låner ut hjelpemidler som barnet trenger i hverdagen, gjennom hjelpemiddelsentralen.','Kommunen kan gi parkeringstillatelse når barnet har store problemer med å gå. Ledsagerbevis er et kommunalt tilbud, ikke en rett.'],who:['Ergoterapeut eller fysioterapeut i kommunen. Dere kan ta kontakt direkte, uten henvisning.'],how:['Be terapeuten vurdere behovet og søke sammen med dere.','Til parkeringstillatelse trengs legeerklæring.'],no:['Avslag fra Nav: [[frist:nav]]. Avslag fra kommunen: [[frist:forv]].']},
+  {t:'Hjelp hjemme',s:'Avlastning og omsorgsstønad',has:['Kommunen skal ha tilbud om avlastning, opplæring og veiledning, og omsorgsstønad til dem som har særlig tyngende omsorgsarbeid.','Det er ingen rett til en bestemt tjeneste, men kommunen må vurdere behovet konkret.','Foreldre til hjemmeboende barn under 18 kan ha rett til å få avlastning organisert som brukerstyrt personlig assistanse (BPA).'],who:['Tildelingskontoret eller helse- og omsorgstjenesten i kommunen.'],how:['Beskriv en vanlig uke: hvor mange timer omsorgen tar, nattevåk, og hva det gjør med jobb og søsken.','Forslag om avlastningshjem i eget nettverk kan vurderes av kommunen.'],no:['Klagefristen for kommunale vedtak er [[frist:forv]]. Statsforvalteren avgjør klagen.']}
+ ],
+ checks:['Bedt skriftlig om barnekoordinator','Fått henvisning til habilitering','Søkt om ekstra omsorgsdager','Vurdert hjelpestønad og grunnstønad','Snakket med ergoterapeut om hjelpemidler','Startet mappe og logg'],
+ tpls:[{title:'Be om barnekoordinator',text:'Til koordinerende enhet i [kommune]\n\nVi ber om at retten til barnekoordinator blir vurdert for familien vår.\n\nBarnet vårt, [navn, fødselsdato], har [kort om diagnose eller behov]. Vi har kontakt med [helsestasjon, fastlege, sykehus, barnehage] og forventer å trenge tjenester over lang tid.\n\nVi ber også om informasjon om individuell plan.\n\nVi ber om skriftlig svar.\n\nHilsen [navn, telefon]'}]},
+
+{id:'barnehage',name:'Barnehage og skolestart',span:'1–10 år',parentOnly:true,
+ intro:'Barnehagen og skolen skal tilpasses barnet. Det meste av retten går gjennom PP-tjenesten (PPT), som vurderer behovet, og et vedtak fra kommunen. Uten vedtak er det vanskelig å kreve noe.',
+ start:'Be barnehagen eller skolen om å melde barnet til PPT. Det krever samtykke fra dere. Be om at overgangen til skolen planlegges minst et år før skolestart.',
+ when:[['Før skolealder','Barnet kan ha rett til spesialpedagogisk hjelp, også om det ikke går i barnehage.'],['Året før skolestart','Overgangsmøte mellom barnehage, skole, PPT og dere. PPT lager ny sakkyndig vurdering for skolen.'],['Våren før skolestart','Kommunen fatter vedtak om tilrettelegging på skolen. Det bør være klart før sommeren.'],['Hvert skoleår','Følg med på at vedtaket og opplæringsplanen faktisk følges.']],
+ areas:[
+  {t:'Spesialpedagogisk hjelp før skolealder',s:'Barnehageloven § 31',has:['Barn under skolealder som har særlig behov for spesialpedagogisk hjelp, har rett til det.','Retten gjelder uansett om barnet går i barnehage.'],who:['Barnehagen, helsestasjonen eller PPT direkte.'],how:['Dere må samtykke både til at PPT vurderer barnet og til selve hjelpen.','PPT lager en sakkyndig vurdering. Kommunen fatter vedtak.','Hjelpen skal så langt det er mulig utformes sammen med dere.'],no:['Klage til kommunen innen [[frist:forv]]. Statsforvalteren avgjør klagen.']},
+  {t:'Tilrettelagt barnehagetilbud',s:'Barnehageloven § 37',has:['Barn med nedsatt funksjonsevne har rett til egnet individuell tilrettelegging av barnehagetilbudet.','Barn med vedtak om spesialpedagogisk hjelp kan ha rett til gratis skyss.'],who:['Barnehagen og kommunen.'],how:['Søk kommunen. Beskriv hva barnet trenger for å kunne delta.'],no:['Klage til kommunen innen [[frist:forv]].']},
+  {t:'Individuell tilrettelegging i skolen',s:'Opplæringslova kapittel 11',has:['<strong>Personlig assistanse</strong> (§ 11-4): hjelp til å delta i undervisning, sosialt, med kommunikasjon eller personlig stell.','<strong>Fysisk tilrettelegging og tekniske hjelpemidler</strong> (§ 11-5).','<strong>Individuelt tilrettelagt opplæring</strong> (§ 11-6): når barnet trenger det for å få et forsvarlig utbytte av opplæringen.'],who:['Skolen og PPT. Kommunen fatter vedtak.'],how:['Individuelt tilrettelagt opplæring krever sakkyndig vurdering fra PPT og samtykke. Foreldre samtykker til barnet er 15, deretter eleven selv.','Personlig assistanse og fysisk tilrettelegging krever ikke sakkyndig vurdering.'],no:['Klage til kommunen innen [[frist:forv]]. Statsforvalteren avgjør klagen.']},
+  {t:'SFO og skyss',s:'Hverdagen rundt skoledagen',has:['Alle elever på 1. til 3. trinn har rett til 12 timer gratis SFO i uka fra august 2026.','Kommunen skal ha SFO-tilbud til barn med særskilte behov fra 1. til 7. trinn.','SFO er gratis for elever med særskilte behov på 5. til 7. trinn.','Elever som trenger skyss på grunn av funksjonsnedsettelse, skade eller sykdom, har rett til gratis skyss uavhengig av avstand (opplæringslova § 4-1).'],who:['Kommunen for SFO.','Fylkeskommunen for skyss.'],how:['Søk SFO som vanlig, og be om tilpasning.','Søk skyss hos fylkeskommunen, ofte via skolen. Legg ved legeerklæring som beskriver behovet. Den må fornyes for hver periode.'],no:['Klag innen [[frist:forv]]. Klageinstansen står i vedtaket.']}
+ ],
+ checks:['Barnet er meldt til PPT','Vedtak om spesialpedagogisk hjelp eller tilrettelegging er på plass','Overgangsmøte barnehage–skole er avtalt','Vedtak for skolen er klart før sommeren','SFO og skyss er avklart'],
+ tpls:[{title:'Be om overgangsmøte før skolestart',text:'Til [rektor ved skolen] og [styrer i barnehagen]\n\nBarnet vårt, [navn, fødselsdato], begynner på skolen høsten [år]. Barnet har [vedtak om spesialpedagogisk hjelp / tilrettelegging].\n\nVi ber om et overgangsmøte senest [dato], med barnehagen, skolen, PPT og oss.\n\nVi vil avklare:\n– ny sakkyndig vurdering fra PPT\n– hvilken tilrettelegging som skal være på plass fra første skoledag\n– SFO og skyss\n\nHilsen [navn, telefon]'}]},
+
+{id:'vgs',name:'Til videregående',span:'15–16 år',parentOnly:false,
+ intro:'{Når ungdommen går fra ungdomsskole til videregående, går ansvaret over fra kommunen til fylkeskommunen. Nye mennesker, nye vedtak og nye frister.|Når du går fra ungdomsskole til videregående, går ansvaret over fra kommunen til fylkeskommunen. Nye mennesker, nye vedtak og nye frister.}',
+ start:'{Høsten i 10. trinn: be ungdomsskolen og PPT om å starte søknadsarbeidet. Søknad om fortrinnsrett eller individuell behandling må sendes innen 1. februar.|Høsten i 10. trinn: be rådgiveren og PPT om å starte søknadsarbeidet. Søknad om fortrinnsrett eller individuell behandling må sendes innen 1. februar.}',
+ when:[['Høsten i 10. trinn','Si fra tidlig hvis skolebygget må tilpasses. Fylkene ber om dette allerede om høsten.'],['1. februar','Søknadsfrist for fortrinnsrett og individuell behandling, på vigo.no.'],['1. mars','Vanlig søknadsfrist.'],['Før skolestart','Vedtak om tilrettelegging fra fylkeskommunen bør være klart.'],['16 år','{Ungdommen blir helserettslig myndig og bestemmer selv over helsehjelp.|Du blir helserettslig myndig og bestemmer selv over helsehjelpen din.}']],
+ areas:[
+  {t:'Inntak',s:'Fortrinnsrett og individuell behandling',has:['Noen elever kan få fortrinnsrett til et utdanningsprogram, eller bli tatt inn etter en individuell vurdering.'],who:['Rådgiveren på ungdomsskolen og fylkeskommunens inntakskontor.'],how:['Søk på vigo.no innen 1. februar.','Legg ved fylkeskommunens skjema og dokumentasjon, som sakkyndig vurdering eller erklæring fra lege.'],no:['Klage på inntaksvedtak går til fylkeskommunen innen [[frist:forv]].']},
+  {t:'Tilrettelegging i videregående',s:'Samme rettigheter, ny instans',has:['Rettighetene i opplæringslova kapittel 11 gjelder også i videregående: personlig assistanse, fysisk tilrettelegging og individuelt tilrettelagt opplæring.','Retten til videregående varer til man har studie- eller yrkeskompetanse, men ikke lenger enn skoleåret man fyller 24. For elever med individuelt tilrettelagt opplæring er retten ikke begrenset til tre år.'],who:['Den videregående skolen og PPT i fylket. Fylkeskommunen fatter vedtak.'],how:['{Fra 15 år samtykker ungdommen selv til sakkyndig vurdering og vedtak.|Fra 15 år samtykker du selv til sakkyndig vurdering og vedtak.}','Be om at vedtaket fra ungdomsskolen og den sakkyndige vurderingen sendes videre.'],no:['Klage til fylkeskommunen innen [[frist:forv]]. Statsforvalteren avgjør klagen.']},
+  {t:'Koordinering mellom to nivåer',s:'Kommune og fylke samtidig',has:['Helse- og omsorgstjenestene er fortsatt kommunens ansvar. Skolen er fylkets.','Barnekoordinator og individuell plan skal binde dette sammen.'],who:['Barnekoordinator eller koordinerende enhet.'],how:['Be om et møte der både kommunen og den nye skolen er med, før skolestart.'],no:['Brudd på retten til koordinator kan klages til Statsforvalteren.']}
+ ],
+ checks:['Rådgiver og PPT har startet søknadsarbeidet','Behov for tilpasset bygg er meldt','Søkt fortrinnsrett eller individuell behandling innen 1. februar','Vedtak om tilrettelegging er klart før skolestart','Møte med kommunen og ny skole er holdt'],
+ tpls:[]},
+
+{id:'18',name:'Fylt 18 år',span:'14–18 år',parentOnly:false,
+ intro:'{Når barnet ditt fyller 18, blir det myndig. Mye av det dere har bygget opp, endrer seg samtidig: hvem som bestemmer, hvilke penger dere får, og hvem som følger opp helsen.|Når du fyller 18, blir du myndig. Samtidig endrer mye seg: hvem som bestemmer over deg, hvilke penger du får, og hvem som følger opp helsen din.} Det meste kan forberedes. Det som ikke forberedes, faller ofte bort.',
+ start:'{Senest et år før 18-årsdagen: be koordinerende enhet i kommunen om et overgangsmøte. Be om at fastlege, habilitering, skole og Nav deltar, og at ungdommen er med.|Senest et år før du fyller 18: be koordinerende enhet i kommunen om et overgangsmøte. Be om at fastlegen, habiliteringen, skolen og Nav er med. Du har rett til å være med selv.}',
+ when:[['12 år','{Foreldre kan ikke lenger se nye opplysninger på barnets sider på Helsenorge. Det som ble registrert før barnet fylte 12, kan de fortsatt se.|Foreldrene dine kan ikke lenger se nye opplysninger på Helsenorge-siden din. Det som ble registrert før du fylte 12, kan de fortsatt se.}'],['14–15 år','{Begynn å snakke med ungdommen om voksenlivet: skole, arbeid, bolig og hvem som skal bestemme.|Begynn å tenke på voksenlivet: skole, arbeid, bolig og hvem som skal bestemme.} Planlegging som starter tidlig og skjer gradvis, gir tryggere overganger.'],['16 år','{Ungdommen blir helserettslig myndig og bestemmer som hovedregel selv over helsehjelpen. Foreldre skal likevel få den informasjonen de trenger for å ivareta foreldreansvaret frem til 18 år.|Du blir helserettslig myndig og bestemmer som hovedregel selv over helsehjelpen din.}'],['17 år','Overgangsmøte. Avklar behov for verge, hvem som blir koordinator etter 18, og henvisning til voksenhabilitering.'],['17 år og 9 mnd','Søk arbeidsavklaringspenger eller uføretrygd hvis det er aktuelt. Nav anbefaler å søke et par måneder før 18-årsdagen.'],['18 år','Myndig. Forhøyet hjelpestønad og grunnstønad til klesslitasje stopper. Retten til barnekoordinator gjelder ikke lenger.']],
+ areas:[
+  {t:'Hvem bestemmer?',s:'Samtykke, verge og fullmakt',has:['Ved 18 år er man myndig og bestemmer selv over penger og avtaler.','{Trenger ungdommen|Trenger du} støtte til å ta beslutninger, kan Statsforvalteren opprette vergemål.','Vergemål er som hovedregel frivillig og krever samtykke.'],who:['Statsforvalteren i fylket der {ungdommen|du} er folkeregistrert.','Les mer på vergemal.no.'],how:['Send begjæring om vergemål før 18-årsdagen. Da kan vergemålet gjelde uten opphold fra dagen {ungdommen|du} blir myndig.','Legeerklæring må legges ved.','Fremtidsfullmakt er et alternativ, men kan bare opprettes etter fylte 18.'],no:['Vedtak fra Statsforvalteren kan påklages. Fristen står i vedtaksbrevet.']},
+  {t:'Penger fra Nav',s:'Hva stopper, hva fortsetter, hva er nytt',has:['<strong>Forhøyet hjelpestønad</strong> (sats 2–4) gis til og med måneden man fyller 18. Over 18 er sats 1 det høyeste.','<strong>Grunnstønad til klesslitasje</strong> stopper automatisk ved 18. Søk på nytt hvis behovet er der. Annen grunnstønad fortsetter vanligvis.','<strong>Pleiepenger</strong> etter 18 gis bare når personen er utviklingshemmet, svært alvorlig syk, ikke kan være alene og har vært behandlet i spesialisthelsetjenesten.','<strong>Ekstra omsorgsdager</strong> gjelder ut kalenderåret man fyller 18.','<strong>Nytt fra 18 år:</strong> arbeidsavklaringspenger og uføretrygd kan gis. <strong>Ung ufør</strong> gir høyere minstesats når man ble alvorlig og varig syk før 26 år, og lege har dokumentert det.'],who:['Nav. Søknadene ligger på nav.no.','Be om en samtale med Nav-veileder om arbeidsevne.'],how:['Søk et par måneder før 18-årsdagen.','{Fra 18 år må ungdommen søke selv, eller gi dere fullmakt på nav.no.|Fra 18 år søker du selv. Du kan gi foreldrene dine fullmakt på nav.no.}'],no:['Klagefristen for Nav-vedtak er [[frist:nav]].']},
+  {t:'Koordinator og plan',s:'Fra barnekoordinator til koordinator',has:['Retten til barnekoordinator gjelder i hovedsak til 18 år.','Retten til koordinator og individuell plan gjelder uansett alder, når man trenger langvarige og koordinerte tjenester.'],who:['Koordinerende enhet i kommunen.'],how:['Be skriftlig om koordinator fra 18 år, og om at den individuelle planen oppdateres før overgangen.','Si hvem {ungdommen|du} ønsker som koordinator.'],no:['Mener du at retten er brutt, kan du klage. Klagen går til Statsforvalteren.']},
+  {t:'Helse og habilitering',s:'Fra barne- til voksentjenester',has:['Barnehabilitering gjelder til 18 år. Voksenhabilitering er for voksne med medfødte eller tidlige, sammensatte funksjonsnedsettelser.','Etter 18 går kontakten med sykehuset oftest via fastlegen. Direkte kontakt med barneavdelingen faller ofte bort.'],who:['Barnehabiliteringen og fastlegen.'],how:['Be barnehabiliteringen ta initiativ til overgangen i god tid før 18.','Sørg for at fastlegen er med i overgangsmøtet.'],no:['Pasient- og brukerombudet hjelper gratis.']},
+  {t:'Hjelp i hverdagen',s:'Avlastning, BPA, omsorgsstønad',has:['Kommunale tjenester stopper ikke ved 18, men vedtak blir ofte vurdert på nytt.','Avlastning til foreldre organisert som BPA gjelder for barn under 18. Etter 18 kan den unge selv ha rett til BPA.'],who:['Tildelingskontoret eller helse- og omsorgstjenesten i kommunen.'],how:['Sjekk sluttdato på alle vedtak. Søk om nye i god tid.','Legg alle vedtak inn i Mitt kart.'],no:['Klagefristen for kommunale vedtak er [[frist:forv]]. Statsforvalteren avgjør klagen.']}
+ ],
+ checks:['Bedt om overgangsmøte','Avklart om det trengs verge, og sendt begjæring','Avklart hvem som blir koordinator etter 18','Henvisning til voksenhabilitering er sendt','Sjekket sluttdato på alle kommunale vedtak','Søkt Nav om ytelser som starter ved 18','Fullmakt på nav.no og Helsenorge er avklart'],
+ tpls:[{title:'Be om overgangsmøte',text:'Til koordinerende enhet i [kommune]\n\nJeg ber om et overgangsmøte for [navn, fødselsdato], som fyller 18 år [dato].\n\nVi ønsker at disse deltar: fastlege, barnehabiliteringen, skolen, Nav og nåværende koordinator.\n\nPå møtet vil vi avklare:\n– hvem som blir koordinator etter 18 år, og oppdatering av individuell plan\n– behov for vergemål eller fullmakter\n– henvisning til voksenhabilitering\n– hvilke vedtak som må fornyes, og hvilke Nav-ytelser som endres\n\nJeg ber om skriftlig svar.\n\nHilsen [navn, telefon]'}]},
+
+{id:'arbeid',name:'Utdanning, arbeid, bolig',span:'18–30 år',parentOnly:false,
+ intro:'{Etter skolen skal den unge finne sin plass: studier, arbeid eller dagtilbud, og kanskje egen bolig. Nav og kommunen blir de viktigste instansene, og den unge er nå den som søker.|Etter skolen skal du finne din plass: studier, arbeid eller dagtilbud, og kanskje egen bolig. Nav og kommunen blir de viktigste instansene, og nå er det du som søker.}',
+ start:'{Be Nav om en samtale med veileder og en vurdering av arbeidsevnen. Den avgjør hvilke tiltak og ytelser som er aktuelle.|Be Nav om en samtale med veileder og en vurdering av arbeidsevnen din. Den avgjør hvilke tiltak og ytelser som er aktuelle.}',
+ when:[['Siste år i skolen','Snakk med Nav og skolen om hva som skal skje etterpå.'],['Etter skolen','Arbeidsevnevurdering, arbeidsrettede tiltak eller studier.'],['Før flytting','Søk kommunen om bolig og tjenester i god tid. Ventetiden kan være lang.']],
+ areas:[
+  {t:'Arbeid og Nav',s:'Fra skole til jobb',has:['Nav vurderer arbeidsevnen og kan gi arbeidsrettede tiltak, for eksempel arbeidstrening og oppfølging.','Arbeidsavklaringspenger kan gis mens arbeidsevnen avklares.','<strong>Varig tilrettelagt arbeid</strong> er for dem som har eller snart får uføretrygd, og trenger tilrettelegging og oppfølging. Man beholder uføretrygden og får arbeidskontrakt.'],who:['Nav-kontoret der {den unge|du} bor.'],how:['Be om arbeidsevnevurdering.','Ta med hva {den unge|du} er god på og liker, ikke bare begrensningene.'],no:['Klage på Nav-vedtak innen [[frist:nav]].']},
+  {t:'Studier',s:'Tilrettelegging i høyere utdanning',has:['Universiteter, høyskoler og fagskoler skal tilrettelegge for studenter med funksjonsnedsettelse, for eksempel ved eksamen.','Nav kan låne ut hjelpemidler som trengs for å studere.'],who:['Studiestedets kontor for tilrettelegging.'],how:['Ta kontakt før studiestart. Ha dokumentasjon klar.'],no:['Avslag på tilrettelegging kan klages til studiestedet. Fristen står i vedtaket.']},
+  {t:'Bolig',s:'Egen bolig og tjenester der',has:['Kommunen kan tilby tilrettelagt bolig og startlån.','Tjenester som praktisk bistand og helsehjelp følger behovet, ikke adressen.'],who:['Kommunens boligkontor og tildelingskontor.'],how:['Søk tidlig, gjerne et par år før ønsket flytting.','Søk tjenester i den nye boligen i samme runde.'],no:['Kommunale vedtak kan klages innen [[frist:forv]].']},
+  {t:'Brukerstyrt personlig assistanse',s:'BPA',has:['Personer under 67 år med langvarig og stort behov for personlig assistanse har rett til å få tjenestene organisert som BPA.','Retten gjelder ved behov på minst 32 timer i uken. Ved 25 til 32 timer gjelder retten også, med mindre kommunen kan dokumentere at BPA blir vesentlig dyrere.'],who:['Tildelingskontoret i kommunen.'],how:['Beskriv behovet time for time gjennom en vanlig uke.','{Den unge|Du} kan selv være arbeidsleder, eller få hjelp til det.'],no:['Klage til kommunen innen [[frist:forv]]. Statsforvalteren avgjør klagen.']}
+ ],
+ checks:['Samtale med Nav-veileder er holdt','Arbeidsevnevurdering er gjort','Tilrettelegging på studiested eller jobb er avklart','Søkt om bolig og tjenester','Vurdert BPA'],
+ tpls:[{title:'Søknad om BPA',text:'Til tildelingskontoret i [kommune]\n\nJeg søker om å få tjenestene mine organisert som brukerstyrt personlig assistanse (BPA).\n\nJeg heter [navn, fødselsdato] og har behov for hjelp til [beskriv kort].\n\nI en vanlig uke trenger jeg hjelp omtrent [antall] timer. Vedlagt er en oversikt dag for dag.\n\nJeg ønsker å være arbeidsleder selv / med støtte fra [navn].\n\nHilsen [navn, telefon]'}]},
+
+{id:'voksen',name:'Voksenlivet',span:'Hele livet',parentOnly:false,
+ intro:'{Som voksen er det den voksne selv som eier rettighetene sine. Foreldre og andre pårørende har egne rettigheter, og egne behov for støtte.|Som voksen eier du rettighetene dine selv. Behovene endrer seg over tid, og vedtak må fornyes. Pårørende rundt deg har egne rettigheter.}',
+ start:'Legg alle vedtak inn i Mitt kart. Sett deg en fast dato hvert år for å gå gjennom dem, gjerne sammen med koordinatoren.',
+ when:[['Hvert år','Gå gjennom vedtak, sluttdatoer og individuell plan.'],['Når noe endrer seg','Meld fra til Nav og kommunen. Endringer kan gi rett til mer, eller endre det du har.'],['Ved eldre alder','Behovene endrer seg. BPA-retten gjelder til 67 år, deretter vurderes tjenestene på nytt.']],
+ areas:[
+  {t:'Vedtak som går ut',s:'Fornyelse og endringer',has:['Mange vedtak har en sluttdato. Når den passeres, stopper tjenesten.','Nav vurderer enkelte stønader på nytt med jevne mellomrom.'],who:['Den som fattet vedtaket.'],how:['Søk om fornyelse i god tid før sluttdatoen.','Meld fra når behovet endrer seg.'],no:['Se fanen Avslag og klage.']},
+  {t:'Koordinator og plan',s:'Fortsatt én fast person',has:['Retten til koordinator og individuell plan gjelder uansett alder.'],who:['Koordinerende enhet i kommunen.'],how:['Be om nytt møte med koordinatoren når planen ikke lenger stemmer.'],no:['Klage til Statsforvalteren.']},
+  {t:'Pårørende',s:'Støtte til dem som gir omsorg',has:['Kommunen skal ha tilbud om opplæring og veiledning, avlastning og omsorgsstønad til pårørende med særlig tyngende omsorgsarbeid.','Kommunen må vurdere behovet konkret og legge stor vekt på ønskene til både pårørende og den som trenger omsorg.','Den som gir mye omsorg, kan få pensjonsopptjening fra Nav.'],who:['Tildelingskontoret i kommunen. Nav for pensjonsopptjening.'],how:['Beskriv omfang i timer, belastning, varighet og tapt inntekt.'],no:['Pårørende kan selv klage. Fristen er [[frist:forv]].']},
+  {t:'Hjelp til å stå på',s:'Når det blir tungt',has:['Pasient- og brukerombudet hjelper gratis i saker om helse- og omsorgstjenester.','Brukerorganisasjoner har ofte rettighetsrådgivning og likepersoner.'],who:['Pasient- og brukerombudet i fylket.','Brukerorganisasjonen for diagnosen.'],how:['Ta med Mitt kart og mappen med vedtak når du ber om hjelp.'],no:['Sivilombudet kan se på saken når klageinstansen har sagt sitt.']}
+ ],
+ checks:['Alle vedtak ligger i Mitt kart','Fast dato for årlig gjennomgang er satt','Individuell plan er oppdatert','Pårørende har fått vurdert sitt behov for støtte'],
+ tpls:[]}
+];
+
+var MEETINGS=[
+{id:'koordinator',name:'Første møte med kommunen',when:'Etter diagnose, eller når mye skjer på en gang',who:'Koordinerende enhet eller barnekoordinator',goal:'Få én fast kontaktperson og en plan for hvem som gjør hva',
+ before:['Skriv ned hvilke instanser dere har kontakt med i dag.','Skriv en kort beskrivelse av en vanlig uke: hva er tyngst?','Ta med kopier av brev, vedtak og erklæringer.'],
+ open:'{Takk for at dere tok dere tid. Vi har et barn som trenger hjelp fra mange steder, og vi bruker mye tid på å holde oversikt. Vi ønsker barnekoordinator og en individuell plan, og vi vil gjerne bruke dette møtet til å bli enige om neste steg.|Takk for at dere tok dere tid. Jeg trenger hjelp fra flere steder samtidig, og det er krevende å holde oversikt. Jeg ønsker en koordinator og en individuell plan, og vil gjerne bli enige om neste steg i dag.}',
+ ask:['Hva kan du hjelpe {oss|meg} med: innkalle til møter, gi informasjon om rettigheter, eller også hjelpe med søknader? Kan vi skrive det ned?','Hvem blir {vår barnekoordinator|min koordinator}, og hvordan når vi den personen?','Hvilke tjenester mener dere vi bør søke om nå?','Hvem andre bør være med i et samarbeidsmøte?','Når kan første møte om individuell plan holdes?','Hvordan får vi svaret skriftlig?'],
+ push:[['Vi har ikke kapasitet til koordinator nå.','Jeg forstår at det er travelt. Retten avhenger av behovet, ikke kapasiteten. Kan jeg få svaret som et skriftlig vedtak?'],['Dere har jo allerede kontakt med helsestasjonen.','Ja, men vi trenger én som ser helheten. Kan dere skrive i referatet hvem som har det ansvaret?'],['Det må dere søke om på et skjema.','Kan du vise meg hvilket skjema, og kan jeg få hjelp til å fylle det ut?']],
+ close:'Kan vi oppsummere? Jeg har notert at [navn] gjør [oppgave] innen [dato], og at vi møtes igjen [dato]. Får jeg referatet på e-post?',
+ after:['Les referatet og si fra om noe mangler.','Legg avtalte frister inn i Mitt kart.']},
+{id:'ppt',name:'Møte med PPT',when:'Når barnehage eller skole melder behov',who:'PPT, barnehage eller skole, foreldre',goal:'En sakkyndig vurdering som beskriver barnets faktiske behov',
+ before:['Skriv ned hva dere ser hjemme: hva barnet mestrer, og hva som er vanskelig.','Ta med uttalelser fra lege, habilitering eller fysioterapeut.','Tenk gjennom hva dere mener barnet trenger, så konkret som mulig.'],
+ open:'Vi kjenner barnet vårt best hjemme, og vi har skrevet ned det vi ser. Vi vil gjerne at det kommer med i vurderingen. Kan vi begynne med hvordan dere planlegger å utrede?',
+ ask:['Hvordan skal dere utrede, og hvor lang tid tar det?','Hvem snakker dere med, og får vi lese det de sier?','Vil den sakkyndige vurderingen si hvor mange timer og hvilken kompetanse barnet trenger?','Får vi lese et utkast før den er ferdig?','Når fatter kommunen vedtak?'],
+ push:[['Vi skriver ikke timetall i vurderingen.','Det blir vanskelig for kommunen å fatte et klart vedtak uten. Kan dere beskrive omfanget så tydelig som mulig?'],['Barnet fungerer greit i barnehagen.','Det er fint å høre. Hjemme ser vi noe annet. Kan begge deler beskrives i vurderingen?'],['Det er lang ventetid.','Hva kan gjøres i barnehagen eller på skolen mens vi venter? Kan det skrives inn i referatet?']],
+ close:'Da har jeg notert at dere sender vurderingen innen [dato], og at vi får lese den før vedtaket. Stemmer det?',
+ after:['Les den sakkyndige vurderingen nøye. Mangler noe, si fra skriftlig.','Følg med på at kommunen fatter vedtak.']},
+{id:'ip',name:'Samarbeidsmøte og individuell plan',when:'Fast, gjerne to til fire ganger i året',who:'Koordinator, tjenestene rundt {barnet|deg}, {dere|deg}',goal:'At alle vet hvem som gjør hva, og at det faktisk skjer',
+ before:['Les referatet fra forrige møte. Hva ble gjort, og hva ble ikke gjort?','Velg de to eller tre viktigste sakene. Ikke alt kan tas på ett møte.'],
+ open:'Før vi starter, vil jeg gjerne gå gjennom det vi ble enige om sist. Så har jeg to saker jeg ønsker å bruke tid på i dag.',
+ ask:['Hva er status på det vi avtalte sist?','Hvilke vedtak går ut i løpet av det neste halvåret?','Er målene i planen fortsatt riktige?','Hvem tar ansvar for denne saken, og når hører vi fra dere?'],
+ push:[['Det må vi ta opp internt først.','Greit. Når kan jeg få svar, og kan det stå i referatet?'],['Det tar vi på neste møte.','Kan vi i stedet avtale at noen gir svar på e-post innen [dato]?']],
+ close:'Kan vi lese opp de nye oppgavene med navn og dato før vi går?',
+ after:['Oppdater Mitt kart med nye frister.']},
+{id:'overgang',name:'Overgangsmøte',when:'Før skolestart, før videregående og før 18 år',who:'Den som avgir, den som tar imot, koordinator, {dere|deg}',goal:'At ingenting faller bort i overgangen',
+ before:['{Lag sammen med ungdommen en kort side «Om meg»: styrker, behov, hvordan hen kommuniserer og hva som er viktig. Da slipper hen å fortelle historien sin på nytt til hver ny person.|Lag en kort side «Om meg»: styrker, behov, hvordan du kommuniserer og hva som er viktig for deg. Da slipper du å fortelle historien din på nytt til hver ny person.}','Lag en liste over alle vedtak og tjenester dere har i dag, med sluttdatoer. Mitt kart kan kopieres som tekst.','Skriv ned hva som fungerer godt i dag og må videreføres.','{Snakk med ungdommen på forhånd om hva hen vil si selv.|Tenk gjennom hva du vil si selv, og hva du vil at andre skal si for deg.}'],
+ open:'{Vi er her for at overgangen skal bli trygg. Vi har laget en liste over alt barnet har i dag, og vi vil gå gjennom den punkt for punkt, så vi vet hvem som tar over hva.|Jeg er her for at overgangen skal bli trygg. Jeg har laget en liste over alt jeg har i dag, og vil gå gjennom den punkt for punkt, så jeg vet hvem som tar over hva.}',
+ ask:['Hvem tar over ansvaret for hvert punkt på listen?','Hvilke vedtak må søkes på nytt, og når?','Hvem blir koordinator etter overgangen?','{Hvordan blir ungdommen selv involvert videre?|Hvordan sikrer vi at jeg blir hørt videre?}','Hva gjør vi hvis noe stopper opp i overgangen?'],
+ push:[['Det må den nye instansen ta stilling til.','Kan vi avtale nå hvem som sender informasjonen videre, og når?'],['Vedtaket deres gjelder ikke hos oss.','Da ber jeg om at søknaden behandles før [dato], så det ikke blir et opphold.']],
+ close:'Jeg leser opp listen med navn og dato for hvert punkt. Er alle enige?',
+ after:['Sjekk at søknader faktisk er sendt.','Kryss av i sjekklisten for fasen.']},
+{id:'kartlegging',name:'Kartleggingssamtale med kommunen',when:'Ved søknad om avlastning, BPA, omsorgsstønad eller praktisk hjelp',who:'Saksbehandler fra tildelingskontoret',goal:'At saksbehandler forstår det reelle omfanget av behovet',
+ before:['Før en logg over en vanlig uke: hva skjer, når, og hvor lang tid tar det. Ta med netter.','Skriv ned hva dette gjør med jobb, søvn, søsken og helse.','Ikke pynt på det. Beskriv en vanlig dag, ikke en god dag.'],
+ open:'{Jeg har skrevet ned en vanlig uke hos oss, time for time. Jeg vil gjerne gå gjennom den, for det er lett å glemme hvor mye som skjer.|Jeg har skrevet ned en vanlig uke, time for time. Jeg vil gjerne gå gjennom den, for det er lett å glemme hvor mye hjelp jeg trenger.}',
+ ask:['Hvilke tjenester vurderer dere?','Hva legger dere vekt på når dere vurderer omfanget?','Når kan jeg vente vedtak?','Kan jeg lese notatene fra samtalen?'],
+ push:[['Mange familier klarer seg med mindre.','Det kan stemme, men vurderingen skal gjøres for oss. Kan dere se på uken jeg har beskrevet?'],['Det finnes ikke avlastningsplasser nå.','Da ber jeg om et skriftlig vedtak om behovet, og om hvilket tilbud vi får i mellomtiden.'],['Vi kan ikke love noe i dag.','Det forstår jeg. Hvilken dato kan jeg forvente vedtak?']],
+ close:'Kan du lese opp det du har notert om omfanget, så jeg kan rette opp hvis noe er misforstått?',
+ after:['Legg søknadsdato inn i Mitt kart.','Får du avslag: se fanen Avslag og klage.']},
+{id:'nav',name:'Samtale med Nav-veileder',when:'Fra rundt 17 år, og når arbeid eller studier er tema',who:'Nav-veileder',goal:'En arbeidsevnevurdering og en plan som passer',
+ before:['{Hjelp ungdommen å skrive ned hva hen liker, er god til og synes er vanskelig.|Skriv ned hva du liker, er god til og synes er vanskelig.}','Ta med vitnemål og uttalelser fra skole, lege eller habilitering.'],
+ open:'{Vi er her sammen, men det er ungdommen som eier saken. Vi vil gjerne snakke om hva som kan være veien videre.|Jeg vil gjerne snakke om hva som kan være veien videre for meg, og hva Nav kan hjelpe med.}',
+ ask:['Kan dere gjøre en vurdering av arbeidsevnen?','Hvilke tiltak er aktuelle, og hva betyr de i praksis?','Hvilke ytelser bør jeg søke om, og når?','Hvordan gir jeg fullmakt til foreldre eller andre?','Hvem er fast kontaktperson hos dere?'],
+ push:[['Du må prøve deg i arbeid først.','Det vil jeg gjerne. Hvilken type tilrettelegging og oppfølging kan jeg få mens jeg prøver?'],['Det er for tidlig å søke.','Når mener dere det er riktig tid? Kan det skrives i aktivitetsplanen?']],
+ close:'Hva er neste steg, og når hører jeg fra deg?',
+ after:['Les aktivitetsplanen på nav.no.','Legg frister inn i Mitt kart.']},
+{id:'lege',name:'Time for legeerklæring',when:'Når en søknad krever dokumentasjon',who:'Fastlege eller spesialist',goal:'En erklæring som beskriver funksjon og behov, ikke bare diagnose',
+ before:['Finn ut hva søknaden spør om. Ta med skjemaet eller vilkårene.','Skriv ned konkrete eksempler på hva som er vanskelig i hverdagen.'],
+ open:'Jeg søker om [ordning]. Den som avgjør saken, legger vekt på [vilkår]. Kan vi gå gjennom hva erklæringen bør beskrive?',
+ ask:['Kan erklæringen beskrive hva {barnet|jeg} klarer og ikke klarer i hverdagen?','Kan den si noe om hvor lenge behovet vil vare?','Kan jeg få en kopi?'],
+ push:[['Diagnosen sier jo det meste.','Den som avgjør, ser på funksjon og behov. Kan du ta med eksemplene jeg har skrevet ned?']],
+ close:'Når sender du erklæringen, og hvor sender du den?',
+ after:['Sjekk at erklæringen er kommet fram.']}
+];
+var PHASE_MEETINGS={diagnose:['koordinator','kartlegging','lege'],barnehage:['ppt','overgang','ip'],vgs:['overgang','ip','ppt'],'18':['overgang','nav','ip','lege'],arbeid:['nav','kartlegging','ip'],voksen:['ip','kartlegging','lege']};
+state.meeting='koordinator';
+
+var GLOSS=[
+['Vedtak','Et skriftlig svar på en søknad. Et enkeltvedtak skal ha begrunnelse og si hvordan du klager.'],
+['Sakkyndig vurdering','En faglig uttalelse fra PPT om hva barnet trenger i barnehage eller skole. Kommunen bygger vedtaket på den.'],
+['PPT','Pedagogisk-psykologisk tjeneste. Vurderer behov for spesialpedagogisk hjelp og individuell tilrettelegging.'],
+['Koordinerende enhet','Kontoret i kommunen som tar imot ønsker om koordinator og individuell plan.'],
+['Barnekoordinator','En fast person som koordinerer tjenestene for familien når et barn har store og sammensatte behov. Gjelder til 18 år.'],
+['Individuell plan','En plan for personer med langvarige og koordinerte tjenester. Viser mål, tiltak og hvem som gjør hva.'],
+['Habilitering','Oppfølging for medfødte eller tidlige funksjonsnedsettelser. Egne tjenester for barn og for voksne.'],
+['Avlastning','At andre overtar omsorgen en periode, så de som gir omsorg får hvile.'],
+['BPA','Brukerstyrt personlig assistanse. Du styrer selv assistentene og når de jobber.'],
+['Hjelpestønad','Penger fra Nav når man trenger mer pleie og tilsyn enn andre på samme alder.'],
+['Grunnstønad','Penger fra Nav til nødvendige ekstrautgifter på grunn av sykdom eller funksjonsnedsettelse.'],
+['Statsforvalteren','Statens representant i fylket. Avgjør mange klager og oppretter vergemål.'],
+['Helserettslig myndig','Fra 16 år bestemmer man som hovedregel selv over egen helsehjelp.'],
+['Innsyn','Retten til å se dokumentene i saken din.']
+];
+
+/* ---------- Dører og faner ---------- */
+function setDoor(d,fromClick){
+  state.door=d;store.set('rk-door',d);
+  document.querySelectorAll('.door').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.pick===d?'true':'false')});
+  if(fromClick){ if(d==='ung')state.phase='18'; if(d==='voksen')state.phase='voksen'; }
+  renderRoute();renderPhase();renderSearch();renderMeetings();
+}
+document.querySelectorAll('.door').forEach(function(b){b.addEventListener('click',function(){setDoor(b.dataset.pick,true)})});
+
+function setTab(t){
+  state.tab=t;
+  document.querySelectorAll('.tab').forEach(function(b){var on=b.dataset.tab===t;b.setAttribute('aria-selected',on?'true':'false');b.tabIndex=on?0:-1});
+  ['livslop','ordninger','moter','mittkart','klage','ord','om'].forEach(function(id){document.getElementById('tab-'+id).hidden=(id!==t)});
+}
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){setTab(b.dataset.tab)})});
+
+/* ---------- Rutekart ---------- */
+function renderRoute(){
+  var r=document.getElementById('route');r.innerHTML='';
+  PHASES.forEach(function(p){
+    var b=document.createElement('button');b.className='stop';b.dataset.phase=p.id;
+    if(p.id===state.phase)b.setAttribute('aria-current','true');
+    b.innerHTML='<span class="dot"></span><span class="n">'+esc(p.name)+'</span><span class="s">'+esc(p.span)+'</span>';
+    b.addEventListener('click',function(){state.phase=p.id;store.set('rk-phase',p.id);renderRoute();renderPhase()});
+    r.appendChild(b);
+  });
+}
+
+function list(arr,ph){return '<ul>'+arr.map(function(x){return '<li>'+V(x,ph)+'</li>'}).join('')+'</ul>'}
+function tplHTML(t,key){
+  return '<div class="tpl"><div class="rowhead"><h3>'+esc(t.title)+'</h3><button class="btn" data-copy="'+key+'">Kopier</button></div><pre id="'+key+'">'+esc(t.text)+'</pre></div>';
+}
+
+function renderPhase(){
+  var p=PHASES.filter(function(x){return x.id===state.phase})[0]||PHASES[0];
+  var h='';
+  h+='<div class="phase-head"><span class="label">'+esc(p.span)+'</span><h2>'+esc(p.name)+'</h2><p class="lede">'+V(p.intro,p)+'</p>';
+  if(p.parentOnly&&state.door!=='forelder')h+='<p class="parentnote">Denne fasen gjelder barn, og er skrevet til foreldre.</p>';
+  h+='</div>';
+  h+='<div class="start"><span class="label">Start her</span><p>'+V(p.start,p)+'</p></div>';
+  h+='<section><span class="label">Når skjer hva</span><ul class="when">'+p.when.map(function(w){return '<li><span class="t">'+esc(w[0])+'</span><span>'+V(w[1],p)+'</span></li>'}).join('')+'</ul></section>';
+  h+='<section><span class="label">Område for område</span>';
+  p.areas.forEach(function(a,i){
+    h+='<details class="area" id="a-'+p.id+'-'+i+'"'+(i===0?' open':'')+'><summary><h3>'+esc(a.t)+'<span class="sub">'+esc(a.s)+'</span></h3></summary><div class="four">'+
+      '<div class="q"><span class="label">Hva gjelder</span>'+list(a.has,p)+'</div>'+
+      '<div class="q"><span class="label">Hvem spør du</span>'+list(a.who,p)+'</div>'+
+      '<div class="q"><span class="label">Slik gjør du det</span>'+list(a.how,p)+'</div>'+
+      '<div class="q no"><span class="label">Ved avslag</span>'+list(a.no,p)+'</div></div></details>';
+  });
+  h+='</section>';
+  h+='<section><div class="rowhead"><h2>Sjekkliste</h2><span class="progress" id="progress"></span></div><p class="note">Avhukingene lagres bare på denne enheten.</p><ul class="check">';
+  p.checks.forEach(function(c){var id='ck-'+p.id+'-'+nokkel(c);h+='<li><label><input type="checkbox" id="'+id+'"'+(store.get('rk-'+id)==='1'?' checked':'')+'><span>'+esc(c)+'</span></label></li>'});
+  h+='</ul></section>';
+  h+='<section><h2>Møter i denne fasen</h2><p class="note">Manus du kan bruke i møtet.</p><div class="mlinks">'+PHASE_MEETINGS[p.id].map(function(id){var m=MEETINGS.filter(function(x){return x.id===id})[0];return '<button class="btn ghost" data-meet="'+id+'">'+esc(m.name)+'</button>'}).join('')+'</div></section>';
+  var tpls=p.tpls.concat([KLAGE_TPL]);
+  h+='<section><h2>Maler</h2>'+tpls.map(function(t,i){return tplHTML(t,'tpl-'+p.id+'-'+i)}).join('')+'</section>';
+  var el=document.getElementById('phase');el.innerHTML=h;
+  var boxes=el.querySelectorAll('.check input');
+  function prog(){var n=0;boxes.forEach(function(b){if(b.checked)n++});document.getElementById('progress').textContent=n+' av '+boxes.length+' gjort'}
+  boxes.forEach(function(b){b.addEventListener('change',function(){store.set('rk-'+b.id,b.checked?'1':'0');prog()})});
+  prog();
+}
+
+/* ---------- Møter ---------- */
+function meetingText(m){
+  var L=[m.name.toUpperCase(),'Mål: '+V(m.goal),'','FØR MØTET'].concat(m.before.map(function(x){return '– '+V(x)}),['','ÅPNING',V(m.open),'','SPØRSMÅL'],m.ask.map(function(x,i){return (i+1)+'. '+V(x)}),['','HVIS DE SIER'],m.push.map(function(x){return '– «'+x[0]+'» → «'+V(x[1])+'»'}),['','AVSLUTNING',V(m.close),'','ETTER MØTET'],m.after.map(function(x){return '– '+V(x)}),['','NOTATER','','Hvem gjør hva, innen når:','']);
+  return L.join('\n');
+}
+function renderMeetings(){
+  var c=document.getElementById('mchips');c.innerHTML='';
+  MEETINGS.forEach(function(m){var b=document.createElement('button');b.className='chip';b.setAttribute('aria-pressed',m.id===state.meeting?'true':'false');b.textContent=m.name;b.addEventListener('click',function(){state.meeting=m.id;renderMeetings()});c.appendChild(b)});
+  var m=MEETINGS.filter(function(x){return x.id===state.meeting})[0];
+  var h='<div class="mhead"><div class="rowhead"><h2>'+esc(m.name)+'</h2><button class="btn" id="mcopy">Kopier manus</button></div></div>';
+  h+='<div class="mfacts"><div><span class="label">Når</span><span>'+V(m.when)+'</span></div><div><span class="label">Hvem er med</span><span>'+V(m.who)+'</span></div><div><span class="label">Målet</span><span>'+V(m.goal)+'</span></div></div>';
+  h+='<section><span class="label">Før møtet</span><ul class="qs">'+m.before.map(function(x){return '<li>'+V(x)+'</li>'}).join('')+'</ul></section>';
+  h+='<section><span class="label">Åpning</span><div class="say"><p>'+esc(V(m.open))+'</p></div></section>';
+  h+='<section><span class="label">Spørsmål du kan stille</span><ol class="qs">'+m.ask.map(function(x){return '<li>'+V(x)+'</li>'}).join('')+'</ol></section>';
+  h+='<section><span class="label">Når samtalen stopper opp</span><div class="push">'+m.push.map(function(x){return '<div><span class="they">«'+esc(x[0])+'»</span><span class="you">«'+esc(V(x[1]))+'»</span></div>'}).join('')+'</div></section>';
+  h+='<section><span class="label">Avslutning</span><div class="say"><p>'+esc(V(m.close))+'</p></div></section>';
+  h+='<section><span class="label">Etter møtet</span><ul class="qs">'+m.after.map(function(x){return '<li>'+V(x)+'</li>'}).join('')+'</ul></section>';
+  document.getElementById('meeting').innerHTML=h;
+  document.getElementById('mcopy').addEventListener('click',function(e){copyText(meetingText(m),e.currentTarget,null)});
+}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-meet]');if(!b)return;state.meeting=b.dataset.meet;renderMeetings();setTab('moter');window.scrollTo({top:0,behavior:'smooth'})});
+
+/* ---------- Kopier ---------- */
+document.addEventListener('click',function(e){
+  var btn=e.target.closest('[data-copy]');if(!btn)return;
+  var el=document.getElementById(btn.dataset.copy);if(!el)return;
+  copyText(el.textContent,btn,el);
+});
+function copyText(text,btn,selEl){
+  var label=btn.textContent;
+  function fallback(){if(selEl){var r=document.createRange();r.selectNodeContents(selEl);var s=window.getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Markert, kopier selv'}else{btn.textContent='Kunne ikke kopiere'}setTimeout(function(){btn.textContent=label},2500)}
+  try{navigator.clipboard.writeText(text).then(function(){btn.textContent='Kopiert';setTimeout(function(){btn.textContent=label},2000)},fallback)}catch(err){fallback()}
+}
+
+/* ---------- Søk ---------- */
+function strip(s){return s.replace(/<[^>]+>/g,'')}
+function renderSearch(){
+  var q=document.getElementById('q').value.trim().toLowerCase();var ul=document.getElementById('hits');ul.innerHTML='';
+  if(q.length<2)return;
+  var hits=[];
+  PHASES.forEach(function(p){p.areas.forEach(function(a,i){
+    var txt=(a.t+' '+a.s+' '+a.has.join(' ')+' '+a.who.join(' ')+' '+a.how.join(' ')).toLowerCase();
+    if(strip(V(txt,p)).indexOf(q)>-1)hits.push({p:p,a:a,i:i});
+  })});
+  var oh=ORDNINGER.filter(function(o){return o.status!=='livslop'&&strip((o.navn+' '+(o.hva||'')).toLowerCase()).indexOf(q)>-1});
+  if(!hits.length&&!oh.length){ul.innerHTML='<li class="note">Fant ingenting. Prøv et annet ord, eller se Ordlisten.</li>';return}
+  oh.slice(0,4).forEach(function(o){var li=document.createElement('li');var b=document.createElement('button');
+    b.innerHTML='<strong>'+esc(o.navn)+'</strong><small>Alle ordninger A–Å'+(o.status==='kommer'?', kommer':'')+'</small>';
+    b.addEventListener('click',function(){visOrdning(o.id)});li.appendChild(b);ul.appendChild(li)});
+  hits.slice(0,8).forEach(function(h){
+    var li=document.createElement('li');var b=document.createElement('button');
+    b.innerHTML='<strong>'+esc(h.a.t)+'</strong><small>'+esc(h.p.name)+'</small>';
+    b.addEventListener('click',function(){
+      state.phase=h.p.id;store.set('rk-phase',h.p.id);renderRoute();renderPhase();
+      var d=document.getElementById('a-'+h.p.id+'-'+h.i);d.open=true;d.classList.add('flash');d.scrollIntoView({behavior:'smooth',block:'start'});
+      setTimeout(function(){d.classList.remove('flash')},2200);
+    });
+    li.appendChild(b);ul.appendChild(li);
+  });
+}
+document.getElementById('q').addEventListener('input',renderSearch);
+
+/* ---------- Alle ordninger A–Å ----------
+   Én fast mal per ordning. status: 'klar' (ferdig beskrevet og kildesjekket), 'kommer' (fylles ut),
+   'livslop' (beskrevet i livsløpet). se: et ord som finner riktig område i livsløpet, eller '#klage'.
+   klage: 'nav', 'helse' eller 'forv' gir standard klagetekst fra FRISTER. klagetekst: egen tekst i stedet.
+   rad: praktiske råd, skrevet av oss og basert på erfaring. De er ikke regler. */
+var LOVEMAMMAENE='https://lovemammaene.no/en/rettigheter/';
+var KONTROLLERT='3. desember 2026';
+var ORDNINGER=[
+ {id:'pleiepenger',navn:'Pleiepenger',omr:'Penger og fri fra jobb',status:'klar',
+  hva:'Pleiepenger erstatter inntekt når du må være borte fra jobb for å passe på et sykt barn.',
+  vilkar:['Barnet er under 18 år og trenger kontinuerlig tilsyn og pleie hele dagen.','Barnet følges opp av spesialisthelsetjenesten, for eksempel på sykehus. Det gjelder også hjemmesykehus.','Du har vært i arbeid i minst fire uker, har inntekt på minst 68 275 kroner i året og taper minst 20 prosent av arbeidstiden.','Du er under 70 år og medlem av folketrygden.','Det gis ikke pleiepenger når barnet er i et fast omsorgstilbud, som skole eller barnehage, mer enn 80 prosent av uka.'],
+  hvem:['Nav avgjør. Du søker digitalt på nav.no.','Arbeidsgiveren din sender inntektsmelding til Nav.'],
+  soknad:['Legeerklæring fra lege på sykehus eller fra spesialist. Den kan ettersendes.','Søk senest tre måneder etter at pleiepengeperioden starter.'],
+  rad:['Be legen beskrive hvorfor barnet trenger tilsyn hele dagen, ikke bare diagnosen.','Vent ikke med å søke til alt er klart. Send søknaden og ettersend legeerklæringen.','Etter 18 år gjelder strengere regler. Se fasen «Fylt 18 år».'],
+  klage:'nav',relatert:['omsorgsdager','opplaringspenger','hjelpestonad','avlastning','omsorgsstonad'],
+  hjemmel:'Folketrygdloven kapittel 9',
+  kilder:[['Nav: Pleiepenger for sykt barn','https://www.nav.no/pleiepenger-barn']]},
+
+ {id:'avlastning',navn:'Avlastning',omr:'Hjelp i hverdagen',status:'klar',
+  hva:'Avlastning gir den som har særlig tyngende omsorgsarbeid fri og hvile. Det kan være noen timer, et døgn, helger eller dagtilbud, hjemme eller utenfor hjemmet.',
+  vilkar:['Kommunen skal tilby avlastning til pårørende med særlig tyngende omsorgsarbeid, uansett diagnose.','Du har ikke rett til en bestemt form for avlastning. Kommunen må vurdere behovet konkret og legge stor vekt på ønskene deres.','Avlastning er gratis. Kommunen kan ikke ta egenandel, heller ikke for transport til og fra avlastningen.','Kommunen har ansvaret for nødvendig transport til og fra avlastningsstedet.'],
+  hvem:['Kommunen, ofte tildelingskontoret eller tjenestekontoret. Søk skriftlig.'],
+  soknad:['Beskriv omsorgen gjennom et døgn og en uke.','Si hva avlastningen skal gi: søvn, tid til søsken, jobb eller ferie.','En uttalelse fra lege eller annet helsepersonell gjør søknaden sterkere.'],
+  rad:['Beskriv den tyngste dagen, ikke en gjennomsnittsdag.','Spør særskilt om avlastning i ferier. Det blir ofte glemt.','Be om vedtak med antall timer eller døgn, så du ser hva som er lovet.'],
+  klage:'helse',relatert:['omsorgsstonad','stottekontakt','bpa','barnekoordinator','parorende'],
+  hjemmel:'Helse- og omsorgstjenesteloven § 3-6',
+  kilder:[['Helsedirektoratet: Kommuner skal tilby avlastningstiltak','https://www.helsedirektoratet.no/veiledere/parorendeveileder/helseforetak-og-kommuners-plikter-overfor-parorende/plikt-til-parorendeinvolvering-og-stotte/kommuner-skal-tilby-avlastningstiltak-for-a-lette-omsorgsbyrden'],['Helsedirektoratet: Transport til og fra avlastning','https://www.helsedirektoratet.no/lov-og-forskrift/lovfortolkninger/kommunens-ansvar-for-transport-til-og-fra-avlastning']]},
+
+ {id:'omsorgsstonad',navn:'Omsorgsstønad',omr:'Hjelp i hverdagen',status:'klar',
+  hva:'Omsorgsstønad er en godtgjøring fra kommunen til pårørende som gjør særlig tyngende omsorgsarbeid. Det er ikke en lønn.',
+  vilkar:['Omsorgen er særlig tyngende, har et visst omfang og varer over lang tid.','For barn må omsorgen gå ut over det som er vanlig for barn på samme alder.','Kommunen vurderer om omsorgsstønad er den beste løsningen. Du kan få den alene eller sammen med avlastning og veiledning.','Mange kommuner krever at du har søkt hjelpestønad fra Nav.'],
+  hvem:['Kommunen. Kommunene har egne søknadsskjemaer.'],
+  soknad:['Dokumentasjon av omsorgsbehovet, for eksempel legeerklæring.','Regn med en kartleggingssamtale, ofte hjemme hos dere.','Blir stønaden innvilget, skriver dere en kontrakt om timer og godtgjøring.'],
+  rad:['Spør hvordan beløpet regnes ut, og om hjelpestønaden trekkes fra.','Spør hva som skjer med stønaden når barnet fyller 18 år.','Stønaden er skattepliktig og gir pensjonsopptjening. Ta det med når du planlegger økonomien.'],
+  klage:'helse',relatert:['hjelpestonad','avlastning','pensjon','parorende'],
+  hjemmel:'Helse- og omsorgstjenesteloven § 3-6',
+  kilder:[['Oslo kommune: Omsorgsstønad (eksempel fra én kommune)','https://www.oslo.kommune.no/helse-og-omsorg/helsetjenester/informasjon-og-stotte-til-parorende/omsorgsstonad/']]},
+
+ {id:'stottekontakt',navn:'Støttekontakt',omr:'Fritid og deltakelse',status:'klar',
+  hva:'En støttekontakt hjelper deg eller barnet å delta i fritid, for eksempel kino, idrett, kafé eller besøk hjemme.',
+  vilkar:['Gjelder barn, unge, voksne og eldre som trenger hjelp for å delta i kultur og fritid, blant annet på grunn av funksjonsnedsettelse.','Alle kommuner skal ha ordningen.','Det kan være én til én, i gruppe eller gjennom en frivillig organisasjon.','Det er gratis å få støttekontakt. Egne utgifter, som billetter og mat, betaler du selv.'],
+  hvem:['Kommunen. Du får skriftlig vedtak, og et avslag skal være begrunnet.'],
+  soknad:['Beskriv hvilke aktiviteter det gjelder og hvor ofte.','Si hva som gjør at det ikke går uten hjelp.'],
+  rad:['Spør om gruppetilbud hvis det passer bedre enn én til én.','Får dere vedtak, men ingen person, spør skriftlig når kommunen regner med å finne en.'],
+  klage:'helse',relatert:['tilrettelagt-fritid','avlastning','tt-kort'],
+  hjemmel:'Helse- og omsorgstjenesteloven § 3-2 første ledd nr. 6 bokstav b',
+  kilder:[['Helsenorge: Støttekontakt','https://www.helsenorge.no/en/help-services-in-the-municipalities/personal-support-contact/']]},
+
+ {id:'utsatt-skolestart',navn:'Utsatt skolestart',omr:'Barnehage og skole',status:'klar',parentOnly:true,
+  hva:'Barnet begynner på skolen ett år senere enn andre på samme alder.',
+  vilkar:['Kommunen skal la barnet utsette skolestarten ett år hvis det etter en sakkyndig vurdering er tvil om barnet har kommet langt nok i utviklingen.','Foreldrene må be om det eller samtykke.','PPT lager den sakkyndige vurderingen.'],
+  hvem:['Kommunen fatter vedtak. Søk kommunen, gjerne gjennom barnehagen eller skolen.'],
+  soknad:['Søk tidlig, gjerne høsten før skolestart, så PPT rekker vurderingen.','Legg ved det dere har fra barnehagen, PPT og helsetjenesten.'],
+  rad:['Spør hva barnet skal ha i det ekstra barnehageåret, for eksempel spesialpedagogisk hjelp.','Tenk på hva barnet trenger, ikke bare alderen.'],
+  klage:'forv',relatert:['ppt','spesialpedagogisk','tilrettelagt-opplaering'],
+  hjemmel:'Opplæringslova § 2-4',
+  kilder:[['Regjeringen: Prop. 57 L (2022–2023), kapittel 9','https://www.regjeringen.no/no/dokumenter/prop.-57-l-20222023/id2967679/?ch=9']]},
+
+ {id:'skolemiljo',navn:'Trygt og godt skolemiljø',omr:'Barnehage og skole',status:'klar',
+  hva:'Alle elever har rett til et trygt og godt skolemiljø. Det gjelder også i SFO og leksehjelp. Elevens egen opplevelse avgjør.',
+  vilkar:['Skolen har aktivitetsplikt: følge med, gripe inn, melde fra til rektor, undersøke saken og sette inn tiltak som passer.','Skolen skal lage en skriftlig plan for tiltakene.'],
+  hvem:['Kontaktlæreren og rektor.','Statsforvalteren, hvis skolen ikke gjør jobben.'],
+  soknad:['Si fra til en ansatt og til rektor, gjerne skriftlig og med dato.','Be om å få se den skriftlige planen.'],
+  rad:['Skriv ned hva som skjer, når og hvem som er involvert.','Ta med elevens egen beskrivelse. Det er den som teller.'],
+  klagetekst:'Dette er ikke en vanlig klage. Har skolen ikke satt inn tiltak eller laget plan, kan saken meldes til Statsforvalteren når rektor har visst om den i minst én uke. Statsforvalteren kan pålegge skolen å rette forholdet, og i noen tilfeller selv bestemme tiltak. Er eleven over 15 år, må eleven samtykke. Over 18 år melder eleven saken selv.',
+  relatert:['tilrettelagt-opplaering','konflikt-skole','diskriminering'],
+  hjemmel:'Opplæringslova kapittel 12, særlig §§ 12-4 og 12-6',
+  kilder:[['Statsforvalteren i Trøndelag: Trygt og godt skolemiljø','https://www.statsforvalteren.no/nb/trondelag/kommune-og-tjenesteaktor/barnehage-og-skole--for-eiere-og-ansatte/grunnskole-og-videregaende-opplaring/trygt-og-godt-skolemiljo--ansvar-og-oppfolging/']]},
+
+ {id:'pasientreiser',navn:'Pasientreiser',omr:'Transport',status:'klar',
+  hva:'Du kan få dekket nødvendige reiseutgifter til undersøkelse og behandling. Ledsager kan også få dekket utgifter.',
+  vilkar:['Gjelder reiser til blant annet sykehus og spesialister, fastlege og helsestasjon.','Reiser under 300 kilometer hver vei dekkes etter en fast sats per kilometer. Lengre reiser dekkes etter billigste offentlige transport.','Drosje dekkes bare når reisen er bestilt eller avtalt på forhånd.','Hovedregelen er en egenandel per reise. Barn og unge under 18 år betaler ikke egenandel fra 1. august 2026.'],
+  hvem:['Pasientreiser i helseforetaket. Søk om å få pengene tilbake på helsenorge.no eller med papirskjema.'],
+  soknad:['Ta vare på kvitteringer for ferge, bom og parkering.'],
+  rad:['Trenger du tilrettelagt transport, ring Pasientreiser på 05515 før reisen.','Søk etter hver reise, så de ikke hoper seg opp.'],
+  klage:'helse',relatert:['egenandeler','behandlingsreiser','tt-kort'],
+  hjemmel:'Pasient- og brukerrettighetsloven § 2-6 og pasientreiseforskriften',
+  kilder:[['Helsedirektoratet: Dekning av utgifter til pasientreiser','https://www.helsedirektoratet.no/rundskriv/pasient-og-brukerrettighetsloven-med-kommentarer/rett-til-helse-og-omsorgstjenester-og-transport-/dekning-av-utgifter-til-pasientreiser'],['Helsedirektoratet: Ingen egenandel for 16- og 17-åringer','https://www.helsedirektoratet.no/nyheter/16-og-17-aringar-skal-ikkje-lenger-betale-eigendel-for-helsetenester']]},
+
+ {id:'egenandeler',navn:'Egenandeler og frikort',omr:'Helse og behandling',status:'klar',
+  hva:'Egenandel er det du betaler selv hos fastlegen, på sykehuset og for medisiner på blå resept. Når du har betalt opp til egenandelstaket, får du frikort for resten av året.',
+  vilkar:['Barn under 16 år betaler ikke egenandel.','Fra 1. august 2026 gjelder fritaket til 18 år. Det gjelder fastlege, legevakt, avtalespesialist, fysioterapeut med avtale med kommunen, medisiner og utstyr på blå resept, pasientreiser, poliklinikk, røntgen og laboratorium med avtale og opptrening med avtale.','Psykolog og tannlege hadde fritak til 18 år allerede.','Voksne får frikort automatisk når egenandelstaket er nådd. Taket endres hvert år.'],
+  hvem:['Helfo. Du ser egenandelene og frikortet ditt på helsenorge.no.'],
+  soknad:['Du trenger ikke søke om frikort. Det kommer automatisk.'],
+  rad:['Sjekk på helsenorge.no at egenandelene er registrert.','Har barnet betalt egenandel det ikke skulle, ta det opp med stedet som tok betalt.'],
+  klagetekst:'Er du uenig i en avgjørelse fra Helfo, står fristen og hvor du klager i brevet.',
+  relatert:['pasientreiser','tannhelse','briller'],
+  hjemmel:'Folketrygdloven § 5-3',
+  kilder:[['Helsedirektoratet: Ingen egenandel for 16- og 17-åringer','https://www.helsedirektoratet.no/nyheter/16-og-17-aringar-skal-ikkje-lenger-betale-eigendel-for-helsetenester'],['Helsedirektoratet: Egenandelstaket og frikortordningen','https://www.helsedirektoratet.no/rundskriv/folketrygdloven-kap-5/rundskriv-til-folketrygdloven--5-3--egenandelstak/egenandelstaket-og-rammene-for-frikortordningen']]},
+
+ {id:'tannhelse',navn:'Tannhelse',omr:'Helse og behandling',status:'klar',
+  hva:'Den offentlige tannhelsetjenesten gir gratis eller rimeligere behandling til noen grupper. Folketrygden kan i tillegg dekke tannbehandling ved visse sykdommer og tilstander.',
+  vilkar:['Barn og unge får gratis behandling til og med året de fyller 18.','Fra 19 til og med året du fyller 28, betaler du høyst 25 prosent av takstene.','Personer med psykisk utviklingshemming får gratis behandling i den offentlige tannhelsetjenesten. Det gjelder også noen som bor på institusjon eller får hjemmesykepleie.','Folketrygden dekker tannbehandling ved 15 tilstander. To av dem er sjelden medisinsk tilstand (punkt 1) og sterkt nedsatt evne til egenomsorg ved varig sykdom eller funksjonsnedsettelse (punkt 14).'],
+  hvem:['Den offentlige tannhelsetjenesten i fylket.','Tannlegen vurderer om folketrygden skal dekke behandlingen.'],
+  soknad:['Ta med dokumentasjon av diagnosen eller funksjonsnedsettelsen.'],
+  rad:['Spør tannlegen direkte om punkt 1 eller punkt 14 kan gjelde.','Planlegg overgangen etter 18 år og etter 28 år, når prisen endres.'],
+  klagetekst:'Spør tannklinikken eller Helfo hvordan du klager. Fristen står i vedtaket.',
+  relatert:['egenandeler','sjelden-diagnose'],
+  hjemmel:'Tannhelsetjenesteloven §§ 1-3 og 2-1, folketrygdloven § 5-6',
+  kilder:[['Helsedirektoratet: Tannbehandling for unge voksne 19 til 28 år','https://www.helsedirektoratet.no/lov-og-forskrift/tannhelsetjenesteloven/tannbehandling-til-unge-voksne-mellom-19-og-28-ar'],['Oslo kommune: Hvem får gratis tannbehandling','https://www.oslo.kommune.no/helse-og-omsorg/helsetjenester/tannhelse-og-tannlege/hvem-far-gratis-tannbehandling/tannbehandling-for-barn-og-ungdom-0-18-ar'],['Helsedirektoratet: Stønad til tannbehandling via Helfo','https://www.helsedirektoratet.no/rapporter/multidisiplinaer-odontologi-erfaringer-med-utproving-av-en-videreutdanning-for-tannleger-pa-spesialistniva/vedlegg/vedlegg-i.stonad-etter-folketrygden-via-helfo']]},
+
+ {id:'tt-kort',navn:'TT-kort (tilrettelagt transport)',omr:'Transport',status:'klar',
+  hva:'TT-kortet gir rimeligere drosje eller tilrettelagt bil til fritidsreiser når du ikke kan bruke vanlig kollektivtransport.',
+  vilkar:['Ordningen er ikke lovfestet. Fylkeskommunen bestemmer reglene og budsjettet, og reglene er ulike fra fylke til fylke.','Vanlige krav er en varig funksjonsnedsettelse og at du ikke kan bruke vanlig kollektivtransport, heller ikke med hjelp.','Noen fylker har en nedre aldersgrense. I Troms er den 10 år.','Kortet gjelder fritid. Reiser til behandling, skole og jobb dekkes på andre måter.'],
+  hvem:['Fylkeskommunen. I Oslo er det kommunen.'],
+  soknad:['Fylkets eget søknadsskjema og legeerklæring. Uten legeerklæring blir søknaden ikke behandlet.'],
+  rad:['Les retningslinjene i ditt fylke før du søker.','Be legen beskrive konkret hvorfor kollektivtransport ikke går, også med hjelp.','Bruk kortet. Noen fylker trekker det tilbake hvis det ikke blir brukt på lenge.'],
+  klagetekst:'Klagefristen er vanligvis [[frist:forv]]. Klagen sendes til fylkeskommunen og kan gå videre til fylkets klagenemnd, ikke til Statsforvalteren. Sjekk fristen i vedtaket.',
+  relatert:['bil','pasientreiser','parkering','stottekontakt'],
+  hjemmel:'Ikke lovfestet. Fylkeskommunale retningslinjer',
+  kilder:[['Troms fylkeskommune: Retningslinjer for TT fra 1. januar 2026 (eksempel)','https://www.tromsfylke.no/_f/p1/i7bdd244f-6647-4eca-8f05-69082c96ea43/reviderte-retningslinjer-tt-pr-01012026.pdf'],['Oslo kommune: Søk om TT-kort','https://www.oslo.kommune.no/gate-transport-og-parkering/tilrettelagt-transport/sok-om-tt-kort/']]},
+
+ {id:'bil',navn:'Stønad til bil',omr:'Transport',status:'klar',
+  hva:'Nav kan gi stønad til bil og til tilpasning av bil når en varig funksjonsnedsettelse gjør det nødvendig.',
+  vilkar:['<strong>Spesialtilpasset kassebil</strong> (lån): når du er avhengig av heis eller rampe, eller går så dårlig at bilen trengs for å frakte hjelpemidler. Funksjonsnedsettelsen må ha oppstått før 70 år. Dette er ordningen som oftest er aktuell for barn.','<strong>Tilskudd til bil</strong> til og fra arbeid eller utdanning: når kollektivtransport er svært vanskelig. Søkes før 67 år.','<strong>Spesialutstyr og tilpasning</strong> av bil: ingen aldersgrense og ikke avhengig av inntekt. Må begrunnes av lege eller terapeut.','Tilskudd og kassebil er avhengig av inntekt. For barn regnes foreldrenes inntekt.'],
+  hvem:['Nav. Bilsenteret ved hjelpemiddelsentralen behandler søknaden. Ved kassebil blir dere invitert til utprøving før vedtak.'],
+  soknad:['Legeerklæring som ikke er eldre enn tre måneder.','Funksjonsvurdering fra ergo- eller fysioterapeut.','Søknad for barn under 18 sendes på papir. Har begge foreldrene foreldreansvar, må begge skrive under.'],
+  rad:['Snakk med ergoterapeuten tidlig. Vurderingen derfra veier tungt.','Regn med lang saksbehandling, og søk i god tid før dere trenger bilen.'],
+  klage:'nav',relatert:['tt-kort','parkering','hjelpemidler'],
+  hjemmel:'Folketrygdloven § 10-7 og forskrift om stønad til motorkjøretøy',
+  kilder:[['Nav: Bilstønad','https://www.nav.no/bilstonad']]},
+
+ /* Beskrevet i livsløpet */
+ {id:'bpa',navn:'Brukerstyrt personlig assistanse (BPA)',omr:'Hjelp i hverdagen',status:'livslop',se:'brukerstyrt'},
+ {id:'barnekoordinator',navn:'Barnekoordinator',omr:'Koordinering',status:'livslop',se:'barnekoordinator'},
+ {id:'individuell-plan',navn:'Individuell plan',omr:'Koordinering',status:'livslop',se:'individuell plan'},
+ {id:'ppt',navn:'PPT og sakkyndig vurdering',omr:'Barnehage og skole',status:'livslop',se:'spesialpedagogisk'},
+ {id:'spesialpedagogisk',navn:'Spesialpedagogisk hjelp før skolealder',omr:'Barnehage og skole',status:'livslop',se:'spesialpedagogisk'},
+ {id:'tilrettelagt-opplaering',navn:'Individuelt tilrettelagt opplæring og personlig assistanse i skolen',omr:'Barnehage og skole',status:'livslop',se:'individuelt tilrettelagt'},
+ {id:'skyss-sfo',navn:'Skoleskyss og SFO',omr:'Barnehage og skole',status:'livslop',se:'skyss'},
+ {id:'habilitering',navn:'Habilitering',omr:'Helse og behandling',status:'livslop',se:'habilitering'},
+ {id:'grunnstonad',navn:'Grunnstønad',omr:'Penger og fri fra jobb',status:'livslop',se:'grunnstønad'},
+ {id:'parkering',navn:'Parkeringstillatelse',omr:'Transport',status:'livslop',se:'parkering'},
+ {id:'verge',navn:'Vergemål og fremtidsfullmakt',omr:'Overgangen til voksenlivet',status:'livslop',se:'verge'},
+ {id:'aap-ufore',navn:'Arbeidsavklaringspenger og uføretrygd',omr:'Penger og fri fra jobb',status:'livslop',se:'arbeidsavklaring'},
+ {id:'vta',navn:'Varig tilrettelagt arbeid',omr:'Arbeid og utdanning',status:'livslop',se:'varig tilrettelagt'},
+ {id:'klage-vedtak',navn:'Klage på vedtak',omr:'Klage og rettssikkerhet',status:'livslop',se:'#klage'},
+
+ /* Kommer */
+ {id:'hjelpestonad',navn:'Hjelpestønad',omr:'Penger og fri fra jobb',status:'kommer',se:'hjelpestønad'},
+ {id:'omsorgsdager',navn:'Omsorgsdager',omr:'Penger og fri fra jobb',status:'kommer',se:'omsorgsdager'},
+ {id:'opplaringspenger',navn:'Opplæringspenger',omr:'Penger og fri fra jobb',status:'kommer',se:'opplæringspenger'},
+ {id:'pensjon',navn:'Pensjonsopptjening for omsorg',omr:'Penger og fri fra jobb',status:'kommer',se:'pensjon'},
+ {id:'overgangsstonad',navn:'Overgangsstønad',omr:'Penger og fri fra jobb',status:'kommer'},
+ {id:'skatt',navn:'Skattemelding og fradrag',omr:'Penger og fri fra jobb',status:'kommer'},
+ {id:'skatt-erstatning',navn:'Skatt ved erstatning',omr:'Penger og fri fra jobb',status:'kommer'},
+ {id:'ledsagerbevis',navn:'Ledsagerbevis',omr:'Hjelp i hverdagen',status:'kommer',se:'ledsagerbevis'},
+ {id:'parorende',navn:'Tilbud til pårørende',omr:'Hjelp i hverdagen',status:'kommer',se:'pårørende'},
+ {id:'kommunale-tjenester',navn:'Oversikt over kommunale tjenester',omr:'Hjelp i hverdagen',status:'kommer'},
+ {id:'ferie',navn:'Ferie med ekstra hjelpebehov',omr:'Fritid og deltakelse',status:'kommer'},
+ {id:'tilrettelagt-fritid',navn:'Tilrettelagt fritid',omr:'Fritid og deltakelse',status:'kommer'},
+ {id:'universell-utforming',navn:'Universell utforming',omr:'Fritid og deltakelse',status:'kommer'},
+ {id:'behandlingsreiser',navn:'Behandlingsreiser',omr:'Transport',status:'kommer'},
+ {id:'hjelpemidler',navn:'Hjelpemidler fra Nav',omr:'Hjelpemidler',status:'kommer',se:'hjelpemiddelsentral'},
+ {id:'aktivitetshjelpemidler',navn:'Aktivitetshjelpemidler',omr:'Hjelpemidler',status:'kommer'},
+ {id:'behandlingshjelpemidler',navn:'Behandlingshjelpemidler',omr:'Hjelpemidler',status:'kommer'},
+ {id:'ortopedi',navn:'Ortopediske hjelpemidler',omr:'Hjelpemidler',status:'kommer'},
+ {id:'briller',navn:'Briller og kontaktlinser',omr:'Hjelpemidler',status:'kommer'},
+ {id:'bolig',navn:'Bolig, boligtilpasning og Husbanken',omr:'Bolig',status:'kommer',se:'startlån'},
+ {id:'spesialisthelsetjenesten',navn:'Spesialisthelsetjenesten: vurdering, ventetid og fritt behandlingsvalg',omr:'Helse og behandling',status:'kommer'},
+ {id:'sjelden-diagnose',navn:'Sjelden diagnose og kompetansesentre',omr:'Helse og behandling',status:'kommer'},
+ {id:'fysio-ergo',navn:'Fysioterapi og ergoterapi',omr:'Helse og behandling',status:'kommer'},
+ {id:'bup',navn:'BUP',omr:'Helse og behandling',status:'kommer'},
+ {id:'smerte',navn:'Smertebehandling',omr:'Helse og behandling',status:'kommer'},
+ {id:'barnepalliasjon',navn:'Barnepalliasjon',omr:'Helse og behandling',status:'kommer'},
+ {id:'kriseplan',navn:'Akuttplan og kriseplan',omr:'Helse og behandling',status:'kommer'},
+ {id:'ask',navn:'Alternativ og supplerende kommunikasjon (ASK)',omr:'Kommunikasjon',status:'kommer'},
+ {id:'tegnsprak',navn:'Tegnspråk',omr:'Kommunikasjon',status:'kommer'},
+ {id:'tolk',navn:'Tolk',omr:'Kommunikasjon',status:'kommer'},
+ {id:'logoped',navn:'Logoped og audiopedagog',omr:'Kommunikasjon',status:'kommer'},
+ {id:'iop',navn:'IOP: individuell opplæringsplan',omr:'Barnehage og skole',status:'kommer',se:'individuelt tilrettelagt'},
+ {id:'konflikt-skole',navn:'Konflikter mellom hjem og skole',omr:'Barnehage og skole',status:'kommer'},
+ {id:'statped',navn:'Statped',omr:'Barnehage og skole',status:'kommer'},
+ {id:'klage-bup',navn:'Klage på BUP',omr:'Klage og rettssikkerhet',status:'kommer'},
+ {id:'helsetilsynet',navn:'Helsetilsynet',omr:'Klage og rettssikkerhet',status:'kommer'},
+ {id:'tvang',navn:'Bruk av tvang, og klage på tvang',omr:'Klage og rettssikkerhet',status:'kommer'},
+ {id:'diskriminering',navn:'Likestilling og diskriminering',omr:'Klage og rettssikkerhet',status:'kommer'},
+ {id:'barnets-beste',navn:'Barnets beste',omr:'Klage og rettssikkerhet',status:'kommer'},
+ {id:'crpd',navn:'FN-konvensjonen om rettighetene til personer med nedsatt funksjonsevne (CRPD)',omr:'Klage og rettssikkerhet',status:'kommer'},
+ {id:'sosken',navn:'Søsken som pårørende',omr:'Familie',status:'kommer'},
+ {id:'parforhold',navn:'Parforhold',omr:'Familie',status:'kommer'},
+ {id:'familievern',navn:'Familievernkontoret',omr:'Familie',status:'kommer'},
+ {id:'fosterforeldre',navn:'Fosterforeldre',omr:'Familie',status:'kommer'},
+ {id:'barn-dor',navn:'Rettigheter når et barn dør',omr:'Familie',status:'kommer'}
+];
+ORDNINGER.sort(function(a,b){return a.navn.localeCompare(b.navn,'nb')});
+var OMRADER=ORDNINGER.map(function(o){return o.omr}).filter(function(x,i,a){return a.indexOf(x)===i}).sort(function(a,b){return a.localeCompare(b,'nb')});
+
+function finnOmrade(ord){
+  if(!ord||ord.charAt(0)==='#')return null;
+  /* Treff i overskriften går foran treff i teksten */
+  for(var k=0;k<PHASES.length;k++){for(var m=0;m<PHASES[k].areas.length;m++){if(PHASES[k].areas[m].t.toLowerCase().indexOf(ord)>-1)return {p:PHASES[k],i:m}}}
+  for(var i=0;i<PHASES.length;i++){var p=PHASES[i];for(var j=0;j<p.areas.length;j++){var a=p.areas[j];
+    var txt=strip(V(a.t+' '+a.s+' '+a.has.join(' ')+' '+a.who.join(' ')+' '+a.how.join(' '),p)).toLowerCase();
+    if(txt.indexOf(ord)>-1)return {p:p,i:j};}}
+  return null;
+}
+function visOmrade(p,i){
+  setTab('livslop');state.phase=p.id;store.set('rk-phase',p.id);renderRoute();renderPhase();
+  var d=document.getElementById('a-'+p.id+'-'+i);d.open=true;d.classList.add('flash');d.scrollIntoView({behavior:'smooth',block:'start'});
+  setTimeout(function(){d.classList.remove('flash')},2200);
+}
+function klageTekst(o){
+  if(o.klagetekst)return F(o.klagetekst);
+  if(o.klage==='nav')return 'Klag til Nav innen '+FRISTER.nav.tekst+'. Holder Nav fast på vedtaket, går saken til Nav klageinstans.';
+  if(o.klage==='helse')return 'Klag til kommunen innen '+FRISTER.helse.tekst+'. Holder kommunen fast på vedtaket, går saken til Statsforvalteren. Pasient- og brukerombudet kan hjelpe deg gratis.';
+  return 'Klag til kommunen innen '+FRISTER.forv.tekst+'. Holder kommunen fast på vedtaket, går saken til Statsforvalteren.';
+}
+function ordListe(arr){return '<ul>'+arr.map(function(x){return '<li>'+V(x)+'</li>'}).join('')+'</ul>'}
+function ordningHTML(o){
+  var h='<details class="area ord" id="o-'+o.id+'"><summary><h3>'+esc(o.navn)+'<span class="sub">'+esc(o.omr)+'</span></h3>';
+  if(o.status==='kommer')h+='<span class="tag kommer">Kommer</span>';
+  else if(o.status==='livslop')h+='<span class="tag livslop">I livsløpet</span>';
+  h+='</summary><div class="obody">';
+  if(o.status==='klar'){
+    h+='<p class="lede">'+V(o.hva)+'</p>';
+    h+='<section><span class="label">Hvem kan få det</span>'+ordListe(o.vilkar)+'</section>';
+    h+='<section><span class="label">Hvem avgjør, og hvor søker du</span>'+ordListe(o.hvem)+'</section>';
+    h+='<section><span class="label">Søknad og dokumentasjon</span>'+ordListe(o.soknad)+'</section>';
+    h+='<section class="rad"><span class="label">Praktiske råd</span><p class="note">Rådene er skrevet av oss og bygger på erfaring. De er ikke regler.</p>'+ordListe(o.rad)+'</section>';
+    h+='<section class="no"><span class="label">Ved avslag</span><p>'+esc(klageTekst(o))+'</p></section>';
+    var rel=(o.relatert||[]).map(function(id){return ORDNINGER.filter(function(x){return x.id===id})[0]}).filter(Boolean);
+    if(rel.length)h+='<section><span class="label">Dette kan også være aktuelt</span><p class="note">Det betyr ikke at du har rett på det, bare at det er verdt å undersøke.</p><div class="mlinks">'+rel.map(function(r){return '<button class="btn ghost" data-ord="'+r.id+'">'+esc(r.navn)+'</button>'}).join('')+'</div></section>';
+    h+='<section class="kilde"><span class="label">Lovgrunnlag og kilder</span><p>'+esc(o.hjemmel)+'.</p><ul>'+o.kilder.map(function(k){return '<li><a href="'+esc(k[1])+'" target="_blank" rel="noopener">'+esc(k[0])+'</a></li>'}).join('')+'</ul><p class="note">Kontrollert '+KONTROLLERT+'.</p></section>';
+  }else{
+    var tr=finnOmrade(o.se);
+    if(o.status==='livslop'){
+      h+='<p>'+(o.se==='#klage'?'Dette står i fanen «Avslag og klage».':'Dette står i livsløpet'+(tr?', i fasen «'+esc(tr.p.name)+'»':'')+'.')+'</p>';
+    }else{
+      h+='<p>Denne ordningen er ikke beskrevet her ennå. Til da kan du lese om den hos <a href="'+LOVEMAMMAENE+'" target="_blank" rel="noopener">Løvemammaene</a>, som har en egen side for den i sin rettighetsoversikt.</p>';
+      if(tr)h+='<p>Kartet nevner ordningen kort i livsløpet, i fasen «'+esc(tr.p.name)+'».</p>';
+    }
+    if(o.se==='#klage')h+='<div class="mlinks"><button class="btn ghost" data-gotab="klage">Gå til Avslag og klage</button></div>';
+    else if(tr)h+='<div class="mlinks"><button class="btn ghost" data-omrade="'+tr.p.id+'|'+tr.i+'">Se det kartet sier nå</button></div>';
+  }
+  return h+'</div></details>';
+}
+function renderOrdninger(){
+  var q=document.getElementById('oq').value.trim().toLowerCase();
+  var omr=document.getElementById('oomr').value;
+  var bareKlar=document.getElementById('oklar').checked;
+  var vis=ORDNINGER.filter(function(o){
+    if(omr&&o.omr!==omr)return false;
+    if(bareKlar&&o.status!=='klar')return false;
+    if(q.length>1){var t=(o.navn+' '+o.omr+' '+(o.hva||'')+' '+(o.vilkar||[]).join(' ')).toLowerCase();if(strip(t).indexOf(q)<0)return false}
+    return true;
+  });
+  document.getElementById('oantall').textContent='Viser '+vis.length+' av '+ORDNINGER.length+' ordninger. '+ORDNINGER.filter(function(o){return o.status==='klar'}).length+' er ferdig beskrevet.';
+  document.getElementById('olist').innerHTML=vis.length?vis.map(ordningHTML).join(''):'<p class="note">Fant ingen ordninger. Prøv et annet ord eller et annet område.</p>';
+}
+function visOrdning(id){
+  document.getElementById('oq').value='';document.getElementById('oomr').value='';document.getElementById('oklar').checked=false;
+  renderOrdninger();setTab('ordninger');
+  var d=document.getElementById('o-'+id);if(!d)return;d.open=true;d.classList.add('flash');d.scrollIntoView({behavior:'smooth',block:'start'});
+  setTimeout(function(){d.classList.remove('flash')},2200);
+}
+document.getElementById('oomr').innerHTML='<option value="">Alle områder</option>'+OMRADER.map(function(o){return '<option>'+esc(o)+'</option>'}).join('');
+['oq','oomr','oklar'].forEach(function(id){var el=document.getElementById(id);el.addEventListener(id==='oq'?'input':'change',renderOrdninger)});
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-ord]');if(b){visOrdning(b.dataset.ord);return}
+  b=e.target.closest('[data-omrade]');if(b){var x=b.dataset.omrade.split('|');var p=PHASES.filter(function(y){return y.id===x[0]})[0];visOmrade(p,+x[1]);return}
+  b=e.target.closest('[data-gotab]');if(b){setTab(b.dataset.gotab);window.scrollTo({top:0,behavior:'smooth'})}
+});
+renderOrdninger();
+/* For de automatiske testene */
+window.RK={ORDNINGER:ORDNINGER,finnOmrade:finnOmrade,state:state};
+
+/* ---------- Mitt kart ---------- */
+function iso(off){var x=new Date();x.setDate(x.getDate()+off);return x.toISOString().slice(0,10)}
+var EX=[
+ {id:'ex1',name:'Avlastning, to helger i måneden',who:'Kommunen',status:'Innvilget',date:iso(-300),end:iso(60),note:'Kontakt: tildelingskontoret',ex:true},
+ {id:'ex2',name:'Hjelpestønad',who:'Nav',status:'Avslått',date:iso(-10),end:'',note:'Be om innsyn i legeerklæringen',ex:true}
+];
+function loadItems(){var raw=store.get('rk-items');if(raw===null)return EX.slice();try{return JSON.parse(raw)}catch(e){return EX.slice()}}
+var items=loadItems();
+function saveItems(){store.set('rk-items',JSON.stringify(items))}
+function d(s){if(!s)return null;var x=new Date(s+'T12:00:00');return isNaN(x)?null:x}
+function fmt(x){return x.toLocaleDateString('nb-NO',{day:'numeric',month:'short',year:'numeric'})}
+function days(x){var t=new Date();t.setHours(12,0,0,0);return Math.round((x-t)/864e5)}
+function renderItems(){
+  var box=document.getElementById('mkitems');box.innerHTML='';
+  if(!items.length){box.innerHTML='<p class="empty">Ingen ordninger lagt inn ennå. Bruk skjemaet over for å legge til den første.</p>';return}
+  items.forEach(function(it){
+    var el=document.createElement('div');el.className='item';
+    var cls=it.status==='Innvilget'?'innvilget':(it.status==='Avslått'?'avslatt':'');
+    var meta=[esc(it.who)];var alerts='';
+    var vd=d(it.date),ed=d(it.end);
+    if(vd)meta.push('Vedtak '+fmt(vd));
+    if(ed){meta.push('Gjelder til '+fmt(ed));var n=days(ed);
+      if(n<0)alerts+='<p class="alert bad">Vedtaket gikk ut for '+(-n)+' dager siden.</p>';
+      else if(n<=90)alerts+='<p class="alert warn">Går ut om '+n+' dager. Søk om fornyelse nå.</p>';}
+    if(it.status==='Avslått'&&vd){var fr=new Date(vd);fr.setDate(fr.getDate()+(it.who==='Nav'?FRISTER.nav.dager:FRISTER.forv.dager));var m=days(fr);
+      if(m>=0)alerts+='<p class="alert warn">Klagefrist omtrent '+fmt(fr)+' ('+m+' dager). Sjekk fristen i brevet.</p>';
+      else alerts+='<p class="alert bad">Den vanlige klagefristen har trolig gått ut. Du kan likevel be om at klagen behandles.</p>';}
+    el.innerHTML='<div class="top"><div class="stack" style="gap:6px"><h3>'+esc(it.name)+'</h3><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="pill '+cls+'">'+esc(it.status)+'</span>'+(it.ex?'<span class="pill example">Eksempel</span>':'')+'</div></div><button class="btn danger" type="button" aria-label="Fjern '+esc(it.name)+'">Fjern</button></div>'+
+      '<div class="meta">'+meta.map(function(m){return '<span>'+m+'</span>'}).join('')+'</div>'+alerts+(it.note?'<p class="note">'+esc(it.note)+'</p>':'');
+    el.querySelector('.btn.danger').addEventListener('click',function(){items=items.filter(function(x){return x.id!==it.id});saveItems();renderItems()});
+    box.appendChild(el);
+  });
+}
+document.getElementById('mkform').addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=document.getElementById('mk-name').value.trim();if(!name)return;
+  items=items.filter(function(x){return !x.ex});
+  items.unshift({id:'i'+Date.now(),name:name,who:document.getElementById('mk-who').value,status:document.getElementById('mk-status').value,date:document.getElementById('mk-date').value,end:document.getElementById('mk-end').value,note:document.getElementById('mk-note').value.trim()});
+  saveItems();renderItems();e.target.reset();
+});
+document.getElementById('mk-copy').addEventListener('click',function(e){
+  var lines=items.filter(function(x){return !x.ex}).map(function(it){
+    var s='• '+it.name+' ('+it.who+'): '+it.status;
+    if(it.date)s+=', vedtak '+it.date; if(it.end)s+=', gjelder til '+it.end; if(it.note)s+='. '+it.note; return s;});
+  copyText(lines.length?'Mitt kart\n'+lines.join('\n'):'Mitt kart er tomt.',e.currentTarget,null);
+});
+
+/* ---------- Klage og ordliste ---------- */
+document.getElementById('klageveier').innerHTML=KLAGEVEIER.map(function(k){return '<tr><td>'+esc(k.fra)+'</td><td class="num">'+esc(FRISTER[k.frist].kort)+'</td><td>'+esc(k.instans)+'</td></tr>'}).join('');
+document.getElementById('fristgrunnlag').textContent='Fristen i vedtaksbrevet gjelder alltid foran denne tabellen. Fristene følger av '+FRISTER.forv.grunnlag+', for helse- og omsorgstjenester av '+FRISTER.helse.grunnlag+' og for Nav av '+FRISTER.nav.grunnlag+'.';
+document.getElementById('klagetpl').innerHTML='<section><h2>Mal</h2>'+tplHTML(KLAGE_TPL,'tpl-klage')+'</section>';
+document.getElementById('gloss').innerHTML=GLOSS.map(function(g){return '<dt>'+esc(g[0])+'</dt><dd>'+esc(g[1])+'</dd>'}).join('');
+
+/* ---------- Slett alt ---------- */
+document.getElementById('mk-clear').addEventListener('click',function(){document.getElementById('mk-confirm').hidden=false;document.getElementById('mk-no').focus()});
+document.getElementById('mk-no').addEventListener('click',function(){document.getElementById('mk-confirm').hidden=true;document.getElementById('mk-clear').focus()});
+document.getElementById('mk-yes').addEventListener('click',function(){
+  items=[];saveItems();
+  store.keys().forEach(function(k){if(k.indexOf('rk-')===0)store.del(k)});
+  renderItems();renderPhase();document.getElementById('mk-confirm').hidden=true;document.getElementById('mk-clear').focus();
+});
+
+/* ---------- Piltaster i fanene ---------- */
+var tabBtns=[].slice.call(document.querySelectorAll('.tab'));
+tabBtns.forEach(function(b,i){
+  b.addEventListener('keydown',function(e){
+    var j=null;
+    if(e.key==='ArrowRight')j=(i+1)%tabBtns.length;else if(e.key==='ArrowLeft')j=(i-1+tabBtns.length)%tabBtns.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=tabBtns.length-1;
+    if(j===null)return;e.preventDefault();setTab(tabBtns[j].dataset.tab);tabBtns[j].focus();
+  });
+});
+
+/* ---------- Overgang fra eldre lagrede data ---------- */
+function migrer(){
+  if(store.get('rk-v')===DATAVERSJON)return;
+  /* Versjon 1 lagret avhukinger etter plassering (rk-ck-fase-0, -1 …). Flytt dem til fast nøkkel. */
+  PHASES.forEach(function(p){p.checks.forEach(function(c,i){
+    var gammel='rk-ck-'+p.id+'-'+i, ny='rk-ck-'+p.id+'-'+nokkel(c), v=store.get(gammel);
+    if(v!==null){if(store.get(ny)===null)store.set(ny,v);store.del(gammel)}
+  })});
+  store.set('rk-v',DATAVERSJON);
+}
+migrer();
+
+/* ---------- Start ---------- */
+document.documentElement.lang='nb';
+var hash=(location.hash||'').replace('#','');
+if(['moter','mittkart','klage','ord','om'].indexOf(hash)>-1)setTab(hash);
+if(PHASES.some(function(p){return 'fase-'+p.id===hash})){state.phase=hash.slice(5)}
+setTab(state.tab);
+setDoor(state.door,false);
+renderItems();
+})();
+</script>

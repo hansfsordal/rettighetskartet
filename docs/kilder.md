@@ -1,0 +1,42 @@
+# Kilder
+
+## Regler og rettigheter
+
+- Nav: [Forhøyet hjelpestønad](https://www.nav.no/forhoyet-hjelpestonad), [Hjelpestønad](https://www.nav.no/hjelpestonad), [Pleiepenger for sykt barn](https://www.nav.no/pleiepenger-barn), [Pleiepenger over 18 år](https://www.nav.no/pleiepenger-over-18), [Uføretrygd](https://www.nav.no/uforetrygd), [Varig tilrettelagt arbeid](https://www.nav.no/samarbeidspartner/vta), [Tar vare på noen som er syk eller har en funksjonsnedsettelse](https://www.nav.no/tar-vare-pa)
+- Udir: [Retten til spesialpedagogisk hjelp](https://www.udir.no/laring-og-trivsel/spesialpedagogikk/spesialpedagogisk-hjelp/Spesialpedagogisk-hjelp/Retten/), [Individuell tilrettelegging](https://www.udir.no/regelverk-og-tilsyn/skole-og-opplaring/veileder-for-tilpasset-opplaring-og-individuell-tilrettelegging/individuell-tilrettelegging/), [Fullføringsretten](https://www.udir.no/regelverk-og-tilsyn/skole-og-opplaring/retten-til-videregaende-opplaring/fullforingsretten-vgo-individuelt-tilrettelagt-opplaring/), [Nytt til barnehage- og skolestart 2026](https://www.udir.no/om-udir/nytt-til-barnehage--og-skolestart-2026/)
+- Helsedirektoratet: [Kommunens ansvar overfor pårørende](https://www.helsedirektoratet.no/rundskriv/helse-og-omsorgstjenesteloven-med-kommentarer/kommunenes-ansvar-for-helse-og-omsorgstjenester/-3-6-kommunens-ansvar-overfor-parorende), [Habilitering, individuell plan og koordinator](https://www.helsedirektoratet.no/veiledere/rehabilitering-habilitering-individuell-plan-og-koordinator), [Barn og unges pasient- og brukerrettigheter](https://www.helsedirektoratet.no/rundskriv/barnevern-og-helse-og-omsorgstjenester--samarbeid-til-barnets-beste/helse-og-omsorgstjenestens-ansvar-og-oppgaver/barn-og-unges-pasient-og-brukerrettigheter)
+- Regjeringen: [Skolefritidsordningen](https://www.regjeringen.no/no/tema/utdanning/grunnopplaring/artikler/skolefritidsordningen-sfo/id434946/), [Rundskriv I-9/2015 om BPA](https://www.regjeringen.no/contentassets/bd58818a87cc4a109a6d29b4d0dc615a/rundskriv_i-9-2015_bpa.pdf), [Ryddar opp i reglane for grunnstønad](https://www.regjeringen.no/no/aktuelt/ryddar-opp-i-reglane-for-grunnstonad/id3175765/)
+- [Østfold fylkeskommune: Fortrinnsrett og individuell behandling](https://ofk.no/tjenester/skole-og-opplaring/opplaring-i-skole/soke-skoleplass/fortrinnsrett-individuell-behandling-eller-tilrettelegging.186821.aspx)
+- [Telemark fylkeskommune: Retningslinjer for skoleskyss](https://www.telemarkfylke.no/globalassets/tfk/dokumenter/samferdsel/kollektiv-og-mobilitet/skoleskyss/retningslinjer-skuleskyss-grunnskule-fra-skulearet-2024-2025-og-vidare.pdf)
+- [Sørlandet sykehus: Rettighetsbrosjyre 2025](https://www.sshf.no/4a4e76/contentassets/7b4559a3bcbb45c7a5bed5d713116c37/rk--mr-brosjyre-om-rettigheter-2025--kopi.pdf)
+- [Store norske leksikon: Vergemålsloven](https://snl.no/vergem%C3%A5lsloven)
+- [E24: Strammer inn pengestøtten for ADHD og cøliaki](https://e24.no/norsk-oekonomi/i/aOwaxO/strammer-inn-pengestoetten-for-adhd-og-coeliaki)
+
+## Alle ordninger A–Å (kontrollert 3. desember 2026)
+
+- Nav: [Pleiepenger for sykt barn](https://www.nav.no/pleiepenger-barn), [Bilstønad](https://www.nav.no/bilstonad)
+- Helsedirektoratet: [Kommuner skal tilby avlastningstiltak](https://www.helsedirektoratet.no/veiledere/parorendeveileder/helseforetak-og-kommuners-plikter-overfor-parorende/plikt-til-parorendeinvolvering-og-stotte/kommuner-skal-tilby-avlastningstiltak-for-a-lette-omsorgsbyrden), [Transport til og fra avlastning](https://www.helsedirektoratet.no/lov-og-forskrift/lovfortolkninger/kommunens-ansvar-for-transport-til-og-fra-avlastning), [Pasientreiser, pbrl. § 2-6](https://www.helsedirektoratet.no/rundskriv/pasient-og-brukerrettighetsloven-med-kommentarer/rett-til-helse-og-omsorgstjenester-og-transport-/dekning-av-utgifter-til-pasientreiser), [Klagefrist, pbrl. § 7-5](https://www.helsedirektoratet.no/rundskriv/pasient-og-brukerrettighetsloven-med-kommentarer/klage-mv/-7-5-frist-for-klage), [Klage, pbrl. § 7-2](https://www.helsedirektoratet.no/rundskriv/pasient-og-brukerrettighetsloven-med-kommentarer/klage-mv/-7-2-klage-mv), [Ingen egenandel for 16- og 17-åringer](https://www.helsedirektoratet.no/nyheter/16-og-17-aringar-skal-ikkje-lenger-betale-eigendel-for-helsetenester), [Egenandelstaket](https://www.helsedirektoratet.no/rundskriv/folketrygdloven-kap-5/rundskriv-til-folketrygdloven--5-3--egenandelstak/egenandelstaket-og-rammene-for-frikortordningen), [Tannbehandling 19–28 år](https://www.helsedirektoratet.no/lov-og-forskrift/tannhelsetjenesteloven/tannbehandling-til-unge-voksne-mellom-19-og-28-ar), [Stønad til tannbehandling via Helfo](https://www.helsedirektoratet.no/rapporter/multidisiplinaer-odontologi-erfaringer-med-utproving-av-en-videreutdanning-for-tannleger-pa-spesialistniva/vedlegg/vedlegg-i.stonad-etter-folketrygden-via-helfo)
+- [Helsenorge: Støttekontakt](https://www.helsenorge.no/en/help-services-in-the-municipalities/personal-support-contact/)
+- [Regjeringen: Prop. 57 L (2022–2023), utsatt skolestart § 2-4](https://www.regjeringen.no/no/dokumenter/prop.-57-l-20222023/id2967679/?ch=9)
+- [Statsforvalteren i Trøndelag: Trygt og godt skolemiljø](https://www.statsforvalteren.no/nb/trondelag/kommune-og-tjenesteaktor/barnehage-og-skole--for-eiere-og-ansatte/grunnskole-og-videregaende-opplaring/trygt-og-godt-skolemiljo--ansvar-og-oppfolging/)
+- Oslo kommune: [Omsorgsstønad](https://www.oslo.kommune.no/helse-og-omsorg/helsetjenester/informasjon-og-stotte-til-parorende/omsorgsstonad/), [Gratis tannbehandling](https://www.oslo.kommune.no/helse-og-omsorg/helsetjenester/tannhelse-og-tannlege/hvem-far-gratis-tannbehandling/tannbehandling-for-barn-og-ungdom-0-18-ar), [Søk om TT-kort](https://www.oslo.kommune.no/gate-transport-og-parkering/tilrettelagt-transport/sok-om-tt-kort/)
+- [Troms fylkeskommune: Retningslinjer for TT 2026](https://www.tromsfylke.no/_f/p1/i7bdd244f-6647-4eca-8f05-69082c96ea43/reviderte-retningslinjer-tt-pr-01012026.pdf)
+- Videre hjelp: [Løvemammaene, rettighetsoversikt](https://lovemammaene.no/en/rettigheter/), [NHI om FFOs rettighetssenter](https://nhi.no/rettigheter-og-helsetjeneste/helsetjenesten/pasientorganisasjoner/funksjonshemmedes-fellesorganisasjon), [NHI om Pasient- og brukerombudet](https://nhi.no/rettigheter-og-helsetjeneste/pasientrettigheter/pasient-og-brukerombudet)
+
+## Forskning
+
+- Jacobsen, S. E. (2023). Negotiating the administrative burden: The navigation of welfare services by parents with disabled children. *Scandinavian Journal of Disability Research*, 25(1). [Lenke](https://sjdr.se/articles/10.16993/sjdr.1044)
+- Opdahl, M. C., Bjørnholt, M. og Fauske, L. (2026). «De holder livet mitt i sine hender». *Fontene forskning*, 19(1). [Lenke](https://www.fonteneforskning.no/forskning/de-holder-livet-mitt-i-sine-hender/109863)
+- Tøssebro, J. mfl. (2026). *Rollen som barnekoordinator*. NTNU Samfunnsforskning. [Lenke](https://samforsk.no/uploads/files/NTNU_SamForsk_Rapport_Rollen-som-barnekoordinator-1.pdf)
+- Ghotane, S. mfl. (2024). Integrated care for children and young people with special health and care needs: a systematic review. *Archives of Disease in Childhood*, 109(11). [Lenke](https://pmc.ncbi.nlm.nih.gov/articles/PMC11503122)
+- Cowhy, J. R. (2025). Parents' experiences of administrative burdens in special education. *Educational Evaluation and Policy Analysis*. [Lenke](https://journals.sagepub.com/doi/10.3102/01623737251378492)
+- Scottish Government (2023). *Transitions to adulthood for disabled young people: literature review*. [Lenke](https://www.gov.scot/publications/literature-review-transitions-adulthood-disabled-young-people/pages/7/)
+- Sansoni, J. mfl. (2015). Question prompt lists in health consultations: A review. *Patient Education and Counseling*, 98. [Lenke](https://ro.uow.edu.au/ahsri/651)
+- Cochrane-oversikt CD010618: Peer support interventions for parents and carers of children with complex needs. [Lenke](https://www.cochranelibrary.com/cdsr/doi/10.1002/14651858.CD010618.pub2/abstract)
+- Naku: Foreldre – forskning. [Lenke](https://naku.no/kunnskapsbanken/foreldre-forskning)
+
+## Universell utforming og personvern
+
+- [KS: Universell utforming av IKT-løsninger](https://www.ks.no/fagomrader/digitalisering/universell-utforming/universell-utforming-av-ikt-losninger/)
+- [W3C: WCAG 2.1 på norsk](https://www.w3.org/Translations/WCAG21-no/)
+- [Techdirt: Tysk dom om Google Fonts og personvern](https://www.techdirt.com/2022/02/07/german-court-fines-site-owner-sharing-user-data-with-google-to-access-web-fonts)

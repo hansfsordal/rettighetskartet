@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Personvern – Rettighetskartet</title>
+<meta name="description" content="Personvernerklæring for Rettighetskartet. Siden samler ikke inn opplysninger om deg.">
+<meta name="theme-color" content="#1f6f6b">
+<link rel="icon" href="icons/ikon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{
+  --bg:#eef2f3; --surface:#ffffff; --ink:#14302f; --muted:#4d6463; --line:#c9d6d6;
+  --route:#1f6f6b; --route-soft:#d6e9e7; --marker:#b3301f; --warn-soft:#f7ead2;
+  --font-display:"Familjen Grotesk","Helvetica Neue",Arial,sans-serif;
+  --font-body:"Atkinson Hyperlegible",Verdana,"Segoe UI",sans-serif;
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1a1a; --surface:#172625; --ink:#e3eeed; --muted:#9db5b3; --line:#2c4342;
+  --route:#5fb8b1; --route-soft:#1d3634; --marker:#f07a6a; --warn-soft:#3a2f1a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a1a; --surface:#172625; --ink:#e3eeed; --muted:#9db5b3; --line:#2c4342;
+  --route:#5fb8b1; --route-soft:#1d3634; --marker:#f07a6a; --warn-soft:#3a2f1a; color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
+main{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--font-display);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(1.9rem,6vw,2.5rem)}
+h2{font-size:1.3rem}
+p{margin:0}
+section{display:flex;flex-direction:column;gap:10px}
+a{color:var(--route)}
+a:focus-visible{outline:3px solid var(--marker);outline-offset:2px}
+.lede{font-size:1.1rem}
+.box{background:var(--route-soft);border-radius:10px;padding:16px 18px}
+.todo{background:var(--warn-soft);border-radius:10px;padding:14px 18px;font-size:.95rem}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--surface);font-size:.95rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+code{font-size:.9em}
+.note{font-size:.9rem;color:var(--muted)}
+ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+</style>
+</head>
+<body>
+<main>
+  <p><a href="index.html">← Tilbake til Rettighetskartet</a></p>
+  <h1>Personvern</h1>
+  <p class="lede">Rettighetskartet samler ikke inn opplysninger om deg. Det du skriver inn, blir liggende på din egen telefon eller PC og sendes ikke til oss eller noen andre.</p>
+  <section>
+    <h2>Hva vi samler inn</h2>
+    <p>Ingenting. Siden har ingen innlogging, ingen informasjonskapsler (cookies), ingen besøksstatistikk og ingen sporing. Den henter ikke innhold fra andre nettsteder.</p>
+  </section>
+
+  <section>
+    <h2>Hva som lagres på din enhet</h2>
+    <p>For at siden skal huske valgene dine og det du har lagt inn, lagres noen opplysninger i nettleseren på din enhet. De lagres bare hvis du bruker funksjonen.</p>
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Hva som lagres"><table>
+      <thead><tr><th>Hva</th><th>Hvorfor</th></tr></thead>
+      <tbody>
+        <tr><td>Om du har valgt forelder, ung eller voksen, og hvilken livsfase du så på sist</td><td>Så siden åpner der du var</td></tr>
+        <tr><td>Det du skriver i Mitt kart: ordning, hvem som har ansvaret, status, datoer og notat</td><td>Så du kan holde oversikt over sakene dine og få varsel om frister</td></tr>
+        <tr><td>Hvilke punkter du har krysset av i sjekklistene</td><td>Så du ser hva du har gjort</td></tr>
+      </tbody>
+    </table></div>
+    <p>Opplysningene er ikke kryptert. Alle som har tilgang til enheten og nettleseren din, kan i prinsippet se dem. Bruker du en PC eller telefon som andre også bruker, bør du slette opplysningene når du er ferdig.</p>
+    <p>Skriv ikke mer i notatfeltet enn du trenger. Fødselsnummer og helseopplysninger bør du la være å skrive der.</p>
+  </section>
+
+  <section>
+    <h2>Slik sletter du opplysningene</h2>
+    <ul>
+      <li>Gå til <strong>Mitt kart</strong> og trykk <strong>Slett alt som er lagret på denne enheten</strong>.</li>
+      <li>Du kan også slette nettstedsdata i innstillingene til nettleseren din. Da forsvinner alt siden har lagret.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Bruk uten nett</h2>
+    <p>Etter første besøk lagrer nettleseren en kopi av sidens egne filer, slik at kartet virker uten nett. Kopien inneholder bare sidens innhold, aldri opplysninger om deg.</p>
+  </section>
+
+  <section>
+    <h2>Nettstedet og leverandøren</h2>
+    <p>Siden ligger hos [leverandør av nettsiden]. Som de fleste nettleverandører kan leverandøren registrere tekniske opplysninger, som IP-adresse og tidspunkt, i sine logger for drift og sikkerhet. Vi bruker ikke disse opplysningene.</p>
+  </section>
+
+  <section>
+    <h2>Lenker til andre nettsteder</h2>
+    <p>Kartet lenker til blant annet nav.no, udir.no og helsedirektoratet.no. Når du følger en lenke, gjelder personvernreglene til det nettstedet.</p>
+  </section>
+
+  <section>
+    <h2>Hvem står bak</h2>
+    <p>Rettighetskartet drives av Hans Fredrik Sørdal. Spørsmål om personvern kan sendes til [e-postadresse].</p>
+    <p>Fordi vi ikke har opplysninger om deg, har vi ingenting å gi innsyn i eller slette. Du kan likevel klage til <a href="https://www.datatilsynet.no" rel="noopener">Datatilsynet</a> hvis du mener reglene ikke følges.</p>
+  </section>
+
+  <p class="note">Sist oppdatert 3. desember 2026.</p>
+</main>
+</body>
+</html>

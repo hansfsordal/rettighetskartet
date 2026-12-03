@@ -1,0 +1,78 @@
+# Kvalitetssikring
+
+Kartet er kontrollert i fem runder. Fire faktafeil og fem brudd på universell utforming er funnet og rettet. Den siste automatiske testen viser ingen brudd.
+
+## Runde 1 og 2: 16. oktober 2026, innhold og fakta
+
+Reglene ble sjekket mot Nav, Udir, Helsedirektoratet, regjeringen.no, Statsforvalteren og fylkeskommunale retningslinjer. Fire feil ble rettet:
+
+| Tema | Før | Rettet til |
+|---|---|---|
+| Videregående | Rett til «inntil to ekstra år» | Retten varer til man har studie- eller yrkeskompetanse, men ikke lenger enn skoleåret man fyller 24. For elever med individuelt tilrettelagt opplæring er den ikke begrenset til tre år. |
+| Pleiepenger | For løs beskrivelse | Barnet må trenge kontinuerlig tilsyn og pleie hele dagen. Legeerklæringen må komme fra spesialisthelsetjenesten. |
+| Skoleskyss | Kommunen avgjør | Fylkeskommunen avgjør. Retten gjelder uavhengig av avstand (opplæringslova § 4-1). Legeerklæringen må fornyes for hver periode. |
+| BPA | Ufullstendig | Retten gjelder ved minst 32 timer i uken. Ved 25–32 timer gjelder den også, med mindre kommunen kan dokumentere at BPA blir vesentlig dyrere. |
+
+I tillegg ble kunnskapsgrunnlaget lagt inn, og fire funn fra forskningen endret innholdet:
+- Planlegging av overgangen til voksenlivet starter ved 14–15 år.
+- En «Om meg»-side før overgangsmøtet.
+- Et spørsmål i det første møtet med kommunen om hva koordinatoren faktisk skal hjelpe med.
+- Likepersoner omtales som noe mange opplever som nyttig, ikke som en løsning med sikker effekt.
+
+## Runde 3: 3. desember 2026, klar for publisering
+
+**Regelendringer siden oktober:**
+- SFO: Alle elever på 1.–3. trinn har rett til 12 timer gratis SFO i uka fra august 2026. Lagt inn.
+- Grunnstønad: Statsbudsjettet for 2027 foreslår strengere regler, blant annet krav om dokumenterte utgifter. Lagt inn som forslag, med oppfordring til å sjekke nav.no.
+
+**Universell utforming.** Testet med axe-core mot WCAG 2.1 AA på mobil og PC, i lys og mørk modus:
+
+| Funn | Rettet |
+|---|---|
+| For svak kontrast i røde, gule og grønne merker (4,1–4,4 : 1) | Mørkere farger, minst 4,5 : 1 |
+| Manglende språkmerking og hovedområde | `lang="nb"`, `<main>`, hopp-til-innhold-lenke |
+| Tabeller kunne ikke rulles med tastatur | Tabellene kan nås med tastatur |
+| Søkefeltet manglet synlig fokus | Synlig fokusramme |
+| Piltaster virket ikke i fanene | Piltaster, Home og End virker |
+
+**Mobil.** Livsløpet var en sidelengs rulleliste der tre av seks faser var skjult, og fanene ble kuttet. Livsløpet vises nå som loddrett linje, og fanene brytes over to linjer.
+
+**Personvern.** Knapp for å slette hele Mitt kart er lagt til, med tydelig tekst om delte enheter. Skriftene ligger på egen server i stedet for hos Google.
+
+**Resultat:** Ingen brudd i automatisk test. Alle funksjonstester bestått. Siden virker uten nett etter første besøk.
+
+## Runde 4: 3. desember 2026, rettelser etter statusrapporten
+
+| Funn i statusrapporten | Rettet |
+|---|---|
+| Samme klagefrist stod 16 steder i teksten | Fristene står ett sted (`FRISTER`). Teksten, fristtabellen og varslene i Mitt kart henter dem derfra. |
+| Avhukinger ble lagret etter plassering i listen | Lagres etter fast nøkkel laget av teksten. Gamle avhukinger overføres automatisk. |
+| Lagrede data hadde ingen versjon | Versjon 2, med overgang fra versjon 1 |
+| `esc` håndterte ikke anførselstegn | Håndterer `& < > " '` |
+| «Slett hele oversikten» lot valg av inngang og fase ligge igjen | Sletter alt siden har lagret |
+| Ingen personvernerklæring | `src/personvern.html`. Navn, e-post og leverandør må fylles inn. |
+
+**Resultat:** Ingen brudd i automatisk tilgjengelighetstest, heller ikke på personvernsiden. Alle 16 funksjonstester bestått.
+
+## Runde 5: 3. desember 2026, Alle ordninger A–Å
+
+**Ny fane «Alle ordninger A–Å».** 70 ordninger med én fast mal. 11 er ferdig beskrevet og sjekket mot primærkilde: pleiepenger, avlastning, omsorgsstønad, støttekontakt, utsatt skolestart, skolemiljø, pasientreiser, egenandeler og frikort, tannhelse, TT-kort og stønad til bil. 14 står allerede i livsløpet og lenkes dit. 45 er merket «Kommer» og lenker til Løvemammaenes offentlige rettighetsoversikt. Ingen tekst er kopiert fra Løvemammaene.
+
+| Funn | Rettet |
+|---|---|
+| Helsenorge: stod at foreldre mister tilgang ved 16 år | Foreldre mister tilgang til nye opplysninger ved 12 år. 16 år handler om helserettslig myndighet. |
+| Klagefrist for kommunale helse- og omsorgstjenester stod som tre uker | Fire uker etter pasient- og brukerrettighetsloven § 7-5. Ny frist `helse` i `FRISTER`. |
+| Kartet sa ikke hva det ikke dekker | Egen tekst i A–Å og i «Om kartet», med lenker til Løvemammaene, FFOs rettighetssenter og Pasient- og brukerombudet. Kort henvisning på forsiden. |
+| Avlastning manglet opplysning om pris | Avlastning og transport dit er gratis (Helsedirektoratet). |
+| Pasientreiser og egenandeler: fritak for 16 og 17 år fra 1. august 2026 | Lagt inn. |
+
+**Ikke kontrollert mot primærkilde:** det eksakte paragrafnummeret for støttekontakt (helse- og omsorgstjenesteloven § 3-2 første ledd nr. 6 bokstav b) og for bilstønad (folketrygdloven § 10-7). Helsenorge og Nav oppgir ikke paragrafen. Bør sjekkes på Lovdata av fagperson. Telefonnummeret til Pasientreiser (05515) og nettadressen pasientombudet.no er ikke kontrollert i denne runden.
+
+**Mitt kart** varsler fortsatt klagefrist etter tre uker for alle kommunale vedtak. Det er den korteste fristen, så brukeren blir varslet for tidlig, ikke for sent.
+
+**Resultat:** Ingen brudd i automatisk tilgjengelighetstest, også i den nye fanen med alle ordninger åpne. Alle 26 funksjonstester bestått.
+
+## Begrensninger
+
+- Automatiske tester finner om lag en tredjedel av problemene med universell utforming. Siden bør også testes med skjermleser (VoiceOver og NVDA) og av personer som bruker den.
+- Statsbudsjettet for 2027 var ikke endelig vedtatt da reglene ble sjekket.

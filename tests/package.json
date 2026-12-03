@@ -1,0 +1,14 @@
+{
+  "name": "rettighetskartet-tester",
+  "private": true,
+  "description": "Automatiske tester for Rettighetskartet: universell utforming (WCAG 2.1 AA) og funksjon",
+  "scripts": {
+    "test": "node tilgjengelighet.js && node funksjon.js",
+    "tilgjengelighet": "node tilgjengelighet.js",
+    "funksjon": "node funksjon.js"
+  },
+  "devDependencies": {
+    "axe-core": "4.10.0",
+    "playwright": "1.47.2"
+  }
+}
