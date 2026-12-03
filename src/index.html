@@ -64,8 +64,8 @@ button{font:inherit}
 .door[aria-pressed="true"]{border-color:var(--route);background:var(--route-soft)}
 
 /* Faner */
-.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);overflow-x:auto}
-.tab{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 14px;cursor:pointer;color:var(--muted);font-weight:700;white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:2px solid var(--line)}
+.tab{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 11px;cursor:pointer;color:var(--muted);font-weight:700;white-space:nowrap}
 .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--marker)}
 
 /* Søk */
@@ -184,6 +184,7 @@ td.num{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
 .orow{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
 .osel{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.92rem}
 .osel select{font:inherit;font-weight:400;padding:9px 11px;border:2px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);max-width:100%}
+.search .ochk input{width:auto;padding:0;margin:0;flex:none;width:20px;height:20px}
 .ochk{display:flex;gap:8px;align-items:center;font-size:.95rem;cursor:pointer}
 .dekning{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
 .dekning ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
