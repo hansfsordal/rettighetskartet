@@ -8,8 +8,8 @@ Siden er teknisk klar, men bør ikke lanseres før eier, fagkontroll og brukerte
 - [ ] **Fagkontroll.** En jurist eller rettighetsrådgiver bør gå gjennom klagefrister og klageinstans for hver vedtakstype. En fagperson bør lese språket i inngangen for unge.
 - [ ] **Brukertest.** Fem til åtte personer fra hver gruppe: foreldre, unge og voksne. Fjern merket «Prototype» først når dette er gjort.
 - [x] **Personvernerklæring.** Ligger i `src/personvern.html`, lenket fra bunnen og fra Mitt kart.
-- [ ] **Fyll inn i personvernerklæringen:** e-postadresse og leverandør av nettsiden. Navnet er fylt inn. Plassene er merket med hakeparentes.
-- [ ] **Publisering uten webhotell:** kjøp bare domenet. Legg innholdet i `src` på Netlify (gratis), og pek domenet dit. Skriv Netlify som leverandør i personvernerklæringen.
+- [ ] **Fyll inn e-postadresse i personvernerklæringen.** Navn og leverandør (GitHub Pages) er fylt inn.
+- [x] **Publisert uten webhotell** på GitHub Pages: hansfsordal.github.io/rettighetskartet (3. desember 2026). Koble på rettighetskartet.no før siden deles bredt.
 - [ ] **Fagkontroll av de 11 ferdige ordningene** i «Alle ordninger A–Å», særlig paragrafene for støttekontakt og bilstønad.
 - [ ] **Juridisk gjennomlesing av personvernerklæringen**, særlig om lagring på brukerens enhet.
 - [ ] **Kontaktinformasjon.** Hvor brukere kan melde feil i innholdet.

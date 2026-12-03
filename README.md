@@ -21,6 +21,8 @@ Siden kan også åpnes direkte ved å dobbeltklikke på `src/index.html`. Da vir
 
 ## Publisere
 
+Siden publiseres automatisk til GitHub Pages fra `src`-mappen hver gang `main` oppdateres: https://hansfsordal.github.io/rettighetskartet/
+
 Last opp **innholdet i `src`-mappen** til en webserver med HTTPS. Eksempler er kommunens webserver, GitHub Pages og Netlify. Ingen bygging trengs.
 
 - Siden henter ingenting fra andre nettsteder. Skriftene ligger i `src/fonts`.
@@ -70,7 +72,7 @@ Siste kjøring 3. desember 2026: ingen brudd og alle 26 funksjonstester bestått
 
 ## Personvern
 
-Siden samler ikke inn noe. Det brukeren skriver i Mitt kart og sjekklistene, lagres bare i nettleseren på brukerens egen enhet (localStorage). Det finnes ingen informasjonskapsler, ingen besøksstatistikk og ingen kall til andre nettsteder. Personvernerklæringen ligger i `src/personvern.html`. E-postadresse og leverandør av nettsiden må fylles inn før lansering.
+Siden samler ikke inn noe. Det brukeren skriver i Mitt kart og sjekklistene, lagres bare i nettleseren på brukerens egen enhet (localStorage). Det finnes ingen informasjonskapsler, ingen besøksstatistikk og ingen kall til andre nettsteder. Personvernerklæringen ligger i `src/personvern.html`. E-postadresse må fylles inn før lansering.
 
 ## Ansvar
 
