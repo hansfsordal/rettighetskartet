@@ -5,18 +5,18 @@
 <style>
 /* Layout: rutekart-linje gjennom livsfaser øverst; valgt stasjon åpner en rolig fase-side. Faner for eget kart, klage og ordliste. */
 :root{
-  --bg:#eef2f3; --surface:#ffffff; --ink:#14302f; --muted:#4d6463; --line:#c9d6d6;
+  --bg:#eef2f3; --surface:#ffffff; --ink:#14302f; --muted:#3b5150; --line:#c9d6d6; --field:#6b8281;
   --route:#1f6f6b; --route-soft:#d6e9e7; --marker:#b3301f; --marker-soft:#f6e1dd;
   --warn:#865500; --warn-soft:#f7ead2; --ok:#276a33; --ok-soft:#dcefdf;
   --font-display:"Familjen Grotesk","Helvetica Neue",Arial,sans-serif;
   --font-body:"Atkinson Hyperlegible",Verdana,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0f1a1a; --surface:#172625; --ink:#e3eeed; --muted:#9db5b3; --line:#2c4342;
+  --bg:#0f1a1a; --surface:#172625; --ink:#e3eeed; --muted:#9db5b3; --line:#2c4342; --field:#6c8c8a;
   --route:#5fb8b1; --route-soft:#1d3634; --marker:#f07a6a; --marker-soft:#3a2220;
   --warn:#e8b45a; --warn-soft:#3a2f1a; --ok:#7cc98a; --ok-soft:#1c3322; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0f1a1a; --surface:#172625; --ink:#e3eeed; --muted:#9db5b3; --line:#2c4342;
+  --bg:#0f1a1a; --surface:#172625; --ink:#e3eeed; --muted:#9db5b3; --line:#2c4342; --field:#6c8c8a;
   --route:#5fb8b1; --route-soft:#1d3634; --marker:#f07a6a; --marker-soft:#3a2220;
   --warn:#e8b45a; --warn-soft:#3a2f1a; --ok:#7cc98a; --ok-soft:#1c3322; color-scheme:dark}
 
@@ -42,7 +42,7 @@ button{font:inherit}
 /* Dører */
 .doors{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 @media (max-width:560px){.doors{grid-template-columns:1fr}}
-.door{text-align:left;cursor:pointer;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.door{text-align:left;cursor:pointer;background:var(--surface);color:var(--ink);border:2px solid var(--field);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
 .door strong{font-family:var(--font-display);font-size:1.1rem}
 .door span{font-size:.92rem;color:var(--muted)}
 .door[aria-pressed="true"]{border-color:var(--route);background:var(--route-soft)}
@@ -54,7 +54,7 @@ button{font:inherit}
 
 /* Søk */
 .search{display:flex;flex-direction:column;gap:8px}
-.search input{font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);width:100%;box-sizing:border-box}
+.search input{font:inherit;padding:12px 14px;border:2px solid var(--field);border-radius:8px;background:var(--surface);color:var(--ink);width:100%;box-sizing:border-box}
 .search input:focus-visible{border-color:var(--route)}
 .tablewrap:focus-visible{outline:3px solid var(--marker);outline-offset:2px}
 .skip{position:absolute;left:-9999px;top:0}
@@ -63,7 +63,7 @@ button{font:inherit}
 .mk-danger p{font-size:.92rem}
 
 .hits{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.hits button{width:100%;text-align:left;cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 14px;display:flex;flex-direction:column}
+.hits button{width:100%;text-align:left;cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--field);border-radius:8px;padding:10px 14px;display:flex;flex-direction:column}
 .hits small{color:var(--muted)}
 
 /* Rutekart */
@@ -124,7 +124,7 @@ button{font:inherit}
 .form{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:560px){.form{grid-template-columns:1fr}}
 .form label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;font-weight:700;min-width:0}
-.form input,.form select,.form textarea{font:inherit;font-weight:400;padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+.form input,.form select,.form textarea{font:inherit;font-weight:400;padding:9px 11px;border:1px solid var(--field);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
 .form .full{grid-column:1/-1}
 .form .actions{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}
 .items{display:flex;flex-direction:column;gap:10px}
@@ -167,7 +167,7 @@ td.num{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
 .ofilter{display:flex;flex-direction:column;gap:8px}
 .orow{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
 .osel{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:.92rem}
-.osel select{font:inherit;font-weight:400;padding:9px 11px;border:2px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);max-width:100%}
+.osel select{font:inherit;font-weight:400;padding:9px 11px;border:2px solid var(--field);border-radius:8px;background:var(--surface);color:var(--ink);max-width:100%}
 .search .ochk input{width:auto;padding:0;margin:0;flex:none;width:20px;height:20px}
 .ochk{display:flex;gap:8px;align-items:center;font-size:.95rem;cursor:pointer}
 .dekning{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
@@ -175,7 +175,7 @@ td.num{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
 .linkbtn{background:none;border:0;padding:0;font:inherit;color:var(--route);text-decoration:underline;cursor:pointer}
 .linkbtn:focus-visible{outline:3px solid var(--marker);outline-offset:2px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{cursor:pointer;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.92rem;font-weight:700}
+.chip{cursor:pointer;background:var(--surface);color:var(--ink);border:2px solid var(--field);border-radius:999px;padding:7px 14px;font-size:.92rem;font-weight:700}
 .chip[aria-pressed="true"]{background:var(--route);border-color:var(--route);color:var(--surface)}
 .mhead{display:flex;flex-direction:column;gap:8px}
 .mfacts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}

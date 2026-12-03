@@ -1,6 +1,6 @@
 # Kvalitetssikring
 
-Kartet er kontrollert i fem runder. Fire faktafeil og fem brudd på universell utforming er funnet og rettet. Den siste automatiske testen viser ingen brudd.
+Kartet er kontrollert i seks runder. Fire faktafeil og fem brudd på universell utforming er funnet og rettet. Den siste automatiske testen viser ingen brudd.
 
 ## Runde 1 og 2: 16. oktober 2026, innhold og fakta
 
@@ -71,6 +71,21 @@ I tillegg ble kunnskapsgrunnlaget lagt inn, og fire funn fra forskningen endret 
 **Mitt kart** varsler fortsatt klagefrist etter tre uker for alle kommunale vedtak. Det er den korteste fristen, så brukeren blir varslet for tidlig, ikke for sent.
 
 **Resultat:** Ingen brudd i automatisk tilgjengelighetstest, også i den nye fanen med alle ordninger åpne. Alle 26 funksjonstester bestått.
+
+## Runde 6: 3. desember 2026, farger og universell utforming
+
+Den automatiske testen (axe) sjekker kontrast på tekst, men ikke på kanter rundt skjemafelt og knapper. WCAG 1.4.11 krever minst 3 : 1 for slike kanter, slik at svaksynte ser hvor de skal trykke og skrive.
+
+| Funn | Før | Rettet |
+|---|---|---|
+| Kant på søkefelt, nedtrekkslister, datofelt, notatfelt, inngangsknappene og møteknappene | 1,3–1,5 : 1 | Egen farge for felt (`--field`): 4,1 : 1 i lys modus og 4,3 : 1 i mørk modus |
+| Grå hjelpetekst | 5,6 : 1 (oppfyller AA) | 7,5 : 1 (oppfyller også AAA, det strengeste nivået) |
+
+Testen `tilgjengelighet.js` sjekker nå også kantene på alle skjemafelt og knapper i alle faner, på mobil og PC, i lys og mørk modus. Den er kontrollert ved å kjøre den mot den gamle versjonen, der den fant feilene.
+
+**Resultat:** Ingen brudd. Hovedteksten har 12,5 : 1 og oppfyller AAA.
+
+**Ikke sjekket automatisk:** at siden er forståelig med skjermleser, og at fargene fungerer for alle typer fargeblindhet. Fargene bærer aldri informasjon alene, alt har også tekst, men dette bør testes av personer som bruker hjelpemidler.
 
 ## Begrensninger
 
