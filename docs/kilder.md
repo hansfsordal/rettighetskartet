@@ -39,6 +39,21 @@
 - Udir: [Regelverket for ASK](https://udir.no/api/PdfApi/PrintPageAsPdfDocument/214825), [Tegnspråk](https://udir.no/api/PdfApi/PrintPageAsPdfDocument/216474), [PP-tjenesten og Statped](https://udir.no/api/PdfApi/PrintPageAsPdfDocument/186889)
 - Bolig: [Husbanken, brosjyre](https://husbanken.no/-/media/boligsosialt/eldreboligprogrammet-brosjyre-a4.pdf), [Asker kommune](https://www.asker.kommune.no/sosiale-tjenester-og-boliger/hjelp-til-a-kjope-og-tilpasse-bolig/)
 
+## Alle ordninger A–Å, pulje 3 (kontrollert 9. desember 2026)
+
+- Nav: Overgangsstønad til enslig mor eller far – https://nav.no/overgangsstonad-enslig
+- Nav: Når du tar vare på et barn – https://www.nav.no/tar-vare-pa
+- Skatteetaten: Foreldrefradrag 2026, Særfradrag for sykdomsutgifter, Engangserstatning til barn og ungdom
+- Helsedirektoratet: Koordinerende enhet, kommunens ansvar for habilitering, barnekoordinator, legemiddelhåndtering, smerteanalyse hos barn
+- Oslo universitetssykehus: Behandlingsreiser, søknadsskjema og uttakskriterier
+- Regjeringen: Rutiner for legemiddelhåndtering i barnehage, skole og SFO (2012), tilskudd til ferie- og fritidstiltak, strategi for likestilling 2026–2032
+- Stortinget: Lovvedtak, likestillings- og diskrimineringsloven
+- Statsforvalteren: Fritidserklæringen, universell utforming i barnehage og skole, samarbeid skole–heim
+- Statped: Pediatrisk smerteprofil. Aldring og helse: Smerter og smertekartlegging
+- Frambu: Søknad til leir 2026. Oslo kommune: Helg- og sommeravlastning (eksempel)
+
+Lenkene står ved hver ordning på siden.
+
 ## Forskning
 
 - Jacobsen, S. E. (2023). Negotiating the administrative burden: The navigation of welfare services by parents with disabled children. *Scandinavian Journal of Disability Research*, 25(1). [Lenke](https://sjdr.se/articles/10.16993/sjdr.1044)

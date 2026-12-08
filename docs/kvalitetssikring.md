@@ -118,6 +118,20 @@ Nå er 33 av 70 ordninger ferdig beskrevet. 23 står igjen som «Kommer».
 
 **Resultat:** Ingen brudd i automatisk tilgjengelighetstest. Alle 27 funksjonstester bestått.
 
+## Runde 9: 9. desember 2026, Alle ordninger A–Å, pulje 3
+
+11 ordninger om penger, hverdag og fritid, sjekket mot Nav, Skatteetaten, Helsedirektoratet, Oslo universitetssykehus, Udir og Statsforvalteren:
+
+overgangsstønad, skattemelding og fradrag, skatt ved erstatning, oversikt over kommunale tjenester, ferie, tilrettelagt fritid, universell utforming, behandlingsreiser, medisiner og akuttplan i barnehage og skole, smerte hos barn som ikke kan si fra, og konflikter mellom hjem og skole.
+
+Nå er 44 av 70 ordninger ferdig beskrevet. 12 står igjen som «Kommer».
+
+**Ikke kontrollert mot Lovdata:** skatteloven § 6-48 (foreldrefradrag), folketrygdloven kapittel 15 etter endringene 1. juli 2026, likestillings- og diskrimineringsloven §§ 12, 17, 18 og 20–23 (hentet fra lovvedtaket og regjeringens strategi), opplæringslova § 1-1 og kapittel 11, og pbrl. § 2-1 b brukt som hjemmel for smertebehandling.
+
+**Bør sjekkes av fagperson:** at hjelpestønad er skattefri og omsorgsstønad skattepliktig (ikke slått opp i denne runden), overgangsreglene for dem som hadde overgangsstønad før 1. juli 2026, og om rutinene for legemiddelhåndtering fra 2012 fortsatt er gjeldende.
+
+**Resultat:** Ingen brudd i automatisk tilgjengelighetstest. Alle 27 funksjonstester bestått.
+
 ## Begrensninger
 
 - Automatiske tester finner om lag en tredjedel av problemene med universell utforming. Siden bør også testes med skjermleser (VoiceOver og NVDA) og av personer som bruker den.
