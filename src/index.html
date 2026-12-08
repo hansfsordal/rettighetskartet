@@ -261,16 +261,35 @@ footer ul{margin:0;padding-left:1.1em}
       <div class="tema" role="group" aria-labelledby="tema-l"><span id="tema-l">Utseende</span><button type="button" data-tema="auto">Automatisk</button><button type="button" data-tema="light">Lys</button><button type="button" data-tema="dark">Mørk</button></div>
     </div>
     <h1>Rettighetskartet</h1>
-    <p class="lede">Et kart over rettigheter, søknader og hvem du skal snakke med, når du selv eller barnet ditt har en funksjonsnedsettelse. Velg hvem du er. Søk etter en ordning for å se hvem som har ansvaret, eller finn fasen du står i.</p>
+    <p class="lede">Rettigheter, søknader, møter og klage, samlet på ett sted for familier, unge og voksne som lever med en funksjonsnedsettelse. Søk etter en ordning for å se hvem som har ansvaret.</p>
   </header>
 
-  <section aria-label="Velg inngang">
-    <span class="label">Hvem er du?</span>
+  <section class="stack" style="gap:20px" aria-label="Søk og oversikt">
+      <div class="search">
+        <label class="label" for="q">Finn en ordning</label>
+        <input id="q" type="search" placeholder="For eksempel avlastning, PPT, hjelpestønad" autocomplete="off">
+        <ul class="hits" id="hits"></ul>
+      </div>
+      <section aria-labelledby="oversikt-h"><span class="label" id="oversikt-h">Dette finner du i kartet</span>
+        <ul class="oversikt">
+          <li><button data-gotab="livslop"><strong>Livsløpet</strong><small><span id="ov-faser"></span> faser fra diagnose til voksen</small></button></li>
+          <li><button data-gotab="ordninger"><strong>Ordninger A–Å</strong><small id="ov-ord"></small></button></li>
+          <li><button data-gotab="moter"><strong>Møter</strong><small><span id="ov-moter"></span> møter med manus og spørsmål</small></button></li>
+          <li><button data-gotab="mittkart"><strong>Mitt kart</strong><small>Egen oversikt over søknader og frister</small></button></li>
+          <li><button data-gotab="klage"><strong>Avslag og klage</strong><small>Frister og hvor du klager</small></button></li>
+        </ul>
+      </section>
+  </section>
+
+  <section class="stack" style="gap:8px" aria-labelledby="inngang-h" aria-describedby="inngang-forklaring">
+    <span class="label" id="inngang-h">Hvordan skal kartet snakke til deg?</span>
+    <p class="note" id="inngang-forklaring">Valget endrer språket og hvor du starter i livsløpet. Alle ordninger er like for alle.</p>
     <div class="doors">
       <button class="door" data-pick="forelder" aria-pressed="true"><strong>Jeg er forelder</strong><span>Til et barn eller en ungdom</span></button>
-      <button class="door" data-pick="ung" aria-pressed="false"><strong>Jeg er ung</strong><span>Snart 18, eller nettopp blitt det</span></button>
+      <button class="door" data-pick="ung" aria-pressed="false"><strong>Jeg er ung</strong><span>Rundt 15 til 25 år</span></button>
       <button class="door" data-pick="voksen" aria-pressed="false"><strong>Jeg er voksen</strong><span>Og ordner dette selv</span></button>
     </div>
+    <p class="note">Er du pårørende på en annen måte, eller fagperson? Velg forelder.</p>
   </section>
 
   <nav aria-label="Deler av kartet"><div class="tabs" role="tablist" aria-label="Deler av kartet">
@@ -287,20 +306,6 @@ footer ul{margin:0;padding-left:1.1em}
 
   <!-- LIVSLØPET -->
   <div id="tab-livslop" role="tabpanel" aria-labelledby="t-livslop" class="stack" style="gap:28px">
-    <div class="search">
-      <label class="label" for="q">Finn en ordning</label>
-      <input id="q" type="search" placeholder="For eksempel avlastning, PPT, hjelpestønad" autocomplete="off">
-      <ul class="hits" id="hits"></ul>
-    </div>
-    <section aria-labelledby="oversikt-h"><span class="label" id="oversikt-h">Dette finner du i kartet</span>
-      <ul class="oversikt">
-        <li><button data-gotab="livslop"><strong>Livsløpet</strong><small><span id="ov-faser"></span> faser fra diagnose til voksen</small></button></li>
-        <li><button data-gotab="ordninger"><strong>Ordninger A–Å</strong><small id="ov-ord"></small></button></li>
-        <li><button data-gotab="moter"><strong>Møter</strong><small><span id="ov-moter"></span> møter med manus og spørsmål</small></button></li>
-        <li><button data-gotab="mittkart"><strong>Mitt kart</strong><small>Egen oversikt over søknader og frister</small></button></li>
-        <li><button data-gotab="klage"><strong>Avslag og klage</strong><small>Frister og hvor du klager</small></button></li>
-      </ul>
-    </section>
     <p class="note">Kartet dekker ikke alt. Se <button class="linkbtn" data-gotab="ordninger">Alle ordninger A–Å</button> for hva som er med, og hvor du finner resten.</p>
     <section aria-label="Livsfaser">
       <span class="label">Livsløpet</span>
@@ -794,7 +799,7 @@ function renderSearch(){
     var hv=h.a.who&&h.a.who.length?strip(V(h.a.who[0],h.p)):'';
     b.innerHTML='<strong>'+esc(h.a.t)+'</strong>'+(hv?'<span class="ansvar">Ansvar: '+esc(hv)+'</span>':'')+'<small>Livsløpet: '+esc(h.p.name)+'</small>';
     b.addEventListener('click',function(){
-      state.phase=h.p.id;store.set('rk-phase',h.p.id);renderRoute();renderPhase();
+      state.phase=h.p.id;store.set('rk-phase',h.p.id);setTab('livslop');renderRoute();renderPhase();
       var d=document.getElementById('a-'+h.p.id+'-'+h.i);d.open=true;d.classList.add('flash');d.scrollIntoView({behavior:'smooth',block:'start'});
       setTimeout(function(){d.classList.remove('flash')},2200);
     });
@@ -1375,7 +1380,7 @@ document.getElementById('oomr').innerHTML='<option value="">Alle områder</optio
 document.addEventListener('click',function(e){
   var b=e.target.closest('[data-ord]');if(b){visOrdning(b.dataset.ord);return}
   b=e.target.closest('[data-omrade]');if(b){var x=b.dataset.omrade.split('|');var p=PHASES.filter(function(y){return y.id===x[0]})[0];visOmrade(p,+x[1]);return}
-  b=e.target.closest('[data-gotab]');if(b){setTab(b.dataset.gotab);window.scrollTo({top:0,behavior:'smooth'})}
+  b=e.target.closest('[data-gotab]');if(b){setTab(b.dataset.gotab);document.querySelector('nav[aria-label="Deler av kartet"]').scrollIntoView({behavior:'smooth',block:'start'})}
 });
 renderOrdninger();
 /* Oversikten på forsiden telles fra innholdet, så den alltid stemmer */

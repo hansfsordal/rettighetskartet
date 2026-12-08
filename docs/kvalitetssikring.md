@@ -136,6 +136,7 @@ Nå er 44 av 70 ordninger ferdig beskrevet. 12 står igjen som «Kommer».
 
 - Søket viser nå hvem som har ansvaret for hver ordning, rett i trefflisten. Treff i navnet kommer først. Ordninger som er beskrevet i livsløpet, henter ansvaret derfra.
 - Forsiden har fått en oversikt over de fem delene av kartet. Tallene telles fra innholdet, så de stemmer når nye ordninger legges inn.
+- Toppen av siden er bygget om: ny ingress, søk og oversikt øverst, og inngangsvalget har fått overskriften «Hvordan skal kartet snakke til deg?» med forklaring på hva valget endrer. Ung-inngangen gjelder nå rundt 15 til 25 år. Andre pårørende og fagfolk bes velge forelder.
 - Tre nye tester. **Resultat:** 30 av 30 funksjonstester bestått. Ingen brudd i automatisk tilgjengelighetstest.
 
 ## Begrensninger
