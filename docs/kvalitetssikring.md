@@ -1,6 +1,6 @@
 # Kvalitetssikring
 
-Kartet er kontrollert i sju runder. Fire faktafeil og fem brudd på universell utforming er funnet og rettet. Den siste automatiske testen viser ingen brudd.
+Kartet er kontrollert i åtte runder. Fire faktafeil og fem brudd på universell utforming er funnet og rettet. Den siste automatiske testen viser ingen brudd.
 
 ## Runde 1 og 2: 16. oktober 2026, innhold og fakta
 
@@ -105,6 +105,18 @@ Nå er 22 av 70 ordninger ferdig beskrevet. 34 står igjen som «Kommer».
 - Pulje 2: aktivitetshjelpemidler, behandlingshjelpemidler, ortopediske hjelpemidler, briller, bolig og Husbanken, fysio- og ergoterapi, logoped og audiopedagog, ASK, tolk, tegnspråk, Statped.
 - Pulje 3: overgangsstønad, skattemelding og fradrag, skatt ved erstatning, oversikt over kommunale tjenester, ferie, tilrettelagt fritid, universell utforming, behandlingsreiser, akuttplan og kriseplan, smertebehandling, konflikter mellom hjem og skole.
 - Pulje 4: klage på BUP, Helsetilsynet, diskriminering, barnets beste, FN-konvensjonen (CRPD), søsken, parforhold, familievernkontoret, fosterforeldre, bruk av tvang, barnepalliasjon, rettigheter når et barn dør. De tre siste bør leses av fagmiljø før publisering.
+
+## Runde 8: 9. desember 2026, Alle ordninger A–Å, pulje 2
+
+11 ordninger om hjelpemidler, kommunikasjon og bolig, sjekket mot Nav, Helsedirektoratet, Udir og kommunale eksempler:
+
+aktivitetshjelpemidler, behandlingshjelpemidler, ortopediske hjelpemidler, briller og kontaktlinser, bolig og Husbanken, fysio- og ergoterapi, logoped og audiopedagog, ASK, tolk for døve og hørselshemmede, tegnspråk i skolen og Statped.
+
+Nå er 33 av 70 ordninger ferdig beskrevet. 23 står igjen som «Kommer».
+
+**Ikke kontrollert mot Lovdata:** spesialisthelsetjenesteloven § 2-1 a for behandlingshjelpemidler (hentet fra UNNs prosedyre), folketrygdloven § 10-7 bokstav f for tolk (hentet fra Navs henvisning til rundskrivet) og opplæringslova § 6-3 for tegnspråk i videregående (hentet fra Udirs innholdsliste).
+
+**Resultat:** Ingen brudd i automatisk tilgjengelighetstest. Alle 27 funksjonstester bestått.
 
 ## Begrensninger
 

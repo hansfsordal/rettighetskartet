@@ -32,6 +32,13 @@
 - Ledsagerbevis: [Bodø kommune](https://bodo.kommune.no/getfile.php/1383371-1708336281/Helse%20og%20velferd/Aktivitet/Retningslinjer%20Ledsagegerbevis.pdf), [Bærum kommune](https://www.baerum.kommune.no/tjenester/helse-og-omsorg/nedsatt-funksjonsevne/ledsagerbevis/)
 - Sjeldne diagnoser: [OUS, NKSD og Sjeldentelefonen](https://oslo-universitetssykehus.no/4ae32c/contentassets/e0e0097062284f119c3a9627e0a15db0/dokumenter/informasjonsbrosjyre-om-sjeldenregisteret-rettet-mot-personer-med-sjelden-diagnose.pdf), [NHI om Frambu](https://nhi.no/sykdommer/sjeldne-tilstander/kompetansesentre/frambu)
 
+## Alle ordninger A–Å, pulje 2 (kontrollert 9. desember 2026)
+
+- Nav: [Aktivitetshjelpemidler](https://www.nav.no/aktivitetshjelpemidler), [Ortopediske sko](https://nav.no/ortopediskesko), [Ortoser](https://www.nav.no/ortoser), [Briller til barn](https://www.nav.no/briller-til-barn), [Amblyopi](https://www.nav.no/amblyopi), [Tolking for døve, døvblinde og hørselshemmede](https://www.nav.no/tolking-for-dove-dovblinde-horselshemmede), [Bestille tolk](https://www.nav.no/bestille-tolk), [Tilrettelegging av bolig](https://www.nav.no/tilrettelegge-bolig)
+- Helsedirektoratet: [Behandlingshjelpemidler](https://www.helsedirektoratet.no/retningslinjer/palliasjon-i-kreftomsorgen-handlingsprogram/okonomiske-ytelser/behandlingshjelpemidler), [Logoped og audiopedagog, § 5-10](https://www.helsedirektoratet.no/rundskriv/folketrygdloven-kap-5/rundskriv-til-folketrygdloven--5-10--logoped-og-audiopedagog/Om-stonadsordningen-for-logoped-og-audiopedagogbehandling), [hol. § 3-2](https://www.helsedirektoratet.no/rundskriv/helse-og-omsorgstjenesteloven-med-kommentarer/kommunenes-ansvar-for-helse-og-omsorgstjenester/-3-2-kommunens-ansvar-for-helse-og-omsorgstjenester)
+- Udir: [Regelverket for ASK](https://udir.no/api/PdfApi/PrintPageAsPdfDocument/214825), [Tegnspråk](https://udir.no/api/PdfApi/PrintPageAsPdfDocument/216474), [PP-tjenesten og Statped](https://udir.no/api/PdfApi/PrintPageAsPdfDocument/186889)
+- Bolig: [Husbanken, brosjyre](https://husbanken.no/-/media/boligsosialt/eldreboligprogrammet-brosjyre-a4.pdf), [Asker kommune](https://www.asker.kommune.no/sosiale-tjenester-og-boliger/hjelp-til-a-kjope-og-tilpasse-bolig/)
+
 ## Forskning
 
 - Jacobsen, S. E. (2023). Negotiating the administrative burden: The navigation of welfare services by parents with disabled children. *Scandinavian Journal of Disability Research*, 25(1). [Lenke](https://sjdr.se/articles/10.16993/sjdr.1044)

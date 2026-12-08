@@ -53,7 +53,7 @@ const { startServer, startNettleser } = require('./felles');
   await p.selectOption('#oomr', 'Transport'); ok('A–Å: filter på område virker', (await p.$$('#olist .ord')).length >= 4 && !(await p.textContent('#olist')).includes('Pleiepenger')); await p.selectOption('#oomr', '');
   await p.click('#o-pleiepenger summary'); await p.click('#o-pleiepenger [data-ord="avlastning"]');
   ok('A–Å: «Dette kan også være aktuelt» åpner riktig ordning', await p.evaluate(() => document.getElementById('o-avlastning').open));
-  await p.click('#o-bolig summary'); await p.click('#o-bolig [data-omrade]');
+  await p.click('#o-habilitering summary'); await p.click('#o-habilitering [data-omrade]');
   ok('A–Å: «Se det kartet sier nå» går til livsløpet', (await p.evaluate(() => RK.state.tab)) === 'livslop' && (await p.$$('#phase .area.flash')).length === 1);
   await p.fill('#q', 'tannhelse'); await p.click('#hits button >> nth=0');
   ok('Søket finner ordninger i A–Å', (await p.evaluate(() => RK.state.tab)) === 'ordninger' && await p.evaluate(() => document.getElementById('o-tannhelse').open));

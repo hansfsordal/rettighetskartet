@@ -10,7 +10,7 @@ Siden er teknisk klar, men bør ikke lanseres før eier, fagkontroll og brukerte
 - [x] **Personvernerklæring.** Ligger i `src/personvern.html`, lenket fra bunnen og fra Mitt kart.
 - [ ] **Fyll inn e-postadresse i personvernerklæringen.** Navn og leverandør (GitHub Pages) er fylt inn.
 - [x] **Publisert uten webhotell** på GitHub Pages: hansfsordal.github.io/rettighetskartet (3. desember 2026). Koble på rettighetskartet.no før siden deles bredt.
-- [ ] **Fagkontroll av de ferdige ordningene** i «Alle ordninger A–Å» (22 per 8. desember 2026), særlig paragrafene som er merket i kvalitetssikring.md.
+- [ ] **Fagkontroll av de ferdige ordningene** i «Alle ordninger A–Å» (33 per 9. desember 2026), særlig paragrafene som er merket i kvalitetssikring.md.
 - [ ] **Juridisk gjennomlesing av personvernerklæringen**, særlig om lagring på brukerens enhet.
 - [ ] **Kontaktinformasjon.** Hvor brukere kan melde feil i innholdet.
 - [ ] **Domene og HTTPS.** Ingen eksisterende tjeneste med navnet Rettighetskartet ble funnet i et søk 3. desember 2026. Sjekk om domenet er ledig hos Norid.
@@ -41,5 +41,5 @@ Start som nettside som kan legges på hjemskjermen. Det er billigst og raskest �
 
 - Siden er bare på bokmål. Nynorsk, samisk og andre språk er ikke vurdert. Forskningen tyder på at familier med minoritetsbakgrunn møter de største hindringene.
 - Søket finner ordninger i livsfasene og i «Alle ordninger A–Å», men ikke møtemanus eller ordlisten.
-- 34 ordninger i «Alle ordninger A–Å» er merket «Kommer». De fylles ut i puljene 2 til 4.
+- 23 ordninger i «Alle ordninger A–Å» er merket «Kommer». De fylles ut i puljene 3 og 4.
 - Mitt kart kan kopieres som tekst, men kan ikke lagres som fil eller flyttes til en annen enhet.
