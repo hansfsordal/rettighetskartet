@@ -71,6 +71,11 @@ button{font:inherit}
 .hits{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .hits button{width:100%;text-align:left;cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--field);border-radius:8px;padding:10px 14px;display:flex;flex-direction:column}
 .hits small{color:var(--muted)}
+.hits .ansvar{display:block;margin:2px 0}
+.oversikt{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.oversikt button{width:100%;height:100%;text-align:left;cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--field);border-radius:8px;padding:10px 12px;font:inherit;display:flex;flex-direction:column;gap:2px}
+.oversikt button:hover{border-color:var(--route)}
+.oversikt small{color:var(--muted)}
 
 /* Rutekart */
 .routebox{overflow-x:auto;padding-bottom:6px}
@@ -235,11 +240,11 @@ footer ul{margin:0;padding-left:1.1em}
 <div class="wrap">
   <header>
     <div class="toprad">
-      <span class="proto"><b>Prototype</b> Regler sjekket 16. oktober 2026, oppdatert 3. desember 2026</span>
+      <span class="proto"><b>Prototype</b> Sist oppdatert 9. desember 2026</span>
       <div class="tema" role="group" aria-labelledby="tema-l"><span id="tema-l">Utseende</span><button type="button" data-tema="auto">Automatisk</button><button type="button" data-tema="light">Lys</button><button type="button" data-tema="dark">Mørk</button></div>
     </div>
     <h1>Rettighetskartet</h1>
-    <p class="lede">Et kart over rettigheter, søknader og hvem du skal snakke med, når du selv eller barnet ditt har en funksjonsnedsettelse. Velg hvem du er, og finn fasen du står i.</p>
+    <p class="lede">Et kart over rettigheter, søknader og hvem du skal snakke med, når du selv eller barnet ditt har en funksjonsnedsettelse. Velg hvem du er. Søk etter en ordning for å se hvem som har ansvaret, eller finn fasen du står i.</p>
   </header>
 
   <section aria-label="Velg inngang">
@@ -270,6 +275,15 @@ footer ul{margin:0;padding-left:1.1em}
       <input id="q" type="search" placeholder="For eksempel avlastning, PPT, hjelpestønad" autocomplete="off">
       <ul class="hits" id="hits"></ul>
     </div>
+    <section aria-labelledby="oversikt-h"><span class="label" id="oversikt-h">Dette finner du i kartet</span>
+      <ul class="oversikt">
+        <li><button data-gotab="livslop"><strong>Livsløpet</strong><small><span id="ov-faser"></span> faser fra diagnose til voksen</small></button></li>
+        <li><button data-gotab="ordninger"><strong>Ordninger A–Å</strong><small id="ov-ord"></small></button></li>
+        <li><button data-gotab="moter"><strong>Møter</strong><small><span id="ov-moter"></span> møter med manus og spørsmål</small></button></li>
+        <li><button data-gotab="mittkart"><strong>Mitt kart</strong><small>Egen oversikt over søknader og frister</small></button></li>
+        <li><button data-gotab="klage"><strong>Avslag og klage</strong><small>Frister og hvor du klager</small></button></li>
+      </ul>
+    </section>
     <p class="note">Kartet dekker ikke alt. Se <button class="linkbtn" data-gotab="ordninger">Alle ordninger A–Å</button> for hva som er med, og hvor du finner resten.</p>
     <section aria-label="Livsfaser">
       <span class="label">Livsløpet</span>
@@ -414,7 +428,7 @@ footer ul{margin:0;padding-left:1.1em}
     <section class="dekning" aria-labelledby="dekning-h2"><h2 id="dekning-h2">Hva kartet dekker, og hva det ikke dekker</h2><p>Kartet gir en oversikt over de viktigste ordningene, med vekt på overganger, møter og klage. Det dekker ikke alt, og det erstatter ikke råd om din egen sak. Regler og satser endres, og kommunene praktiserer ordningene ulikt.</p><p>Finner du ikke det du leter etter, kan du få hjelp her:</p><ul><li><a href="https://lovemammaene.no/en/rettigheter/" target="_blank" rel="noopener">Løvemammaene</a>: rettighetsoversikt for familier med barn med funksjonsnedsettelse.</li><li><a href="https://www.ffo.no" target="_blank" rel="noopener">FFOs rettighetssenter</a>: svarer på spørsmål om rettigheter for funksjonshemmede og kronisk syke. Telefon 23 90 51 55, e-post rettighetssenteret@ffo.no.</li><li><a href="https://pasientombudet.no" target="_blank" rel="noopener">Pasient- og brukerombudet</a>: gratis hjelp når du er uenig i noe som gjelder helse- og omsorgstjenester. Det finnes ett ombud i hvert fylke.</li></ul></section>
     <section class="rules">
       <h2>Kvalitetskontroll</h2>
-      <p>Regler sist kontrollert 16. oktober 2026. Endringer i SFO og forslag om grunnstønad lagt inn 3. desember 2026. Fanen «Alle ordninger A–Å» med 11 kildesjekkede ordninger, rettet Helsenorge-alder og rettet klagefrist for kommunale helse- og omsorgstjenester lagt inn 3. desember 2026. Universell utforming testet mot WCAG 2.1 AA med automatisk verktøy 3. desember 2026. Regler er sjekket mot Nav, Udir, Helsedirektoratet, regjeringen.no og fylkeskommunale retningslinjer. Alle faser, møter, søk og Mitt kart er testet for alle tre innganger.</p>
+      <p>Regler sist kontrollert 16. oktober 2026. Endringer i SFO og forslag om grunnstønad lagt inn 3. desember 2026. Fanen «Alle ordninger A–Å» lagt inn 3. desember 2026 og utvidet i puljer til 44 kildesjekkede ordninger 9. desember 2026. Rettet Helsenorge-alder og rettet klagefrist for kommunale helse- og omsorgstjenester lagt inn 3. desember 2026. Universell utforming testet mot WCAG 2.1 AA med automatisk verktøy 3. desember 2026. Regler er sjekket mot Nav, Udir, Helsedirektoratet, regjeringen.no og fylkeskommunale retningslinjer. Alle faser, møter, søk og Mitt kart er testet for alle tre innganger.</p>
       <p><strong>Bør gjennomgås av fagperson før bruk:</strong> klageinstans og frist for hver vedtakstype, lokale forskjeller mellom kommuner og fylker, og språket i inngangen for unge.</p>
       <p><strong>Gjenstår:</strong> testing med foreldre, unge og voksne, og en fast eier som holder innholdet oppdatert.</p>
     </section>
@@ -731,6 +745,14 @@ function copyText(text,btn,selEl){
 
 /* ---------- Søk ---------- */
 function strip(s){return s.replace(/<[^>]+>/g,'')}
+/* Hvem har ansvaret: fra ordningen selv, ellers fra området i livsløpet den viser til */
+function ansvarFor(o){
+  if(o.hvem&&o.hvem.length)return 'Ansvar: '+strip(V(o.hvem[0]));
+  var f=finnOmrade(o.se);
+  if(f&&f.p.areas[f.i].who&&f.p.areas[f.i].who.length)return 'Ansvar: '+strip(V(f.p.areas[f.i].who[0],f.p));
+  if(o.se==='#klage')return 'Se Avslag og klage';
+  return 'Ansvar beskrives senere';
+}
 function renderSearch(){
   var q=document.getElementById('q').value.trim().toLowerCase();var ul=document.getElementById('hits');ul.innerHTML='';
   if(q.length<2)return;
@@ -739,14 +761,21 @@ function renderSearch(){
     var txt=(a.t+' '+a.s+' '+a.has.join(' ')+' '+a.who.join(' ')+' '+a.how.join(' ')).toLowerCase();
     if(strip(V(txt,p)).indexOf(q)>-1)hits.push({p:p,a:a,i:i});
   })});
-  var oh=ORDNINGER.filter(function(o){return o.status!=='livslop'&&strip((o.navn+' '+(o.hva||'')).toLowerCase()).indexOf(q)>-1});
+  /* Ordninger: treff i navnet først, så treff i teksten. Hver viser hvem som har ansvaret. */
+  var oh=[];ORDNINGER.forEach(function(o){
+    var inavn=o.navn.toLowerCase().indexOf(q)>-1;
+    var itekst=strip((o.omr+' '+(o.hva||'')+' '+(o.hvem||[]).join(' ')).toLowerCase()).indexOf(q)>-1;
+    if(inavn||itekst)oh.push({o:o,r:inavn?0:1});
+  });
+  oh.sort(function(a,b){return a.r-b.r});
   if(!hits.length&&!oh.length){ul.innerHTML='<li class="note">Fant ingenting. Prøv et annet ord, eller se Ordlisten.</li>';return}
-  oh.slice(0,4).forEach(function(o){var li=document.createElement('li');var b=document.createElement('button');
-    b.innerHTML='<strong>'+esc(o.navn)+'</strong><small>Alle ordninger A–Å'+(o.status==='kommer'?', kommer':'')+'</small>';
+  oh.slice(0,4).forEach(function(x){var o=x.o;var li=document.createElement('li');var b=document.createElement('button');
+    b.innerHTML='<strong>'+esc(o.navn)+'</strong><span class="ansvar">'+esc(ansvarFor(o))+'</span><small>Alle ordninger A–Å'+(o.status==='kommer'?', beskrives senere':'')+'</small>';
     b.addEventListener('click',function(){visOrdning(o.id)});li.appendChild(b);ul.appendChild(li)});
   hits.slice(0,8).forEach(function(h){
     var li=document.createElement('li');var b=document.createElement('button');
-    b.innerHTML='<strong>'+esc(h.a.t)+'</strong><small>'+esc(h.p.name)+'</small>';
+    var hv=h.a.who&&h.a.who.length?strip(V(h.a.who[0],h.p)):'';
+    b.innerHTML='<strong>'+esc(h.a.t)+'</strong>'+(hv?'<span class="ansvar">Ansvar: '+esc(hv)+'</span>':'')+'<small>Livsløpet: '+esc(h.p.name)+'</small>';
     b.addEventListener('click',function(){
       state.phase=h.p.id;store.set('rk-phase',h.p.id);renderRoute();renderPhase();
       var d=document.getElementById('a-'+h.p.id+'-'+h.i);d.open=true;d.classList.add('flash');d.scrollIntoView({behavior:'smooth',block:'start'});
@@ -1332,6 +1361,11 @@ document.addEventListener('click',function(e){
   b=e.target.closest('[data-gotab]');if(b){setTab(b.dataset.gotab);window.scrollTo({top:0,behavior:'smooth'})}
 });
 renderOrdninger();
+/* Oversikten på forsiden telles fra innholdet, så den alltid stemmer */
+(function(){var k=0,n=0;ORDNINGER.forEach(function(o){if(o.status!=='kommer')k++;n++});
+  document.getElementById('ov-ord').textContent=k+' av '+n+' ordninger beskrevet, med hvem som har ansvaret';
+  document.getElementById('ov-faser').textContent=PHASES.length;
+  document.getElementById('ov-moter').textContent=MEETINGS.length;})();
 /* For de automatiske testene */
 window.RK={ORDNINGER:ORDNINGER,finnOmrade:finnOmrade,state:state};
 

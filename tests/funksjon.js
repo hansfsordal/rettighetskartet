@@ -22,6 +22,13 @@ const { startServer, startNettleser } = require('./felles');
   }
   ok('Alle faser og møter vises riktig for alle tre innganger', !rester.length);
   await p.fill('#q', 'avlastning'); ok('Søk gir treff', (await p.$$('#hits button')).length > 0);
+  await p.fill('#q', 'pleiepenger');
+  const forste = await p.textContent('#hits li:first-child button');
+  ok('Søk på pleiepenger viser ordningen først, med hvem som har ansvaret', forste.startsWith('Pleiepenger') && forste.includes('Ansvar: Nav'));
+  await p.fill('#q', 'barnekoordinator');
+  ok('Søk viser ansvar også for ordninger beskrevet i livsløpet', (await p.textContent('#hits li:first-child button')).includes('Ansvar:'));
+  await p.fill('#q', '');
+  ok('Forsiden viser oversikt med tall fra innholdet', /\d+ av \d+ ordninger/.test(await p.textContent('#ov-ord')) && (await p.$$('.oversikt button')).length === 5);
   await p.focus('.tab[data-tab="livslop"]'); await p.keyboard.press('ArrowRight');
   ok('Piltast flytter mellom faner', (await p.evaluate(() => document.activeElement.dataset.tab)) === 'ordninger');
   await p.click('.tab[data-tab="mittkart"]');

@@ -112,7 +112,7 @@ Nå er 22 av 70 ordninger ferdig beskrevet. 34 står igjen som «Kommer».
 
 aktivitetshjelpemidler, behandlingshjelpemidler, ortopediske hjelpemidler, briller og kontaktlinser, bolig og Husbanken, fysio- og ergoterapi, logoped og audiopedagog, ASK, tolk for døve og hørselshemmede, tegnspråk i skolen og Statped.
 
-Nå er 33 av 70 ordninger ferdig beskrevet. 23 står igjen som «Kommer».
+33 av 70 ordninger var ferdig beskrevet etter denne runden.
 
 **Ikke kontrollert mot Lovdata:** spesialisthelsetjenesteloven § 2-1 a for behandlingshjelpemidler (hentet fra UNNs prosedyre), folketrygdloven § 10-7 bokstav f for tolk (hentet fra Navs henvisning til rundskrivet) og opplæringslova § 6-3 for tegnspråk i videregående (hentet fra Udirs innholdsliste).
 
@@ -131,6 +131,12 @@ Nå er 44 av 70 ordninger ferdig beskrevet. 12 står igjen som «Kommer».
 **Bør sjekkes av fagperson:** at hjelpestønad er skattefri og omsorgsstønad skattepliktig (ikke slått opp i denne runden), overgangsreglene for dem som hadde overgangsstønad før 1. juli 2026, og om rutinene for legemiddelhåndtering fra 2012 fortsatt er gjeldende.
 
 **Resultat:** Ingen brudd i automatisk tilgjengelighetstest. Alle 27 funksjonstester bestått.
+
+## Runde 10: 9. desember 2026, søk og forside
+
+- Søket viser nå hvem som har ansvaret for hver ordning, rett i trefflisten. Treff i navnet kommer først. Ordninger som er beskrevet i livsløpet, henter ansvaret derfra.
+- Forsiden har fått en oversikt over de fem delene av kartet. Tallene telles fra innholdet, så de stemmer når nye ordninger legges inn.
+- Tre nye tester. **Resultat:** 30 av 30 funksjonstester bestått. Ingen brudd i automatisk tilgjengelighetstest.
 
 ## Begrensninger
 
