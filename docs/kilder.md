@@ -23,6 +23,15 @@
 - [Troms fylkeskommune: Retningslinjer for TT 2026](https://www.tromsfylke.no/_f/p1/i7bdd244f-6647-4eca-8f05-69082c96ea43/reviderte-retningslinjer-tt-pr-01012026.pdf)
 - Videre hjelp: [Løvemammaene, rettighetsoversikt](https://lovemammaene.no/en/rettigheter/), [NHI om FFOs rettighetssenter](https://nhi.no/rettigheter-og-helsetjeneste/helsetjenesten/pasientorganisasjoner/funksjonshemmedes-fellesorganisasjon), [NHI om Pasient- og brukerombudet](https://nhi.no/rettigheter-og-helsetjeneste/pasientrettigheter/pasient-og-brukerombudet)
 
+## Alle ordninger A–Å, pulje 1 (kontrollert 8. desember 2026)
+
+- Nav: [Hjelpestønad](https://www.nav.no/hjelpestonad), [Forhøyet hjelpestønad](https://www.nav.no/forhoyet-hjelpestonad), [Omsorgsdager](https://www.nav.no/omsorgsdager), [Opplæringspenger](https://nav.no/opplaringspenger), [Pensjonsopptjening ved omsorg for barn](https://www.nav.no/omsorgsopptjening-barn), [Pensjonsopptjening ved omsorg for syke](https://www.nav.no/omsorgsopptjening), [Om hjelpemidler](https://www.nav.no/om-hjelpemidler)
+- Helsedirektoratet: [pbrl. § 2-2 a](https://www.helsedirektoratet.no/rundskriv/pasient-og-brukerrettighetsloven-med-kommentarer/rett-til-helse-og-omsorgstjenester-og-transport-/-2-2-a-rett-til-vurdering-tidsfrist-tidspunkt-og-informasjon-om-nodvendig-helsehjelp-fra-spesialisthelsetjenesten), [hol. § 3-6](https://www.helsedirektoratet.no/rundskriv/helse-og-omsorgstjenesteloven-med-kommentarer/kommunenes-ansvar-for-helse-og-omsorgstjenester/-3-6-kommunens-ansvar-overfor-parorende), [Barn og foreldre i pakkeforløp psykiske lidelser](https://www.helsedirektoratet.no/nasjonale-forlop/psykiske-lidelser-barn-og-unge/barn-foreldre-og-andre-parorende)
+- [Udir: opplæringslova § 11-6](https://udir.no/regelverkstolkninger/opplaring/lov-om-grunnskoleopplaringa-og-den-vidaregaande-opplaringa-opplaringslova/fjerde-del--fellesreglar-for-grunnskoleopplaringa-og-den-vidaregaande-opplaringa-for-barn-og-unge/kapittel-11-tilpassa-opplaring-og-individuell-tilrettelegging/-11-6-individuelt-tilrettelagd-opplaring)
+- [Regjeringen: Prop. 9 L (2026–2027), opplæringspenger](https://www.regjeringen.no/no/dokumenter/prop.-9-l-20262027/id3191837/?ch=6)
+- Ledsagerbevis: [Bodø kommune](https://bodo.kommune.no/getfile.php/1383371-1708336281/Helse%20og%20velferd/Aktivitet/Retningslinjer%20Ledsagegerbevis.pdf), [Bærum kommune](https://www.baerum.kommune.no/tjenester/helse-og-omsorg/nedsatt-funksjonsevne/ledsagerbevis/)
+- Sjeldne diagnoser: [OUS, NKSD og Sjeldentelefonen](https://oslo-universitetssykehus.no/4ae32c/contentassets/e0e0097062284f119c3a9627e0a15db0/dokumenter/informasjonsbrosjyre-om-sjeldenregisteret-rettet-mot-personer-med-sjelden-diagnose.pdf), [NHI om Frambu](https://nhi.no/sykdommer/sjeldne-tilstander/kompetansesentre/frambu)
+
 ## Forskning
 
 - Jacobsen, S. E. (2023). Negotiating the administrative burden: The navigation of welfare services by parents with disabled children. *Scandinavian Journal of Disability Research*, 25(1). [Lenke](https://sjdr.se/articles/10.16993/sjdr.1044)

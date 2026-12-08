@@ -1,6 +1,6 @@
 # Kvalitetssikring
 
-Kartet er kontrollert i seks runder. Fire faktafeil og fem brudd på universell utforming er funnet og rettet. Den siste automatiske testen viser ingen brudd.
+Kartet er kontrollert i sju runder. Fire faktafeil og fem brudd på universell utforming er funnet og rettet. Den siste automatiske testen viser ingen brudd.
 
 ## Runde 1 og 2: 16. oktober 2026, innhold og fakta
 
@@ -88,6 +88,23 @@ Testen `tilgjengelighet.js` sjekker nå også kantene på alle skjemafelt og kna
 **Valg av lys eller mørk.** Øverst på siden kan brukeren velge Automatisk (følger innstillingen på enheten), Lys eller Mørk. Valget lagres på enheten og gjelder også personvernsiden. Begge utgavene har samme kontrastkrav.
 
 **Ikke sjekket automatisk:** at siden er forståelig med skjermleser, og at fargene fungerer for alle typer fargeblindhet. Fargene bærer aldri informasjon alene, alt har også tekst, men dette bør testes av personer som bruker hjelpemidler.
+
+## Runde 7: 8. desember 2026, Alle ordninger A–Å, pulje 1
+
+De 45 ordningene merket «Kommer» fylles ut i fire puljer, de viktigste først. Pulje 1 har 11 ordninger, sjekket mot Nav, Helsedirektoratet, Udir og Statsforvalteren:
+
+hjelpestønad, omsorgsdager, opplæringspenger, pensjonsopptjening for omsorg, hjelpemidler fra Nav, ledsagerbevis, IOP, spesialisthelsetjenesten (vurdering, frist og fritt behandlingsvalg), BUP, tilbud til pårørende og sjelden diagnose.
+
+Nå er 22 av 70 ordninger ferdig beskrevet. 34 står igjen som «Kommer».
+
+**Ikke kontrollert mot Lovdata:** paragrafnumrene for hjelpestønad (folketrygdloven §§ 6-4 og 6-5) og omsorgsdager (§ 9-6). Nav oppgir dem ikke på sidene som er brukt. Opplæringspenger (§ 9-14) er bekreftet i Prop. 9 L (2026–2027).
+
+**Resultat:** Ingen brudd i automatisk tilgjengelighetstest. Alle 27 funksjonstester bestått.
+
+**Neste puljer:**
+- Pulje 2: aktivitetshjelpemidler, behandlingshjelpemidler, ortopediske hjelpemidler, briller, bolig og Husbanken, fysio- og ergoterapi, logoped og audiopedagog, ASK, tolk, tegnspråk, Statped.
+- Pulje 3: overgangsstønad, skattemelding og fradrag, skatt ved erstatning, oversikt over kommunale tjenester, ferie, tilrettelagt fritid, universell utforming, behandlingsreiser, akuttplan og kriseplan, smertebehandling, konflikter mellom hjem og skole.
+- Pulje 4: klage på BUP, Helsetilsynet, diskriminering, barnets beste, FN-konvensjonen (CRPD), søsken, parforhold, familievernkontoret, fosterforeldre, bruk av tvang, barnepalliasjon, rettigheter når et barn dør. De tre siste bør leses av fagmiljø før publisering.
 
 ## Begrensninger
 
