@@ -10,7 +10,7 @@ Siden er teknisk klar, men bør ikke lanseres før eier, fagkontroll og brukerte
 - [x] **Personvernerklæring.** Ligger i `src/personvern.html`, lenket fra bunnen og fra Mitt kart.
 - [x] **E-postadresse i personvernerklæringen:** rettighetskartet@gmail.com (lagt inn 9. desember 2026). Den står også nederst på forsiden.
 - [x] **Publisert uten webhotell** på GitHub Pages: hansfsordal.github.io/rettighetskartet (3. desember 2026). Koble på rettighetskartet.no før siden deles bredt.
-- [ ] **Fagkontroll av de ferdige ordningene** i «Alle ordninger A–Å» (44 per 9. desember 2026), særlig paragrafene som er merket i kvalitetssikring.md.
+- [ ] **Fagkontroll av de ferdige ordningene** i «Alle ordninger A–Å» (57 per 9. desember 2026), særlig paragrafene som er merket i kvalitetssikring.md.
 - [ ] **Juridisk gjennomlesing av personvernerklæringen**, særlig om lagring på brukerens enhet.
 - [ ] **Kontaktinformasjon.** Hvor brukere kan melde feil i innholdet.
 - [ ] **Domene og HTTPS.** Ingen eksisterende tjeneste med navnet Rettighetskartet ble funnet i et søk 3. desember 2026. Sjekk om domenet er ledig hos Norid.

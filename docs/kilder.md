@@ -54,6 +54,16 @@
 
 Lenkene står ved hver ordning på siden.
 
+## Ordninger skrevet om fra livsløpet (kontrollert 9. desember 2026)
+
+- Nav: Grunnstønad, AAP, uføretrygd, varig tilrettelagt arbeid
+- Regjeringen: Ryddar opp i reglane for grunnstønad (7. oktober 2026), Brukerstyrt personlig assistanse
+- Helsedirektoratet: § 3-8 BPA, barnekoordinator, veileder om habilitering, individuell plan og koordinator
+- Udir: Retten til spesialpedagogisk hjelp, § 11-6 individuelt tilrettelagt opplæring
+- Statsforvalteren: Personlig assistanse og fysisk tilrettelegging, Jeg har behov for verge
+- Statens vegvesen: Retningslinjer til forskrift om parkeringstillatelse for forflytningshemmede
+- Stortinget: Lovvedtak om endringer i vergemålsloven
+
 ## Forskning
 
 - Jacobsen, S. E. (2023). Negotiating the administrative burden: The navigation of welfare services by parents with disabled children. *Scandinavian Journal of Disability Research*, 25(1). [Lenke](https://sjdr.se/articles/10.16993/sjdr.1044)

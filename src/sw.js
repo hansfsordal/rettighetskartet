@@ -1,7 +1,7 @@
 /* Tjenestearbeider for Rettighetskartet.
    Lagrer sidens filer på enheten, så kartet virker uten nett (for eksempel i et møte uten dekning).
    Endre VERSJON hver gang innholdet oppdateres, ellers kan brukere se gammel versjon. */
-const VERSJON = 'rk-2026-12-09h';
+const VERSJON = 'rk-2026-12-09i';
 const FILER = [
   './', './index.html', './personvern.html', './manifest.webmanifest', './fonts/fonts.css',
   './fonts/atkinson-hyperlegible-latin-400-normal.woff2', './fonts/atkinson-hyperlegible-latin-400-italic.woff2',

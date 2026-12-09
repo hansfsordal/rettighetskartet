@@ -154,6 +154,20 @@ Nå er 44 av 70 ordninger ferdig beskrevet. 12 står igjen som «Kommer».
 - Navnefeltet viser en nedtrekksliste med forslag mens du skriver (BP gir BPA). Valget fyller inn navn og instans og flytter markøren til datoen. Piltaster og Escape virker.
 - **Resultat:** 35 av 35 funksjonstester bestått. Ingen brudd i automatisk tilgjengelighetstest.
 
+## Runde 13: 9. desember 2026, 13 ordninger fra livsløpet skrevet om til fast mal
+
+BPA, barnekoordinator, individuell plan, spesialpedagogisk hjelp, PPT, individuelt tilrettelagt opplæring, skyss og SFO, habilitering, grunnstønad, parkeringstillatelse, vergemål, AAP og uføretrygd, og varig tilrettelagt arbeid har nå samme mal som de andre, med «Neste steg». Klage på vedtak viser fortsatt til klagedelen.
+
+Innholdet bygger på teksten i livsløpet (kontrollert 16. oktober og 3. desember 2026), supplert og sjekket mot Nav, Helsedirektoratet, Udir, Statsforvalteren, Statens vegvesen og regjeringen.no.
+
+**Nytt i denne runden:** grunnstønad for ADHD krever dokumentasjon fra 1. mars 2027 (statsbudsjettet 2027), ekspertutvalget om BPA leverer 15. desember 2026, og vilkårene for parkeringstillatelse.
+
+**Rettet:** Klagefristen for BPA i livsløpet sto som tre uker. BPA er en helse- og omsorgstjeneste, og fristen er fire uker etter pasient- og brukerrettighetsloven § 7-5.
+
+**Ikke kontrollert mot Lovdata:** pbrl. § 2-5 c (barnekoordinator), barnehageloven § 31 brukt som hjemmel for PPT, opplæringslova kapittel 4 for SFO, og forskrift om arbeidsmarkedstiltak for VTA.
+
+**Resultat:** 35 av 35 funksjonstester bestått. Testen for «Se det kartet sier nå» er byttet ut, fordi ingen ordninger lenger bare viser til livsløpet. Ingen brudd i automatisk tilgjengelighetstest.
+
 ## Begrensninger
 
 - Automatiske tester finner om lag en tredjedel av problemene med universell utforming. Siden bør også testes med skjermleser (VoiceOver og NVDA) og av personer som bruker den.
