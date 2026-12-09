@@ -80,7 +80,7 @@ const { startServer, startNettleser } = require('./felles');
   await p.click('.tab[data-tab="livslop"]'); await p.click('.stop[data-phase="18"]');
   const f18 = await p.textContent('#phase .when');
   ok('Helsenorge: 12 år står riktig i fasen Fylt 18 år', f18.includes('12 år') && !f18.includes('mister automatisk tilgang'));
-  ok('Teksten om hva kartet dekker finnes, med videre hjelp', (await p.$$('.dekning a[href*="pasientombudet"]')).length === 2);
+  ok('Teksten om hva kartet dekker finnes, med videre hjelp', (await p.$$('.dekning a[href*="pasientogbrukerombudet"]')).length === 2);
   // Anførselstegn i brukerens tekst ødelegger ikke visningen
   await p.click('.tab[data-tab="mittkart"]');
   await p.fill('#mk-name', 'Avlastning "helg" \'ekstra\''); await p.click('#mkform button[type=submit]');
