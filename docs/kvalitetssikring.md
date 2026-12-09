@@ -146,6 +146,13 @@ Nå er 44 av 70 ordninger ferdig beskrevet. 12 står igjen som «Kommer».
 - Hver ferdig ordning har fått «Neste steg»: Legg i Mitt kart (fyller inn navn og ansvar), forbered riktig møte, og slik klager du.
 - **Resultat:** 33 av 33 funksjonstester bestått. Ingen brudd i automatisk tilgjengelighetstest.
 
+## Runde 12: 9. desember 2026, Mitt kart foreslår instans
+
+- Når du skriver en ordning i Mitt kart, foreslås riktig instans, med forslag mens du skriver. Forkortelser som BPA, IP og AAP virker. Habilitering er satt til helseforetaket.
+- Alle 58 beskrevne ordninger er gått gjennom for å sjekke at forslaget er rimelig. Tannhelse, IOP, tegnspråk, Statped, skatt og egenandeler har fått fast instans.
+- **Bør vurderes av fagperson:** ordninger med to instanser (habilitering finnes både i kommunen og helseforetaket, IOP og tegnspråk gjelder kommunen i grunnskolen og fylkeskommunen i videregående).
+- **Resultat:** 34 av 34 funksjonstester bestått. Ingen brudd i automatisk tilgjengelighetstest.
+
 ## Begrensninger
 
 - Automatiske tester finner om lag en tredjedel av problemene med universell utforming. Siden bør også testes med skjermleser (VoiceOver og NVDA) og av personer som bruker den.

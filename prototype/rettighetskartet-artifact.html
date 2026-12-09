@@ -352,8 +352,8 @@ footer ul{margin:0;padding-left:1.1em}
       <p class="note">Det du skriver her, lagres bare i denne nettleseren på denne enheten. Ingenting sendes til oss eller andre. Bruker du en PC eller telefon som andre også bruker, bør du slette oversikten når du er ferdig. Tømmer du nettleserdata, forsvinner den. Les mer i <a href="personvern.html">personvernerklæringen</a>.</p>
     </div>
     <form class="form" id="mkform">
-      <label class="full">Ordning eller tjeneste<input id="mk-name" required placeholder="For eksempel avlastning"></label>
-      <label>Hvem har ansvaret<select id="mk-who"><option>Kommunen</option><option>Nav</option><option>Fylkeskommunen</option><option>Helseforetaket</option><option>Statsforvalteren</option><option>Annet</option></select></label>
+      <label class="full">Ordning eller tjeneste<input id="mk-name" required placeholder="For eksempel avlastning" list="mk-forslag" autocomplete="off" aria-describedby="mk-hint"></label><datalist id="mk-forslag"></datalist>
+      <label>Hvem har ansvaret<select id="mk-who"><option>Kommunen</option><option>Nav</option><option>Fylkeskommunen</option><option>Helseforetaket</option><option>Statsforvalteren</option><option>Annet</option></select><small class="note" id="mk-hint" aria-live="polite"></small></label>
       <label>Status<select id="mk-status"><option>Ikke søkt</option><option>Søkt</option><option>Innvilget</option><option>Avslått</option><option>Klaget</option></select></label>
       <label>Dato du fikk vedtaket<input id="mk-date" type="date"></label>
       <label>Vedtaket gjelder til<input id="mk-end" type="date"></label>
@@ -1330,7 +1330,21 @@ function motFor(o){
   if(/lege|spesialist/.test(t))return 'lege';
   return '';
 }
+/* Instans for ordninger som ikke har egen «hvem»-tekst. Habilitering er satt til helseforetaket (habiliteringstjenesten). */
+var ANSVAR_FAST={bpa:'Kommunen',barnekoordinator:'Kommunen','individuell-plan':'Kommunen',ppt:'Kommunen',spesialpedagogisk:'Kommunen','tilrettelagt-opplaering':'Kommunen','skyss-sfo':'Kommunen',habilitering:'Helseforetaket',grunnstonad:'Nav',parkering:'Kommunen',verge:'Statsforvalteren','aap-ufore':'Nav',vta:'Nav',barnepalliasjon:'Helseforetaket','klage-bup':'Helseforetaket',helsetilsynet:'Statsforvalteren',tannhelse:'Fylkeskommunen',statped:'Annet',iop:'Kommunen',tegnsprak:'Kommunen','klage-vedtak':'Annet',skatt:'Annet','skatt-erstatning':'Annet',egenandeler:'Annet'};
+/* Vanlige forkortelser og ord folk skriver */
+var MK_ALIAS={ip:'individuell-plan',aap:'aap-ufore','uføretrygd':'aap-ufore','ufør':'aap-ufore',habu:'habilitering',sfo:'skyss-sfo',skyss:'skyss-sfo',vergemål:'verge'};
+function finnOrdning(tekst){
+  var q=tekst.trim().toLowerCase();if(q.length<2)return null;
+  var id=MK_ALIAS[q];if(id)return ORDNINGER.filter(function(o){return o.id===id})[0]||null;
+  var treff=null,beste=9;
+  ORDNINGER.forEach(function(o){var n=o.navn.toLowerCase();var fork=(n.match(/\(([^)]+)\)/)||[])[1];var r=9;
+    if(n===q||o.id===q||fork===q)r=0;else if(n.indexOf(q)===0)r=1;else if(q.length>=4&&n.indexOf(q)>-1)r=2;else if(q.length>=4&&q.indexOf(n)>-1)r=3;
+    if(r<beste){beste=r;treff=o}});
+  return treff;
+}
 function ansvarligFor(o){
+  if(ANSVAR_FAST[o.id])return ANSVAR_FAST[o.id];
   var t=(o.hvem||[]).join(' ');
   if(/\bNav\b/.test(t))return 'Nav';if(/fylkeskommun/i.test(t))return 'Fylkeskommunen';
   if(/sykehus|spesialisthelse|helseforetak|universitetssykehus/i.test(t))return 'Helseforetaket';
@@ -1448,11 +1462,17 @@ function renderItems(){
 }
 document.getElementById('mkform').addEventListener('submit',function(e){
   e.preventDefault();
-  var name=document.getElementById('mk-name').value.trim();if(!name)return;
+  var name=document.getElementById('mk-name').value.trim();if(!name)return;document.getElementById('mk-hint').textContent='';
   items=items.filter(function(x){return !x.ex});
   items.unshift({id:'i'+Date.now(),name:name,who:document.getElementById('mk-who').value,status:document.getElementById('mk-status').value,date:document.getElementById('mk-date').value,end:document.getElementById('mk-end').value,note:document.getElementById('mk-note').value.trim()});
   saveItems();renderItems();e.target.reset();
 });
+(function(){var dl=document.getElementById('mk-forslag');ORDNINGER.forEach(function(o){var op=document.createElement('option');op.value=o.navn;dl.appendChild(op)});
+  function foresla(){var o=finnOrdning(document.getElementById('mk-name').value);var h=document.getElementById('mk-hint');
+    if(!o){h.textContent='';return}var a=ansvarligFor(o);
+    document.getElementById('mk-who').value=a;h.textContent='Foreslått ut fra '+o.navn+'. Endre hvis det er feil.';}
+  document.getElementById('mk-name').addEventListener('input',foresla);document.getElementById('mk-name').addEventListener('change',foresla);
+})();
 document.getElementById('mk-copy').addEventListener('click',function(e){
   var lines=items.filter(function(x){return !x.ex}).map(function(it){
     var s='• '+it.name+' ('+it.who+'): '+it.status;

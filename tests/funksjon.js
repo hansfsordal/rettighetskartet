@@ -36,6 +36,8 @@ const { startServer, startNettleser } = require('./felles');
   await p.evaluate(() => { document.getElementById('o-pleiepenger').open = true; });
   await p.click('#o-pleiepenger [data-tilkart]');
   ok('«Legg i Mitt kart» fyller inn navn og ansvar', !(await p.evaluate(() => document.getElementById('tab-mittkart').hidden)) && (await p.inputValue('#mk-name')) === 'Pleiepenger' && (await p.inputValue('#mk-who')) === 'Nav');
+  const instans = async (t) => { await p.fill('#mk-name', t); return p.inputValue('#mk-who'); };
+  ok('Mitt kart foreslår riktig instans (BPA, habilitering, pleiepenger, AAP)', (await instans('BPA')) === 'Kommunen' && (await instans('habilitering')) === 'Helseforetaket' && (await instans('pleiepenger')) === 'Nav' && (await instans('aap')) === 'Nav');
   await p.fill('#mk-name', ''); await p.click('[data-tab="livslop"]');
   await p.focus('.tab[data-tab="livslop"]'); await p.keyboard.press('ArrowRight');
   ok('Piltast flytter mellom faner', (await p.evaluate(() => document.activeElement.dataset.tab)) === 'ordninger');
