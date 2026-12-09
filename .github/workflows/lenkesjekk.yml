@@ -15,7 +15,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Sjekk lenker i siden
+      - name: Hent alle lenker, også kildene inne i skriptet
+        run: grep -ohE "https?://[^'\" )<>]+" src/index.html src/personvern.html | sed 's/[.,;]$//' | sort -u > lenker.txt && wc -l lenker.txt
+      - name: Sjekk lenker
         uses: lycheeverse/lychee-action@v2
         with:
           args: >-
@@ -23,8 +25,7 @@ jobs:
             --max-retries 3
             --timeout 30
             --accept 200,204,206,301,302,303,307,308,403,429
-            --exclude-path src/sw.js
-            src/index.html src/personvern.html
+            lenker.txt
           fail: true
           output: lenkerapport.md
       - name: Vis rapporten
