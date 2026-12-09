@@ -151,7 +151,8 @@ Nå er 44 av 70 ordninger ferdig beskrevet. 12 står igjen som «Kommer».
 - Når du skriver en ordning i Mitt kart, foreslås riktig instans, med forslag mens du skriver. Forkortelser som BPA, IP og AAP virker. Habilitering er satt til helseforetaket.
 - Alle 58 beskrevne ordninger er gått gjennom for å sjekke at forslaget er rimelig. Tannhelse, IOP, tegnspråk, Statped, skatt og egenandeler har fått fast instans.
 - **Bør vurderes av fagperson:** ordninger med to instanser (habilitering finnes både i kommunen og helseforetaket, IOP og tegnspråk gjelder kommunen i grunnskolen og fylkeskommunen i videregående).
-- **Resultat:** 34 av 34 funksjonstester bestått. Ingen brudd i automatisk tilgjengelighetstest.
+- Navnefeltet viser en nedtrekksliste med forslag mens du skriver (BP gir BPA). Valget fyller inn navn og instans og flytter markøren til datoen. Piltaster og Escape virker.
+- **Resultat:** 35 av 35 funksjonstester bestått. Ingen brudd i automatisk tilgjengelighetstest.
 
 ## Begrensninger
 

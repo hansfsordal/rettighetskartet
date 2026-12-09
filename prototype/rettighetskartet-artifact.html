@@ -82,6 +82,8 @@ button{font:inherit}
 .doors.smal .door span{font-size:.85rem}
 @media (max-width:560px){.doors.smal{grid-template-columns:repeat(3,1fr)}.doors.smal .door span{display:none}.doors.smal .door{padding:10px 8px;text-align:center}}
 .neste .mlinks{display:flex;flex-wrap:wrap;gap:8px}
+.mk-treff{margin-top:6px}
+.mk-treff button{font-weight:400}
 
 /* Rutekart */
 .routebox{overflow-x:auto;padding-bottom:6px}
@@ -352,7 +354,7 @@ footer ul{margin:0;padding-left:1.1em}
       <p class="note">Det du skriver her, lagres bare i denne nettleseren på denne enheten. Ingenting sendes til oss eller andre. Bruker du en PC eller telefon som andre også bruker, bør du slette oversikten når du er ferdig. Tømmer du nettleserdata, forsvinner den. Les mer i <a href="personvern.html">personvernerklæringen</a>.</p>
     </div>
     <form class="form" id="mkform">
-      <label class="full">Ordning eller tjeneste<input id="mk-name" required placeholder="For eksempel avlastning" list="mk-forslag" autocomplete="off" aria-describedby="mk-hint"></label><datalist id="mk-forslag"></datalist>
+      <label class="full">Ordning eller tjeneste<input id="mk-name" required placeholder="Skriv for eksempel BPA eller avlastning" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="mk-treff" aria-describedby="mk-hint"><ul class="hits mk-treff" id="mk-treff" aria-label="Forslag" hidden></ul></label>
       <label>Hvem har ansvaret<select id="mk-who"><option>Kommunen</option><option>Nav</option><option>Fylkeskommunen</option><option>Helseforetaket</option><option>Statsforvalteren</option><option>Annet</option></select><small class="note" id="mk-hint" aria-live="polite"></small></label>
       <label>Status<select id="mk-status"><option>Ikke søkt</option><option>Søkt</option><option>Innvilget</option><option>Avslått</option><option>Klaget</option></select></label>
       <label>Dato du fikk vedtaket<input id="mk-date" type="date"></label>
@@ -1343,6 +1345,17 @@ function finnOrdning(tekst){
     if(r<beste){beste=r;treff=o}});
   return treff;
 }
+function finnOrdninger(tekst){
+  var q=tekst.trim().toLowerCase();if(q.length<2)return [];
+  var ut=[];
+  ORDNINGER.forEach(function(o){if(o.status==='kommer')return;var n=o.navn.toLowerCase();var fork=(n.match(/\(([^)]+)\)/)||[])[1]||'';var r=9;
+    if(MK_ALIAS[q]===o.id||n===q||o.id===q||fork===q)r=0;else if(fork.indexOf(q)===0||n.indexOf(q)===0)r=1;
+    else if(n.split(/[\s:,(]+/).some(function(w){return w.indexOf(q)===0}))r=2;else if(q.length>=3&&n.indexOf(q)>-1)r=3;
+    else Object.keys(MK_ALIAS).forEach(function(k){if(MK_ALIAS[k]===o.id&&k.indexOf(q)===0&&r>2)r=2});
+    if(r<9)ut.push({o:o,r:r})});
+  ut.sort(function(a,b){return a.r-b.r||a.o.navn.localeCompare(b.o.navn,'nb')});
+  return ut.slice(0,6).map(function(x){return x.o});
+}
 function ansvarligFor(o){
   if(ANSVAR_FAST[o.id])return ANSVAR_FAST[o.id];
   var t=(o.hvem||[]).join(' ');
@@ -1467,11 +1480,28 @@ document.getElementById('mkform').addEventListener('submit',function(e){
   items.unshift({id:'i'+Date.now(),name:name,who:document.getElementById('mk-who').value,status:document.getElementById('mk-status').value,date:document.getElementById('mk-date').value,end:document.getElementById('mk-end').value,note:document.getElementById('mk-note').value.trim()});
   saveItems();renderItems();e.target.reset();
 });
-(function(){var dl=document.getElementById('mk-forslag');ORDNINGER.forEach(function(o){var op=document.createElement('option');op.value=o.navn;dl.appendChild(op)});
-  function foresla(){var o=finnOrdning(document.getElementById('mk-name').value);var h=document.getElementById('mk-hint');
-    if(!o){h.textContent='';return}var a=ansvarligFor(o);
-    document.getElementById('mk-who').value=a;h.textContent='Foreslått ut fra '+o.navn+'. Endre hvis det er feil.';}
-  document.getElementById('mk-name').addEventListener('input',foresla);document.getElementById('mk-name').addEventListener('change',foresla);
+(function(){
+  var inp=document.getElementById('mk-name'),ul=document.getElementById('mk-treff'),h=document.getElementById('mk-hint');
+  function lukk(){ul.hidden=true;ul.innerHTML='';inp.setAttribute('aria-expanded','false')}
+  function velg(o){inp.value=o.navn;document.getElementById('mk-who').value=ansvarligFor(o);
+    h.textContent='Ansvar fylt inn ut fra '+o.navn+'. Fyll inn dato, og endre status hvis du har søkt.';lukk();document.getElementById('mk-date').focus()}
+  function vis(){var liste=finnOrdninger(inp.value);ul.innerHTML='';
+    if(!liste.length){lukk();return}
+    liste.forEach(function(o){var li=document.createElement('li');var b=document.createElement('button');b.type='button';
+      b.innerHTML='<strong>'+esc(o.navn)+'</strong><small>Ansvar: '+esc(ansvarligFor(o))+'</small>';
+      b.addEventListener('click',function(){velg(o)});
+      b.addEventListener('keydown',function(e){var bs=[].slice.call(ul.querySelectorAll('button'));var i=bs.indexOf(b);
+        if(e.key==='ArrowDown'){e.preventDefault();(bs[i+1]||bs[0]).focus()}
+        else if(e.key==='ArrowUp'){e.preventDefault();i===0?inp.focus():bs[i-1].focus()}
+        else if(e.key==='Escape'){lukk();inp.focus()}});
+      li.appendChild(b);ul.appendChild(li)});
+    ul.hidden=false;inp.setAttribute('aria-expanded','true')}
+  inp.addEventListener('input',function(){h.textContent='';vis()});
+  inp.addEventListener('keydown',function(e){
+    if(e.key==='ArrowDown'&&!ul.hidden){e.preventDefault();ul.querySelector('button').focus()}
+    else if(e.key==='Escape'){lukk()}
+    else if(e.key==='Enter'&&!ul.hidden){e.preventDefault();var f=finnOrdninger(inp.value);if(f.length)velg(f[0])}});
+  document.addEventListener('click',function(e){if(!e.target.closest('#mk-treff')&&e.target!==inp)lukk()});
 })();
 document.getElementById('mk-copy').addEventListener('click',function(e){
   var lines=items.filter(function(x){return !x.ex}).map(function(it){
