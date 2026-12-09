@@ -168,6 +168,23 @@ Innholdet bygger på teksten i livsløpet (kontrollert 16. oktober og 3. desembe
 
 **Resultat:** 35 av 35 funksjonstester bestått. Testen for «Se det kartet sier nå» er byttet ut, fordi ingen ordninger lenger bare viser til livsløpet. Ingen brudd i automatisk tilgjengelighetstest.
 
+## Runde 14: 9. desember 2026, gjennomgang av hele avsjekkingslisten
+
+Alle 49 punkter er gått gjennom. 27 er OK, 1 er ikke aktuelt, og 21 gjenstår. Status står i avsjekkingsloggen.
+
+**Bekreftet mot primærkilder:** klagefristene (ftrl. § 21-12, fvl. § 29, pbrl. § 7-5), klageinstansene, hol. § 3-2 første ledd nr. 6 bokstav b, ftrl. § 10-7 første ledd bokstav h, ftrl. §§ 6-4, 6-5 og 9-6, opplæringslova §§ 2-4 og 5-1, BPA-grensene i pbrl. § 2-1 d, hjelpestønadssatsene 2026, grunnbeløpet, egenandelsfritak under 18, tannhelse, gratis SFO, Pasientreiser 05515 og Sjeldentelefonen.
+
+**Rettet på siden:**
+- Pensjonsopptjening: er automatisk når barnet har hjelpestønad sats 3 eller 4 i minst seks måneder. Siden sa at man alltid må søke.
+- Helsenorge ved 12 år: Helsedirektoratet anbefaler nå tilgang til 16 år (veileder 23. april 2026). Teksten er oppdatert.
+- Grunnstønad for ADHD: står nå som forslag i statsbudsjettet 2027, ikke som vedtatt.
+- Pasient- og brukerombudet: ny adresse pasientogbrukerombudet.no.
+- Fem døde lenker er byttet eller fjernet.
+
+**Nytt:** automatisk lenkesjekk i GitHub hver mandag (.github/workflows/lenkesjekk.yml), og tests/uu-manuell.js med stikkprøver for tastatur, zoom, stor tekst, farge og bruk uten nett.
+
+**Gjenstår for fagperson:** eksakt paragraf for omsorgsopptjening i ftrl. kapittel 20, FFOs telefonnummer fra FFO selv, og 13 lenker som avviser automatisk sjekk (statsforvalteren.no og Udirs PDF-utskrifter).
+
 ## Begrensninger
 
 - Automatiske tester finner om lag en tredjedel av problemene med universell utforming. Siden bør også testes med skjermleser (VoiceOver og NVDA) og av personer som bruker den.
