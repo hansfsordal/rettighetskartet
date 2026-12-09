@@ -1,0 +1,32 @@
+name: Sjekk lenker
+
+# Sjekker at alle lenker til andre nettsteder virker.
+# Kjører hver mandag, og kan startes for hånd under Actions.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  lenker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sjekk lenker i siden
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress
+            --max-retries 3
+            --timeout 30
+            --accept 200,204,206,301,302,303,307,308,403,429
+            --exclude-path src/sw.js
+            src/index.html src/personvern.html
+          fail: true
+          output: lenkerapport.md
+      - name: Vis rapporten
+        if: always()
+        run: cat lenkerapport.md >> "$GITHUB_STEP_SUMMARY" || true
