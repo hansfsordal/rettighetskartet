@@ -72,10 +72,16 @@ button{font:inherit}
 .hits button{width:100%;text-align:left;cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--field);border-radius:8px;padding:10px 14px;display:flex;flex-direction:column}
 .hits small{color:var(--muted)}
 .hits .ansvar{display:block;margin:2px 0}
-.oversikt{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:0;padding:0;list-style:none}
-.oversikt button{width:100%;height:100%;text-align:left;cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--field);border-radius:8px;padding:10px 12px;font:inherit;display:flex;flex-direction:column;gap:2px}
-.oversikt button:hover{border-color:var(--route)}
-.oversikt small{color:var(--muted)}
+.situasjoner{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.situasjoner button{width:100%;height:100%;text-align:left;cursor:pointer;background:var(--surface);color:var(--ink);border:2px solid var(--field);border-radius:10px;padding:12px 14px;font:inherit;display:flex;flex-direction:column;gap:2px}
+.situasjoner button:hover,.situasjoner button[aria-expanded="true"]{border-color:var(--route)}
+.situasjoner small{color:var(--muted);font-size:.9rem}
+.stemme{display:flex;flex-direction:column;gap:6px}
+.doors.smal{grid-template-columns:repeat(3,1fr);gap:6px}
+.doors.smal .door{padding:8px 12px;border-width:2px}
+.doors.smal .door span{font-size:.85rem}
+@media (max-width:560px){.doors.smal{grid-template-columns:repeat(3,1fr)}.doors.smal .door span{display:none}.doors.smal .door{padding:10px 8px;text-align:center}}
+.neste .mlinks{display:flex;flex-wrap:wrap;gap:8px}
 
 /* Rutekart */
 .routebox{overflow-x:auto;padding-bottom:6px}
@@ -245,6 +251,7 @@ footer ul{margin:0;padding-left:1.1em}
     </div>
     <h1>Rettighetskartet</h1>
     <p class="lede">Rettigheter, søknader, møter og klage, samlet på ett sted for familier, unge og voksne som lever med en funksjonsnedsettelse. Søk etter en ordning for å se hvem som har ansvaret.</p>
+    <p class="note" id="ov-tall"></p>
   </header>
 
   <section class="stack" style="gap:20px" aria-label="Søk og oversikt">
@@ -253,26 +260,28 @@ footer ul{margin:0;padding-left:1.1em}
         <input id="q" type="search" placeholder="For eksempel avlastning, PPT, hjelpestønad" autocomplete="off">
         <ul class="hits" id="hits"></ul>
       </div>
-      <section aria-labelledby="oversikt-h"><span class="label" id="oversikt-h">Dette finner du i kartet</span>
-        <ul class="oversikt">
-          <li><button data-gotab="livslop"><strong>Livsløpet</strong><small><span id="ov-faser"></span> faser fra diagnose til voksen</small></button></li>
-          <li><button data-gotab="ordninger"><strong>Ordninger A–Å</strong><small id="ov-ord"></small></button></li>
-          <li><button data-gotab="moter"><strong>Møter</strong><small><span id="ov-moter"></span> møter med manus og spørsmål</small></button></li>
-          <li><button data-gotab="mittkart"><strong>Mitt kart</strong><small>Egen oversikt over søknader og frister</small></button></li>
-          <li><button data-gotab="klage"><strong>Avslag og klage</strong><small>Frister og hvor du klager</small></button></li>
+      <section aria-labelledby="sit-h" class="stack" style="gap:8px"><span class="label" id="sit-h">Hva trenger du hjelp med?</span>
+        <ul class="situasjoner">
+          <li><button data-sit="ny"><strong>Ny diagnose eller ny livssituasjon</strong><small>Se hva som er viktig nå, og hva som kommer</small></button></li>
+          <li><button data-sit="rettighet"><strong>En bestemt rettighet eller søknad</strong><small>Hvem kan få det, hvem avgjør, og slik søker du</small></button></li>
+          <li><button data-sit="sak" aria-expanded="false" aria-controls="sit-sak"><strong>En sak som allerede er i gang</strong><small>Søknad sendt, møte på vei eller avslag</small></button></li>
         </ul>
+        <div class="mlinks" id="sit-sak" hidden>
+          <button class="btn ghost" data-gotab="mittkart">Følg med på søknader og frister</button>
+          <button class="btn ghost" data-gotab="moter">Forbered et møte</button>
+          <button class="btn ghost" data-gotab="klage">Jeg har fått avslag</button>
+        </div>
       </section>
   </section>
 
-  <section class="stack" style="gap:8px" aria-labelledby="inngang-h" aria-describedby="inngang-forklaring">
+  <section class="stemme" aria-labelledby="inngang-h" aria-describedby="inngang-forklaring">
     <span class="label" id="inngang-h">Hvordan skal kartet snakke til deg?</span>
-    <p class="note" id="inngang-forklaring">Valget endrer språket og hvor du starter i livsløpet. Alle ordninger er like for alle.</p>
-    <div class="doors">
-      <button class="door" data-pick="forelder" aria-pressed="true"><strong>Jeg er forelder</strong><span>Til et barn eller en ungdom</span></button>
-      <button class="door" data-pick="ung" aria-pressed="false"><strong>Jeg er ung</strong><span>Rundt 15 til 25 år</span></button>
-      <button class="door" data-pick="voksen" aria-pressed="false"><strong>Jeg er voksen</strong><span>Og ordner dette selv</span></button>
+    <div class="doors smal">
+      <button class="door" data-pick="forelder" aria-pressed="true"><strong>Forelder</strong><span>til barn eller ungdom</span></button>
+      <button class="door" data-pick="ung" aria-pressed="false"><strong>Ung</strong><span>rundt 15 til 25 år</span></button>
+      <button class="door" data-pick="voksen" aria-pressed="false"><strong>Voksen</strong><span>ordner dette selv</span></button>
     </div>
-    <p class="note">Er du pårørende på en annen måte, eller fagperson? Velg forelder.</p>
+    <p class="note" id="inngang-forklaring">Valget endrer bare språket og hvor du starter. Andre pårørende og fagfolk kan velge forelder.</p>
   </section>
 
   <nav aria-label="Deler av kartet"><div class="tabs" role="tablist" aria-label="Deler av kartet">
@@ -735,7 +744,7 @@ function renderMeetings(){
   document.getElementById('meeting').innerHTML=h;
   document.getElementById('mcopy').addEventListener('click',function(e){copyText(meetingText(m),e.currentTarget,null)});
 }
-document.addEventListener('click',function(e){var b=e.target.closest('[data-meet]');if(!b)return;state.meeting=b.dataset.meet;renderMeetings();setTab('moter');window.scrollTo({top:0,behavior:'smooth'})});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-meet]');if(!b)return;state.meeting=b.dataset.meet;renderMeetings();setTab('moter');tilFaner()});
 
 /* ---------- Kopier ---------- */
 document.addEventListener('click',function(e){
@@ -1312,6 +1321,26 @@ function klageTekst(o){
   return 'Klag til kommunen innen '+FRISTER.forv.tekst+'. Holder kommunen fast på vedtaket, går saken til Statsforvalteren.';
 }
 function ordListe(arr){return '<ul>'+arr.map(function(x){return '<li>'+V(x)+'</li>'}).join('')+'</ul>'}
+/* Neste steg: hvilket møte passer, og hvem har ansvaret i Mitt kart */
+var MOTETEKST={lege:'Forbered legetimen',kartlegging:'Forbered kartleggingssamtalen',ppt:'Forbered møtet med PPT',nav:'Forbered møtet med Nav',ip:'Forbered møtet om individuell plan'};
+function motFor(o){
+  var t=((o.soknad||[]).join(' ')+' '+(o.hvem||[]).join(' ')).toLowerCase();
+  if(o.klage==='helse')return 'kartlegging';
+  if(o.omr==='Barnehage og skole'&&/ppt|sakkyndig/.test(t))return 'ppt';
+  if(/lege|spesialist/.test(t))return 'lege';
+  return '';
+}
+function ansvarligFor(o){
+  var t=(o.hvem||[]).join(' ');
+  if(/\bNav\b/.test(t))return 'Nav';if(/fylkeskommun/i.test(t))return 'Fylkeskommunen';
+  if(/sykehus|spesialisthelse|helseforetak|universitetssykehus/i.test(t))return 'Helseforetaket';
+  if(/kommun|skole|barnehage|rektor|styrer/i.test(t))return 'Kommunen';return 'Annet';
+}
+document.addEventListener('click',function(e){var b=e.target.closest('[data-tilkart]');if(!b)return;
+  var o=ORDNINGER.filter(function(x){return x.id===b.dataset.tilkart})[0];if(!o)return;
+  document.getElementById('mk-name').value=o.navn;document.getElementById('mk-who').value=ansvarligFor(o);
+  setTab('mittkart');tilFaner();setTimeout(function(){document.getElementById('mk-status').focus({preventScroll:true})},400);
+});
 function ordningHTML(o){
   var h='<details class="area ord" id="o-'+o.id+'"><summary><h3>'+esc(o.navn)+'<span class="sub">'+esc(o.omr)+'</span></h3>';
   if(o.status==='kommer')h+='<span class="tag kommer">Kommer</span>';
@@ -1324,6 +1353,10 @@ function ordningHTML(o){
     h+='<section><span class="label">Søknad og dokumentasjon</span>'+ordListe(o.soknad)+'</section>';
     h+='<section class="rad"><span class="label">Praktiske råd</span><p class="note">Rådene er skrevet av oss og bygger på erfaring. De er ikke regler.</p>'+ordListe(o.rad)+'</section>';
     h+='<section class="no"><span class="label">Ved avslag</span><p>'+esc(klageTekst(o))+'</p></section>';
+    h+='<section class="neste"><span class="label">Neste steg</span><div class="mlinks">'+
+      '<button class="btn" data-tilkart="'+esc(o.id)+'">Legg i Mitt kart</button>'+
+      (motFor(o)?'<button class="btn ghost" data-meet="'+motFor(o)+'">'+esc(MOTETEKST[motFor(o)])+'</button>':'<button class="btn ghost" data-gotab="moter">Forbered et møte</button>')+
+      '<button class="btn ghost" data-gotab="klage">Slik klager du</button></div></section>';
     var rel=(o.relatert||[]).map(function(id){return ORDNINGER.filter(function(x){return x.id===id})[0]}).filter(Boolean);
     if(rel.length)h+='<section><span class="label">Dette kan også være aktuelt</span><p class="note">Det betyr ikke at du har rett på det, bare at det er verdt å undersøke.</p><div class="mlinks">'+rel.map(function(r){return '<button class="btn ghost" data-ord="'+r.id+'">'+esc(r.navn)+'</button>'}).join('')+'</div></section>';
     h+='<section class="kilde"><span class="label">Lovgrunnlag og kilder</span><p>'+esc(o.hjemmel)+'.</p><ul>'+o.kilder.map(function(k){return '<li><a href="'+esc(k[1])+'" target="_blank" rel="noopener">'+esc(k[0])+'</a></li>'}).join('')+'</ul><p class="note">Kontrollert '+(o.kontrollert||KONTROLLERT)+'.</p></section>';
@@ -1364,14 +1397,19 @@ document.getElementById('oomr').innerHTML='<option value="">Alle områder</optio
 document.addEventListener('click',function(e){
   var b=e.target.closest('[data-ord]');if(b){visOrdning(b.dataset.ord);return}
   b=e.target.closest('[data-omrade]');if(b){var x=b.dataset.omrade.split('|');var p=PHASES.filter(function(y){return y.id===x[0]})[0];visOmrade(p,+x[1]);return}
-  b=e.target.closest('[data-gotab]');if(b){setTab(b.dataset.gotab);document.querySelector('nav[aria-label="Deler av kartet"]').scrollIntoView({behavior:'smooth',block:'start'})}
+  b=e.target.closest('[data-gotab]');if(b){setTab(b.dataset.gotab);tilFaner()}
 });
 renderOrdninger();
-/* Oversikten på forsiden telles fra innholdet, så den alltid stemmer */
-(function(){var k=0,n=0;ORDNINGER.forEach(function(o){if(o.status!=='kommer')k++;n++});
-  document.getElementById('ov-ord').textContent=k+' av '+n+' ordninger beskrevet, med hvem som har ansvaret';
-  document.getElementById('ov-faser').textContent=PHASES.length;
-  document.getElementById('ov-moter').textContent=MEETINGS.length;})();
+/* Tallene i ingressen telles fra innholdet, så de alltid stemmer */
+(function(){var k=0;ORDNINGER.forEach(function(o){if(o.status!=='kommer')k++});
+  document.getElementById('ov-tall').textContent=k+' ordninger, '+MEETINGS.length+' møter med manus og '+PHASES.length+' faser fra diagnose til voksenliv.';})();
+function tilFaner(){document.querySelector('nav[aria-label="Deler av kartet"]').scrollIntoView({behavior:'smooth',block:'start'})}
+document.querySelectorAll('[data-sit]').forEach(function(b){b.addEventListener('click',function(){
+  var s=b.dataset.sit;
+  if(s==='ny'){setTab('livslop');tilFaner()}
+  else if(s==='rettighet'){setTab('ordninger');tilFaner();setTimeout(function(){document.getElementById('oq').focus({preventScroll:true})},400)}
+  else{var p=document.getElementById('sit-sak');var apen=p.hidden;p.hidden=!apen;b.setAttribute('aria-expanded',apen?'true':'false')}
+})});
 /* For de automatiske testene */
 window.RK={ORDNINGER:ORDNINGER,finnOmrade:finnOmrade,state:state};
 

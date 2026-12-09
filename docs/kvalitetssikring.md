@@ -139,6 +139,13 @@ Nå er 44 av 70 ordninger ferdig beskrevet. 12 står igjen som «Kommer».
 - Toppen av siden er bygget om: ny ingress, søk og oversikt øverst, og inngangsvalget har fått overskriften «Hvordan skal kartet snakke til deg?» med forklaring på hva valget endrer. Ung-inngangen gjelder nå rundt 15 til 25 år. Andre pårørende og fagfolk bes velge forelder.
 - Tre nye tester. **Resultat:** 30 av 30 funksjonstester bestått. Ingen brudd i automatisk tilgjengelighetstest.
 
+## Runde 11: 9. desember 2026, rettighetslos
+
+- Oversiktskortene er byttet ut med tre innganger etter situasjon: ny diagnose eller livssituasjon, en bestemt rettighet, eller en sak som er i gang.
+- Stemmevalget (forelder, ung, voksen) er gjort til en smal rad. På mobil begynner nå innholdet på første skjerm.
+- Hver ferdig ordning har fått «Neste steg»: Legg i Mitt kart (fyller inn navn og ansvar), forbered riktig møte, og slik klager du.
+- **Resultat:** 33 av 33 funksjonstester bestått. Ingen brudd i automatisk tilgjengelighetstest.
+
 ## Begrensninger
 
 - Automatiske tester finner om lag en tredjedel av problemene med universell utforming. Siden bør også testes med skjermleser (VoiceOver og NVDA) og av personer som bruker den.
