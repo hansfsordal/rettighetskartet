@@ -2,6 +2,8 @@ name: Sjekk lenker
 
 # Sjekker at alle lenker til andre nettsteder virker.
 # Kjører hver mandag, og kan startes for hånd under Actions.
+# statsforvalteren.no og Udirs PDF-utskrifter avviser automatiske sjekker,
+# så de lenkene må sjekkes for hånd (står i avsjekkingsloggen).
 on:
   workflow_dispatch:
   schedule:
@@ -24,7 +26,9 @@ jobs:
             --no-progress
             --max-retries 3
             --timeout 30
-            --accept 200,204,206,301,302,303,307,308,403,429
+            --accept 200,203,204,206,301,302,303,307,308,403,429
+            --exclude 'statsforvalteren\.no'
+            --exclude 'udir\.no/api/PdfApi'
             lenker.txt
           fail: true
           output: lenkerapport.md
